@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "type": "registry:component",
+  "title": "stat",
+  "description": "numbers: flat stat tiles inside a panel, and KPI cards for dashboards.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/card",
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/stat.tsx",
+      "type": "registry:component",
+      "content": "// Plum Pixel — numbers: flat stat tiles inside a panel, and KPI cards for dashboards.\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Card } from \"@/components/ui/card\"\n\n/** A flat number tile (base-200, centred). Put three in StatTiles. */\nexport function StatTile({\n  label,\n  value,\n  mobileValue,\n  className,\n}: {\n  label: React.ReactNode\n  value: React.ReactNode\n  /** On a phone the value can be written shorter (\"24-28-3\" for \"24胜28负3和\"). */\n  mobileValue?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <div data-slot=\"stat-tile\" className={cn(\"rounded-(--pp-radius-2xl) bg-muted p-4 text-center mobile:rounded-(--pp-radius-xl) mobile:px-1 mobile:py-2\", className)}>\n      <div className=\"text-xs text-(--pp-ink-subtle)\">{label}</div>\n      <div className=\"pp-stat mobile:text-2xl mobile:leading-8\">\n        {mobileValue === undefined ? (\n          value\n        ) : (\n          <>\n            <span className=\"mobile:hidden\">{value}</span>\n            <span className=\"hidden mobile:inline\">{mobileValue}</span>\n          </>\n        )}\n      </div>\n    </div>\n  )\n}\n\n/** Three stat tiles in a row. */\nexport function StatTiles({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"grid grid-cols-3 gap-4 mobile:gap-2\", className)} {...props} />\n}\n\n/** A KPI card: label (with an optional badge), a 30px number, one line of context. */\nexport function StatCard({\n  label,\n  value,\n  note,\n  tag,\n  className,\n}: {\n  label: React.ReactNode\n  value: React.ReactNode\n  note?: React.ReactNode\n  /** A badge after the label (\"演示\"). */\n  tag?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <Card data-slot=\"stat-card\" className={cn(\"gap-1 px-5 shadow-(--pp-shadow-pixel-sm)\", className)}>\n      <p className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n        {label}\n        {tag}\n      </p>\n      <p className=\"text-3xl leading-9 font-bold tabular-nums\">{value}</p>\n      {note && <p className=\"text-xs text-(--pp-ink-subtle)\">{note}</p>}\n    </Card>\n  )\n}\n",
+      "target": "@components/plum/stat.tsx"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form",
+  "type": "registry:ui",
+  "description": "shadcn form with the Plum Pixel style (Base UI).",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": []
+}

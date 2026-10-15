@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-mobile-layout",
+  "type": "registry:component",
+  "title": "use-mobile-layout",
+  "description": "the one layout switch: a window held upright and no wider than a tablet's short side.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/use-mobile-layout.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\n// Plum Pixel — the one layout switch: a window held upright and no wider than a tablet's short side.\n// Phones (360–440px) and upright iPads (744–1032px) get the phone layout; computers and iPads on\n// their side keep the computer layout. CSS uses the same switch as the `mobile:` variant.\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport const MOBILE_QUERY = \"(orientation: portrait) and (max-width: 1100px)\"\n\nconst ForcedLayout = React.createContext<\"mobile\" | \"desktop\" | null>(null)\n\nfunction subscribe(onChange: () => void) {\n  if (typeof window === \"undefined\" || !window.matchMedia) return () => {}\n  const mq = window.matchMedia(MOBILE_QUERY)\n  mq.addEventListener(\"change\", onChange)\n  return () => mq.removeEventListener(\"change\", onChange)\n}\n\n/** True when the phone layout applies: the media query, or a LayoutScope / DeviceFrame around. */\nexport function useMobileLayout(): boolean {\n  const forced = React.useContext(ForcedLayout)\n  const matches = React.useSyncExternalStore(\n    subscribe,\n    () => typeof window !== \"undefined\" && !!window.matchMedia && window.matchMedia(MOBILE_QUERY).matches,\n    () => false\n  )\n  return forced ? forced === \"mobile\" : matches\n}\n\n/**\n * Forces the phone (or computer) layout for everything inside, whatever the window is: previews,\n * docs, design reviews. Adds the `pp-mobile` class that the `mobile:` variant also keys on.\n */\nexport function LayoutScope({\n  layout,\n  className,\n  children,\n}: {\n  layout: \"mobile\" | \"desktop\"\n  className?: string\n  children?: React.ReactNode\n}) {\n  return (\n    <ForcedLayout.Provider value={layout}>\n      <div className={cn(layout === \"mobile\" && \"pp-mobile\", className)}>{children}</div>\n    </ForcedLayout.Provider>\n  )\n}\n\n/** A phone-sized frame that shows the phone layout on a computer. Fixed bars stay inside it. */\nexport function DeviceFrame({\n  width = 402,\n  height = 714,\n  className,\n  children,\n}: {\n  width?: number\n  height?: number\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <LayoutScope layout=\"mobile\">\n      <div\n        data-slot=\"device-frame\"\n        className={cn(\n          \"relative translate-z-0 overflow-hidden rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background shadow-(--pp-shadow-pixel) *:data-[slot=mobile-shell]:min-h-full\",\n          className\n        )}\n        style={{ width, height }}\n      >\n        {children}\n      </div>\n    </LayoutScope>\n  )\n}\n",
+      "target": "@components/plum/use-mobile-layout.tsx"
+    }
+  ]
+}

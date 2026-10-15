@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction",
+  "type": "registry:ui",
+  "description": "shadcn direction with the Plum Pixel style (Base UI).",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "ui/direction.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport {\n  DirectionProvider,\n  useDirection,\n} from \"@base-ui/react/direction-provider\"\n"
+    }
+  ]
+}

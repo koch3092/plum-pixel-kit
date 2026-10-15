@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "picker-row",
+  "type": "registry:component",
+  "title": "picker-row",
+  "description": "PickerRow: on a phone, a grid of choices collapses to this one row; tap it to open a SwipeSheet.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/picker-row.tsx",
+      "type": "registry:component",
+      "content": "// Plum Pixel — PickerRow: on a phone, a grid of choices collapses to this one row; tap it to open a SwipeSheet.\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport function PickerRow({\n  media,\n  emptyIcon,\n  title,\n  sub,\n  more = \"更换 ›\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"title\"> & {\n  /** The current choice's picture; leave it out for \"none\" (a dashed square with `emptyIcon`). */\n  media?: React.ReactNode\n  emptyIcon?: React.ReactNode\n  title: React.ReactNode\n  sub?: React.ReactNode\n  /** The trailing word. */\n  more?: React.ReactNode\n}) {\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"picker-row\"\n      className={cn(\n        \"flex w-full cursor-pointer items-center gap-3 rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-card p-2 text-left shadow-(--pp-shadow-pixel-sm) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pp-neutral-focus)\",\n        className\n      )}\n      {...props}\n    >\n      {media ?? (\n        <span className=\"flex size-13 flex-none items-center justify-center rounded-(--pp-radius-xl) border-2 border-dashed border-(--pp-base-300)\">\n          {emptyIcon}\n        </span>\n      )}\n      <span className=\"min-w-0 flex-1\">\n        <span className=\"block truncate font-bold\">{title}</span>\n        {sub && <span className=\"block truncate text-sm\">{sub}</span>}\n      </span>\n      <span className=\"flex-none text-sm text-(--pp-ink-subtle)\">{more}</span>\n    </button>\n  )\n}\n",
+      "target": "@components/plum/picker-row.tsx"
+    }
+  ]
+}

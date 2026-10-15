@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "panel",
+  "type": "registry:component",
+  "title": "panel",
+  "description": "Panel: the card every page is built from, as a shortcut over shadcn's Card.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/card",
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/panel.tsx",
+      "type": "registry:component",
+      "content": "// Plum Pixel — Panel: the card every page is built from, as a shortcut over shadcn's Card.\n// <Panel title=\"今天\" extra={<Button size=\"sm\">…</Button>}>…</Panel>\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Card, CardAction, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nexport function Panel({\n  title,\n  extra,\n  size = \"md\",\n  flush,\n  shadow = \"pixel\",\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  /** Section title (16px bold). */\n  title?: React.ReactNode\n  /** Right end of the title row: a toggle group, a link, a badge. */\n  extra?: React.ReactNode\n  /** md: 20px padding (player pages) · lg: 24px (admin forms and charts). */\n  size?: \"md\" | \"lg\"\n  /** No padding and clipped corners: a table fills the card (the title row keeps its padding). */\n  flush?: boolean\n  /** \"pixel-sm\" for a denser card (admin KPI rows). */\n  shadow?: \"pixel\" | \"pixel-sm\"\n}) {\n  return (\n    <Card\n      className={cn(\n        size === \"lg\" && \"[--card-spacing:--spacing(6)] mobile:[--card-spacing:--spacing(3)]\",\n        shadow === \"pixel-sm\" && \"shadow-(--pp-shadow-pixel-sm)\",\n        flush && \"gap-0 pb-0\",\n        className\n      )}\n      {...props}\n    >\n      {(title || extra) && (\n        <CardHeader className={cn(flush && \"pb-(--card-spacing)\")}>\n          {title && <CardTitle>{title}</CardTitle>}\n          {extra && <CardAction className=\"self-center\">{extra}</CardAction>}\n        </CardHeader>\n      )}\n      <CardContent className={cn(flush && \"px-0\")}>{children}</CardContent>\n    </Card>\n  )\n}\n\n/** A flat note inside a panel: base-200, 12px corners, 14px text. */\nexport function Inset({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"rounded-(--pp-radius-xl) bg-muted p-3 text-sm\", className)} {...props} />\n}\n",
+      "target": "@components/plum/panel.tsx"
+    }
+  ]
+}

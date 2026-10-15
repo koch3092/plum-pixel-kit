@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "description": "shadcn badge with the Plum Pixel style (Radix).",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\nimport { Slot } from \"radix-ui\"\n\nconst badgeVariants = cva(\n  \"h-5 gap-1 rounded-(--pp-radius-btn) border px-[9px] text-sm leading-5 font-normal transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3! group/badge inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&>svg]:pointer-events-none\",\n  {\n    variants: {\n      variant: {\n        default: \"border-primary bg-primary text-primary-foreground\",\n        secondary: \"border-secondary bg-secondary text-secondary-foreground\",\n        destructive: \"border-destructive bg-destructive text-(--pp-error-content)\",\n        outline: \"border-(--pp-neutral) bg-transparent text-foreground\",\n        ghost: \"border-muted bg-muted text-foreground\",\n        link: \"border-transparent text-current underline underline-offset-4\",\n        info: \"border-transparent bg-(--pp-info) text-(--pp-info-content)\",\n        success: \"border-transparent bg-(--pp-success) text-(--pp-success-content)\",\n        warning: \"border-transparent bg-(--pp-warning) text-(--pp-warning-content)\",\n        accent: \"border-(--pp-accent) bg-(--pp-accent) text-(--pp-accent-content)\",\n        pink: \"border-(--pp-secondary) bg-(--pp-secondary) text-(--pp-secondary-content)\",\n        count: \"min-w-5 justify-center border-transparent bg-(--pp-error) px-1.5 font-bold text-(--pp-white) tabular-nums\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  }\n)\n\nfunction Badge({\n  className,\n  variant = \"default\",\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"span\"> &\n  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : \"span\"\n\n  return (\n    <Comp\n      data-slot=\"badge\"\n      data-variant={variant}\n      className={cn(badgeVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Badge, badgeVariants }\n"
+    }
+  ]
+}

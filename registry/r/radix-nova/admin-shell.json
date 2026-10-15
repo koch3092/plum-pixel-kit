@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "admin-shell",
+  "type": "registry:block",
+  "title": "admin-shell",
+  "description": "AdminShell: the back-office frame. Dark plum header, a light square-cornered menu,",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/pixel-icon",
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "recipes/admin-shell.tsx",
+      "type": "registry:block",
+      "content": "// Plum Pixel recipe — AdminShell: the back-office frame. Dark plum header, a light square-cornered menu,\n// content up to 1200px. Computers only (on a phone show a FullscreenNotice: \"请使用电脑浏览器打开\").\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { LineIcon } from \"@/components/plum/pixel-icon\"\n\nexport type AdminNavItem = {\n  key: string\n  label: React.ReactNode\n  /** A LineIcon name, or your own node (a lucide icon). */\n  icon?: string | React.ReactNode\n  href?: string\n}\n\nexport function AdminShell({\n  mark,\n  title,\n  badges,\n  right,\n  nav,\n  active,\n  onNavigate,\n  navFooter,\n  className,\n  children,\n}: {\n  /** A small mark (28px) before the product name. */\n  mark?: React.ReactNode\n  title: React.ReactNode\n  /** Badges after the title (演示数据). */\n  badges?: React.ReactNode\n  /** Header right: the identity switcher, the role badge. */\n  right?: React.ReactNode\n  nav: AdminNavItem[]\n  active: string\n  onNavigate?: (key: string) => void\n  /** Small print at the bottom of the menu. */\n  navFooter?: React.ReactNode\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <div data-slot=\"admin-shell\" className={cn(\"flex min-h-full flex-col bg-background\", className)}>\n      <header className=\"sticky top-0 z-(--pp-z-float) flex h-(--pp-admin-header-height) flex-none items-center gap-3 border-b-2 border-(--pp-neutral) bg-(--pp-neutral) px-6 text-(--pp-neutral-content)\">\n        {mark}\n        <h1 className=\"text-lg leading-7 font-bold tracking-wide text-(--pp-base-100)\">{title}</h1>\n        {badges}\n        {right && <div className=\"ml-auto flex items-center gap-2\">{right}</div>}\n      </header>\n      <div className=\"flex flex-1\">\n        <nav\n          data-slot=\"admin-nav\"\n          aria-label=\"后台导航\"\n          className=\"sticky top-(--pp-admin-header-height) h-[calc(100vh-var(--pp-admin-header-height))] w-(--pp-admin-nav-width) flex-none self-start border-r-2 border-(--pp-line) bg-card p-3\"\n        >\n          <ul className=\"m-0 flex list-none flex-col gap-1 p-0\">\n            {nav.map((n) => (\n              <li key={n.key}>\n                <a\n                  href={n.href ?? `#${n.key}`}\n                  aria-current={n.key === active ? \"page\" : undefined}\n                  onClick={(e) => {\n                    if (onNavigate) {\n                      e.preventDefault()\n                      onNavigate(n.key)\n                    }\n                  }}\n                  className=\"flex cursor-pointer items-center gap-3 px-4 py-3 text-current no-underline transition-colors hover:bg-foreground/10 aria-[current=page]:bg-primary aria-[current=page]:font-semibold aria-[current=page]:text-primary-foreground\"\n                >\n                  {typeof n.icon === \"string\" ? <LineIcon name={n.icon} /> : n.icon}\n                  {n.label}\n                </a>\n              </li>\n            ))}\n          </ul>\n          {navFooter && <div className=\"absolute inset-x-4 bottom-4 text-xs leading-relaxed text-(--pp-ink-subtle)\">{navFooter}</div>}\n        </nav>\n        <main className=\"min-w-0 flex-1 p-8\">\n          <div className=\"mx-auto max-w-(--pp-admin-content-max)\">{children}</div>\n        </main>\n      </div>\n    </div>\n  )\n}\n",
+      "target": "@components/recipes/admin-shell.tsx"
+    }
+  ]
+}

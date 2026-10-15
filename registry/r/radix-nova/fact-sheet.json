@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fact-sheet",
+  "type": "registry:component",
+  "title": "fact-sheet",
+  "description": "FactSheet: the grey label/value grid at the top of a detail view; PageTitle for admin pages.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/fact-sheet.tsx",
+      "type": "registry:component",
+      "content": "// Plum Pixel — FactSheet: the grey label/value grid at the top of a detail view; PageTitle for admin pages.\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport function FactSheet({ className, ...props }: React.ComponentProps<\"dl\">) {\n  return (\n    <dl\n      data-slot=\"fact-sheet\"\n      className={cn(\"grid grid-cols-2 gap-x-8 gap-y-4 rounded-(--pp-radius-2xl) bg-muted p-4\", className)}\n      {...props}\n    />\n  )\n}\n\n/** One label and value in a FactSheet; `wide` spans both columns. */\nexport function Fact({ label, wide, children }: { label: React.ReactNode; wide?: boolean; children: React.ReactNode }) {\n  return (\n    <div className={cn(wide && \"col-span-2\")}>\n      <dt className=\"text-xs font-medium text-(--pp-ink-subtle)\">{label}</dt>\n      <dd className=\"mt-1 text-sm\">{children}</dd>\n    </div>\n  )\n}\n\n/** An admin page's title: pink pixel bullet, 24px bold, access badges, one line of context. */\nexport function PageTitle({\n  title,\n  badges,\n  description,\n  meta,\n  className,\n}: {\n  title: React.ReactNode\n  /** Badges after the title: what this page lets the current role do (全量 · 可导出). */\n  badges?: React.ReactNode\n  /** One sentence: what the page is for. */\n  description?: React.ReactNode\n  /** A small line under it (the current identity and its access). */\n  meta?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <div data-slot=\"page-title\" className={cn(\"mb-6\", className)}>\n      <div className=\"flex flex-wrap items-center gap-x-3 gap-y-2\">\n        <h2 className=\"pp-admin-title flex items-center gap-3\">\n          <span aria-hidden=\"true\" className=\"inline-block size-3 border-2 border-(--pp-neutral) bg-(--pp-secondary)\" />\n          {title}\n        </h2>\n        {badges}\n      </div>\n      {description && <p className=\"mt-1.5 text-sm text-muted-foreground\">{description}</p>}\n      {meta && <p className=\"mt-1 text-xs text-(--pp-ink-subtle)\">{meta}</p>}\n    </div>\n  )\n}\n",
+      "target": "@components/plum/fact-sheet.tsx"
+    }
+  ]
+}

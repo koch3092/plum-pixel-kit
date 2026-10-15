@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-avatar",
+  "type": "registry:component",
+  "title": "pixel-avatar",
+  "description": "portraits: a person's pixel art, an AI's animated sprite, or an initial.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/pixel-data",
+    "@plum/pixel-icon",
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/pixel-avatar.tsx",
+      "type": "registry:component",
+      "content": "// Plum Pixel — portraits: a person's pixel art, an AI's animated sprite, or an initial.\n// For photos use shadcn's Avatar (it has the same ink-outlined tile under the Plum style).\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { PixelArt } from \"@/components/plum/pixel-icon\"\nimport type { PixelArtData } from \"@/components/plum/pixel-data\"\n\nconst TILE = \"flex flex-none items-center justify-center overflow-hidden border-2 border-(--pp-neutral)\"\n\nexport function PixelAvatar({\n  art,\n  sprite,\n  spriteFrame = 24,\n  spriteFrames = 24,\n  name,\n  tone = \"primary\",\n  size = 48,\n  ring,\n  className,\n}: {\n  /** A person: one of PIXEL_AVATARS by id, or your own 16×16 art. */\n  art?: PixelArtData | string\n  /** An AI or a character: a horizontal sprite sheet of square frames (the first 4 play as idle). */\n  sprite?: string\n  spriteFrame?: number\n  spriteFrames?: number\n  /** No picture: the first character of `name` on a colour (admin lists). */\n  name?: string\n  tone?: \"primary\" | \"secondary\" | \"accent\"\n  size?: number\n  /** A ring (CSS colour) that marks \"it's you\" or whose turn it is. */\n  ring?: string\n  className?: string\n}) {\n  const style: React.CSSProperties = { width: size, height: size }\n  const ringClass = ring ? \"outline-2 outline-offset-2 outline-solid outline-(--pp-ring)\" : undefined\n  if (ring) (style as Record<string, string | number>)[\"--pp-ring\"] = ring\n  if (sprite) {\n    const k = Math.max(1, Math.floor((size - 4) / spriteFrame)) // integer scale keeps pixels crisp\n    const f = spriteFrame * k\n    return (\n      <div data-slot=\"pixel-avatar\" className={cn(TILE, \"rounded-(--pp-radius-xl) bg-(--pp-avatar-ai-bg)\", ringClass, className)} style={style}>\n        <div\n          className=\"animate-pp-sprite bg-no-repeat [image-rendering:pixelated] motion-reduce:animate-none\"\n          style={\n            {\n              width: f,\n              height: f,\n              backgroundImage: `url(${sprite})`,\n              backgroundSize: `${spriteFrame * spriteFrames * k}px ${f}px`,\n              \"--pp-frame-w\": `${f}px`,\n            } as React.CSSProperties\n          }\n        />\n      </div>\n    )\n  }\n  if (!art && name) {\n    return (\n      <span\n        data-slot=\"pixel-avatar\"\n        aria-hidden=\"true\"\n        className={cn(TILE, \"font-bold text-foreground shadow-(--pp-shadow-pixel-sm)\", ringClass, className)}\n        style={{ ...style, background: `var(--pp-${tone})`, fontSize: Math.round(size * 0.43) }}\n      >\n        {[...name][0]?.toUpperCase()}\n      </span>\n    )\n  }\n  return (\n    <div data-slot=\"pixel-avatar\" className={cn(TILE, \"rounded-(--pp-radius-xl) bg-(--pp-avatar-bg)\", ringClass, className)} style={style}>\n      <PixelArt art={art ?? \"cat\"} size={Math.round(size * 0.8)} />\n    </div>\n  )\n}\n\n/** Overlapping portraits (-12px), e.g. three AI faces on an entry tile. */\nexport function AvatarStack({ className, children }: { className?: string; children: React.ReactNode }) {\n  return <div className={cn(\"flex *:not-first:-ml-3\", className)}>{children}</div>\n}\n",
+      "target": "@components/plum/pixel-avatar.tsx"
+    }
+  ]
+}

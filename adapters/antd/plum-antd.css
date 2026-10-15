@@ -1,0 +1,21 @@
+/* Plum Pixel — the one antd surface the semantic API doesn't reach: the dropdown menu box. */
+.pp-antd-float .ant-dropdown-menu {
+  border: var(--pp-border-ink) solid var(--pp-neutral);
+  box-shadow: var(--pp-shadow-pixel-sm);
+}
+
+/* On a phone held upright the modal becomes a bottom sheet (same switch as Plum Pixel's MOBILE_QUERY). */
+@media (orientation: portrait) and (max-width: 1100px) {
+  .pp-antd-modal-wrap { display: flex; align-items: flex-end; }
+  .pp-antd-modal-wrap > .ant-modal { top: 0; width: 100% !important; max-width: var(--pp-mobile-content-max); margin: 0 auto; padding-bottom: 0; vertical-align: bottom; }
+  .pp-antd-modal.ant-modal-container {
+    max-height: 90dvh;
+    overflow-y: auto;
+    border-bottom: 0 !important;
+    border-radius: var(--pp-radius-2xl) var(--pp-radius-2xl) 0 0;
+    box-shadow: none !important;
+    padding: var(--pp-space-4) var(--pp-space-4) var(--pp-space-6) !important;
+  }
+  .pp-antd-modal-footer { position: sticky; bottom: 0; display: flex; gap: var(--pp-space-2); padding-top: var(--pp-space-3); border-top: var(--pp-border-hair) solid var(--pp-base-200); background: var(--pp-base-100); }
+  .pp-antd-modal-footer > .ant-btn { flex: 1; margin: 0 !important; }
+}

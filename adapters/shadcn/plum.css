@@ -1,0 +1,768 @@
+/* Plum Pixel — the shadcn style.
+   Each rule replaces shadcn nova's rule for the same cn-* hook. Hooks not listed here keep nova,
+   adjusted by the principles in build/compile.ts (floating layers get the ink outline and the
+   2px hard shadow, scrims lose the blur, menu rows get roomier).
+   Values come from --pp-* tokens or from shadcn's semantic colours, which the Plum theme points at
+   --pp-* tokens. Nothing is hardcoded except Tailwind's own spacing and type steps. */
+.style-plum {
+  /* MARK: Button — pill, 2px ink outline on filled variants, Plum sizes (24/32/48/64) */
+  .cn-button {
+    @apply rounded-(--pp-radius-btn) border border-transparent bg-clip-border text-sm leading-none font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) active:not-aria-[haspopup]:scale-95 disabled:shadow-none aria-invalid:border-destructive [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-button-variant-default {
+    @apply border-2 border-(--pp-neutral) bg-primary text-primary-foreground hover:bg-(--pp-primary-focus) focus-visible:outline-primary;
+  }
+
+  .cn-button-variant-secondary {
+    @apply border-2 border-(--pp-neutral) bg-secondary text-secondary-foreground hover:bg-(--pp-neutral-focus) aria-expanded:bg-(--pp-neutral-focus);
+  }
+
+  .cn-button-variant-outline {
+    @apply border-2 border-(--pp-neutral) bg-(--pp-base-100) text-foreground hover:bg-(--pp-paper-hover) aria-expanded:bg-(--pp-paper-hover);
+  }
+
+  .cn-button-variant-ghost {
+    @apply bg-transparent text-current hover:bg-foreground/20 aria-expanded:bg-foreground/20 focus-visible:outline-current;
+  }
+
+  .cn-button-variant-destructive {
+    @apply border-destructive bg-destructive text-(--pp-error-content) hover:bg-destructive/90 focus-visible:outline-destructive;
+  }
+
+  .cn-button-variant-link {
+    @apply bg-transparent font-normal text-current underline underline-offset-4;
+  }
+
+  /* Added by a codemod: the button that points at something already in progress. */
+  .cn-button-variant-cream {
+    @apply border-2 border-(--pp-neutral) bg-(--pp-cream) text-foreground hover:bg-(--pp-cream-hover) aria-expanded:bg-(--pp-cream-hover);
+  }
+
+  .cn-button-size-xs {
+    @apply h-(--pp-control-xs) gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3;
+  }
+
+  .cn-button-size-sm {
+    @apply h-(--pp-control-sm) gap-1 px-3 text-sm [&_svg:not([class*='size-'])]:size-3.5;
+  }
+
+  .cn-button-size-default {
+    @apply h-(--pp-control-md) gap-1 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
+  }
+
+  .cn-button-size-lg {
+    @apply h-(--pp-control-lg) gap-2 px-6 text-lg;
+  }
+
+  .cn-button-size-icon-xs {
+    @apply size-(--pp-control-xs) rounded-full [&_svg:not([class*='size-'])]:size-3;
+  }
+
+  .cn-button-size-icon-sm {
+    @apply size-(--pp-control-sm) rounded-full;
+  }
+
+  .cn-button-size-icon {
+    @apply size-(--pp-control-md) rounded-full;
+  }
+
+  .cn-button-size-icon-lg {
+    @apply size-(--pp-control-lg) rounded-full;
+  }
+
+  /* MARK: Badge — 20px pill, 14px text */
+  .cn-badge {
+    @apply h-5 gap-1 rounded-(--pp-radius-btn) border px-[9px] text-sm leading-5 font-normal transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
+  }
+
+  .cn-badge-variant-default {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+
+  .cn-badge-variant-secondary {
+    @apply border-secondary bg-secondary text-secondary-foreground;
+  }
+
+  .cn-badge-variant-outline {
+    @apply border-(--pp-neutral) bg-transparent text-foreground;
+  }
+
+  .cn-badge-variant-destructive {
+    @apply border-destructive bg-destructive text-(--pp-error-content);
+  }
+
+  .cn-badge-variant-ghost {
+    @apply border-muted bg-muted text-foreground;
+  }
+
+  .cn-badge-variant-link {
+    @apply border-transparent text-current underline underline-offset-4;
+  }
+
+  /* Added by a codemod: Plum's status and category tones. */
+  .cn-badge-variant-info {
+    @apply border-transparent bg-(--pp-info) text-(--pp-info-content);
+  }
+
+  .cn-badge-variant-success {
+    @apply border-transparent bg-(--pp-success) text-(--pp-success-content);
+  }
+
+  .cn-badge-variant-warning {
+    @apply border-transparent bg-(--pp-warning) text-(--pp-warning-content);
+  }
+
+  .cn-badge-variant-accent {
+    @apply border-(--pp-accent) bg-(--pp-accent) text-(--pp-accent-content);
+  }
+
+  .cn-badge-variant-pink {
+    @apply border-(--pp-secondary) bg-(--pp-secondary) text-(--pp-secondary-content);
+  }
+
+  .cn-badge-variant-count {
+    @apply min-w-5 justify-center border-transparent bg-(--pp-error) px-1.5 font-bold text-(--pp-white) tabular-nums;
+  }
+
+  /* MARK: Card = Panel — ink outline + 4px hard shadow, 16px radius, 20px padding */
+  .cn-card {
+    @apply gap-(--card-spacing) overflow-hidden rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card py-(--card-spacing) text-sm text-card-foreground shadow-(--pp-shadow-pixel) [--card-spacing:--spacing(5)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 mobile:rounded-(--pp-radius-xl) mobile:[--card-spacing:--spacing(3)];
+  }
+
+  .cn-card-header {
+    @apply gap-1 px-(--card-spacing) [.border-b]:pb-(--card-spacing);
+  }
+
+  .cn-card-title {
+    @apply text-base leading-6 font-bold;
+  }
+
+  .cn-card-description {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .cn-card-content {
+    @apply px-(--card-spacing);
+  }
+
+  .cn-card-footer {
+    @apply px-(--card-spacing) pb-(--card-spacing);
+  }
+
+  /* MARK: Input / Textarea — 48px, hairline at 20% ink, pill */
+  .cn-input {
+    @apply h-(--pp-control-md) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-0 text-base leading-6 transition-colors file:h-6 file:text-sm file:font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 disabled:border-muted disabled:bg-muted aria-invalid:border-destructive;
+  }
+
+  .cn-textarea {
+    @apply min-h-(--pp-control-md) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-2 text-sm leading-7 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 disabled:border-muted disabled:bg-muted aria-invalid:border-destructive;
+  }
+
+  /* MARK: Label */
+  .cn-label {
+    @apply gap-2 text-sm leading-5 font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50;
+  }
+
+  .cn-label-aria {
+    @apply peer-data-disabled:opacity-50;
+  }
+
+  /* MARK: Select — trigger looks like the input; the list is a floating layer */
+  .cn-select-trigger {
+    @apply gap-2 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-3 pl-4 text-sm font-semibold transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-placeholder:font-normal data-placeholder:text-muted-foreground data-[size=default]:h-(--pp-control-md) data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pl-3 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-select-trigger-icon {
+    @apply size-4 text-foreground;
+  }
+
+  .cn-select-content {
+    @apply min-w-36 rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-popover text-popover-foreground shadow-(--pp-shadow-pixel-sm) duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2;
+  }
+
+  .cn-select-item {
+    @apply gap-2 rounded-(--pp-radius-lg) py-2 pr-8 pl-3 text-sm focus:bg-accent focus:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2;
+  }
+
+  .cn-select-group {
+    @apply scroll-my-1 p-1.5;
+  }
+
+  /* MARK: Tabs — boxed pill tabs; the selected tab is primary (see patches) */
+  .cn-tabs {
+    @apply gap-3;
+  }
+
+  .cn-tabs-list {
+    @apply rounded-(--pp-radius-btn) p-1 group-data-horizontal/tabs:h-auto data-[variant=line]:rounded-none mobile:group-data-horizontal/tabs:w-full;
+  }
+
+  .cn-tabs-trigger {
+    @apply h-(--pp-control-sm) gap-2 rounded-(--pp-radius-btn) border-0 px-4 text-sm leading-8 font-normal [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-tabs-content {
+    @apply text-sm;
+  }
+
+  /* MARK: Switch = Toggle — 48×24, ink fill when on */
+  /* Paper track; the knob is grey when off and ink when on (daisyUI toggle). */
+  .cn-switch {
+    @apply shrink-0 rounded-(--pp-radius-btn) border border-foreground/20 bg-(--pp-base-100) p-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground data-checked:border-foreground data-[size=default]:h-6 data-[size=default]:w-12 data-[size=sm]:h-5 data-[size=sm]:w-8;
+  }
+
+  .cn-switch-thumb {
+    @apply rounded-(--pp-radius-btn) data-checked:bg-foreground data-unchecked:bg-foreground/50 group-data-[size=default]/switch:size-5 group-data-[size=sm]/switch:size-4 group-data-[size=default]/switch:data-checked:translate-x-6 group-data-[size=sm]/switch:data-checked:translate-x-3 group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0;
+  }
+
+  /* MARK: Checkbox / Radio — 24px, ink fill when on */
+  .cn-checkbox {
+    @apply flex size-6 items-center justify-center rounded-(--pp-radius-lg) border border-foreground/20 bg-(--pp-base-100) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground aria-invalid:border-destructive data-checked:border-foreground data-checked:bg-foreground data-checked:text-(--pp-base-100);
+  }
+
+  .cn-checkbox-indicator {
+    @apply [&>svg]:size-4 [&>svg]:stroke-3;
+  }
+
+  .cn-radio-group {
+    @apply grid gap-2;
+  }
+
+  .cn-radio-group-item {
+    @apply flex size-6 rounded-full border border-foreground/20 bg-(--pp-base-100) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground aria-invalid:border-destructive data-checked:border-foreground;
+  }
+
+  .cn-radio-group-indicator {
+    @apply flex size-full items-center justify-center;
+  }
+
+  .cn-radio-group-indicator-icon {
+    @apply absolute top-1/2 left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground;
+  }
+
+  /* MARK: Dialog = Modal — ink outline + hard shadow; a bottom sheet on a phone */
+  .cn-dialog-overlay {
+    @apply bg-(--pp-scrim) duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+  }
+
+  .cn-dialog-content {
+    @apply grid max-h-[calc(100dvh-5em)] max-w-[calc(100%-2rem)] gap-4 overflow-y-auto rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-(--pp-base-100) p-6 text-sm text-foreground shadow-(--pp-shadow-pixel) duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 sm:max-w-lg mobile:top-auto mobile:bottom-0 mobile:max-h-[90dvh] mobile:max-w-(--pp-mobile-content-max) mobile:translate-y-0 mobile:rounded-b-none mobile:border-b-0 mobile:px-4 mobile:pt-4 mobile:pb-6 mobile:shadow-none mobile:data-open:zoom-in-100 mobile:data-open:slide-in-from-bottom-8;
+  }
+
+  .cn-dialog-close {
+    @apply absolute top-4 right-4;
+  }
+
+  .cn-dialog-header {
+    @apply gap-0.5;
+  }
+
+  .cn-dialog-footer {
+    @apply mt-2 gap-2 mobile:sticky mobile:bottom-0 mobile:flex-row mobile:border-t mobile:border-(--pp-base-200) mobile:bg-(--pp-base-100) mobile:pt-3 mobile:*:flex-1;
+  }
+
+  .cn-dialog-title {
+    @apply text-lg leading-7 font-bold;
+  }
+
+  .cn-dialog-description {
+    @apply text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3;
+  }
+
+  /* MARK: Table — uppercase 12px header on base-200, 16px cells, hairline rows */
+  .cn-table-container {
+    @apply relative w-full overflow-x-auto;
+  }
+
+  .cn-table {
+    @apply w-full caption-bottom text-base;
+  }
+
+  .cn-table-header {
+    @apply bg-muted [&_tr]:border-b [&_tr]:border-(--pp-base-200);
+  }
+
+  .cn-table-body {
+    @apply [&_tr:last-child]:border-0;
+  }
+
+  .cn-table-footer {
+    @apply border-t border-(--pp-base-200) bg-muted font-bold [&>tr]:last:border-b-0;
+  }
+
+  .cn-table-row {
+    @apply border-b border-(--pp-base-200) transition-colors hover:bg-(--pp-base-300)/50 data-[state=selected]:bg-(--pp-primary-soft);
+  }
+
+  .cn-table-row-aria {
+    @apply;
+  }
+
+  .cn-table-head {
+    @apply h-auto px-4 py-4 text-left align-middle text-xs leading-4 font-bold whitespace-nowrap text-foreground uppercase [&:has([role=checkbox])]:pr-0;
+  }
+
+  .cn-table-cell {
+    @apply p-4 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0;
+  }
+
+  .cn-table-caption {
+    @apply mt-4 text-sm text-muted-foreground;
+  }
+
+  /* MARK: Progress — 8px bar on 20% ink */
+  .cn-progress {
+    @apply h-2 rounded-full bg-(--pp-neutral)/20;
+  }
+
+  .cn-progress-track {
+    @apply h-2 rounded-full bg-(--pp-neutral)/20;
+  }
+
+  .cn-progress-indicator {
+    @apply rounded-full bg-primary;
+  }
+
+  .cn-progress-label {
+    @apply text-sm font-medium;
+  }
+
+  .cn-progress-value {
+    @apply ml-auto text-sm text-muted-foreground tabular-nums;
+  }
+
+  /* MARK: Slider = Range — 8px track, 24px paper thumb ringed in primary */
+  /* 24px track that paints an 8px rail, so the filled part reads as a thick bar (daisyUI range). */
+  .cn-slider-track {
+    @apply rounded-full bg-[linear-gradient(to_bottom,transparent_8px,color-mix(in_srgb,var(--pp-base-content)_10%,transparent)_8px,color-mix(in_srgb,var(--pp-base-content)_10%,transparent)_16px,transparent_16px)] data-horizontal:h-6 data-horizontal:w-full data-vertical:h-full data-vertical:w-6;
+  }
+
+  .cn-slider-range {
+    @apply rounded-full bg-primary;
+  }
+
+  .cn-slider-thumb {
+    @apply relative size-6 rounded-full border-[3px] border-primary bg-(--pp-base-100) transition-[color,box-shadow] after:absolute after:-inset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary;
+  }
+
+  /* MARK: Tooltip — dark ink chip, 4px radius */
+  .cn-tooltip-content {
+    @apply inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-sm leading-5 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0;
+  }
+
+  .cn-tooltip-arrow {
+    @apply size-2 translate-y-[calc(-50%-1px)] rotate-45 rounded-none;
+  }
+
+  /* MARK: Dropdown Menu / Popover — floating layers: ink outline + 2px hard shadow */
+  .cn-dropdown-menu-content {
+    @apply min-w-36 rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-popover p-1.5 text-popover-foreground shadow-(--pp-shadow-pixel-sm) duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2;
+  }
+
+  .cn-dropdown-menu-item {
+    @apply gap-2 rounded-(--pp-radius-lg) px-3 py-2 text-sm focus:bg-accent focus:text-accent-foreground data-inset:pl-8 data-[variant=destructive]:text-(--pp-error-text) data-[variant=destructive]:focus:bg-destructive/15 [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-dropdown-menu-checkbox-item {
+    @apply gap-2 rounded-(--pp-radius-lg) py-2 pr-8 pl-3 text-sm focus:bg-accent focus:text-accent-foreground data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-dropdown-menu-radio-item {
+    @apply gap-2 rounded-(--pp-radius-lg) py-2 pr-8 pl-3 text-sm focus:bg-accent focus:text-accent-foreground data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-dropdown-menu-label {
+    @apply px-3 py-1.5 text-xs font-bold text-muted-foreground data-inset:pl-8;
+  }
+
+  .cn-dropdown-menu-separator {
+    @apply -mx-1.5 my-1.5 h-px bg-(--pp-base-200);
+  }
+
+  .cn-dropdown-menu-sub-content {
+    @apply min-w-[96px] rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-popover p-1.5 text-popover-foreground shadow-(--pp-shadow-pixel-sm) duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+  }
+
+  .cn-dropdown-menu-subcontent {
+    @apply shadow-(--pp-shadow-pixel-sm);
+  }
+
+  .cn-popover-content {
+    @apply flex flex-col gap-2.5 rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-popover p-3 text-sm text-popover-foreground shadow-(--pp-shadow-pixel-sm) duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2;
+  }
+
+  .cn-popover-title {
+    @apply font-bold;
+  }
+
+  /* MARK: Calendar — sits inside the popover; selected day is primary */
+  .cn-calendar {
+    @apply p-1 [--cell-radius:var(--pp-radius-btn)] [--cell-size:--spacing(9)];
+  }
+
+  .cn-calendar-dropdown-root {
+    @apply border border-input has-focus:outline-2 has-focus:outline-solid has-focus:outline-foreground/20;
+  }
+
+  .cn-calendar-caption-label {
+    @apply h-7 pr-1 pl-2 font-bold;
+  }
+
+  /* MARK: Separator */
+  .cn-separator {
+    @apply shrink-0 bg-(--pp-base-300);
+  }
+
+  /* MARK: Toggle Group = Segmented — joined buttons, the pressed one is primary */
+  .cn-toggle {
+    @apply gap-1 rounded-(--pp-radius-btn) text-sm font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-toggle-variant-default {
+    @apply bg-transparent;
+  }
+
+  .cn-toggle-variant-outline {
+    @apply border border-(--pp-neutral) bg-secondary text-secondary-foreground hover:bg-(--pp-neutral-focus);
+  }
+
+  .cn-toggle-size-default {
+    @apply h-(--pp-control-sm) min-w-(--pp-control-sm) px-3;
+  }
+
+  .cn-toggle-size-sm {
+    @apply h-(--pp-control-xs) min-w-(--pp-control-xs) px-2 text-xs;
+  }
+
+  .cn-toggle-size-lg {
+    @apply h-(--pp-control-md) min-w-(--pp-control-md) px-4;
+  }
+
+  .cn-toggle-group {
+    @apply rounded-(--pp-radius-btn);
+  }
+
+  .cn-toggle-group-item {
+    @apply group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-3 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-(--pp-radius-btn) group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-(--pp-radius-btn) group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-(--pp-radius-btn) group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-(--pp-radius-btn) mobile:flex-1;
+  }
+
+  /* MARK: Alert — ink outline + hard shadow, tinted by status */
+  .cn-alert {
+    @apply grid gap-0.5 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) p-4 text-left text-sm shadow-(--pp-shadow-pixel) has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-alert-variant-default {
+    @apply bg-muted text-foreground;
+  }
+
+  .cn-alert-variant-destructive {
+    @apply bg-destructive text-(--pp-error-content) *:data-[slot=alert-description]:text-(--pp-error-content)/90;
+  }
+
+  .cn-alert-title {
+    @apply font-bold group-has-[>svg]/alert:col-start-2;
+  }
+
+  .cn-alert-description {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* MARK: Alert Dialog = ConfirmDialog — same surface as Dialog, left-aligned, sheet on a phone */
+  .cn-alert-dialog-overlay {
+    @apply bg-(--pp-scrim) duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+  }
+
+  .cn-alert-dialog-content {
+    @apply gap-4 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-(--pp-base-100) p-6 text-sm text-foreground shadow-(--pp-shadow-pixel) duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[size=default]:max-w-[calc(100%-2rem)] data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md mobile:top-auto mobile:bottom-0 mobile:translate-y-0 mobile:rounded-b-none mobile:border-b-0 mobile:px-4 mobile:pt-4 mobile:pb-6 mobile:shadow-none mobile:data-[size=default]:max-w-(--pp-mobile-content-max) mobile:data-[size=sm]:max-w-(--pp-mobile-content-max);
+  }
+
+  .cn-alert-dialog-header {
+    @apply grid grid-rows-[auto_1fr] place-items-start gap-0.5 text-left has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4;
+  }
+
+  .cn-alert-dialog-media {
+    @apply mb-2 inline-flex size-12 items-center justify-center rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-muted shadow-(--pp-shadow-pixel-sm) *:[svg:not([class*='size-'])]:size-6;
+  }
+
+  .cn-alert-dialog-title {
+    @apply text-lg leading-7 font-bold;
+  }
+
+  .cn-alert-dialog-description {
+    @apply text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3;
+  }
+
+  .cn-alert-dialog-footer {
+    @apply mt-2 gap-2 mobile:sticky mobile:bottom-0 mobile:flex-row mobile:border-t mobile:border-(--pp-base-200) mobile:bg-(--pp-base-100) mobile:pt-3 mobile:*:flex-1;
+  }
+
+  /* MARK: Sheet — side panel with an ink edge; from the bottom it has rounded top corners */
+  .cn-sheet-overlay {
+    @apply bg-(--pp-scrim);
+  }
+
+  .cn-sheet-content {
+    @apply fixed z-50 flex flex-col gap-4 border-(--pp-neutral) bg-(--pp-base-100) text-sm text-foreground transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[90dvh] data-[side=bottom]:rounded-t-(--pp-radius-2xl) data-[side=bottom]:border-t-2 data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r-2 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l-2 data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b-2 data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm;
+  }
+
+  .cn-sheet-close {
+    @apply absolute top-4 right-4;
+  }
+
+  .cn-sheet-header {
+    @apply gap-0.5 p-6 pb-0 mobile:p-4 mobile:pb-0;
+  }
+
+  .cn-sheet-footer {
+    @apply gap-2 p-6 pt-0 mobile:p-4 mobile:pt-0;
+  }
+
+  .cn-sheet-title {
+    @apply text-lg leading-7 font-bold text-foreground;
+  }
+
+  .cn-sheet-description {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* MARK: Drawer — the phone's bottom sheet */
+  .cn-drawer-overlay {
+    @apply bg-(--pp-scrim);
+  }
+
+  .cn-drawer-content {
+    @apply flex h-auto flex-col border-(--pp-neutral) bg-(--pp-base-100) text-sm text-foreground data-[vaul-drawer-direction=bottom]:rounded-t-(--pp-radius-2xl) data-[vaul-drawer-direction=bottom]:border-t-2 data-[vaul-drawer-direction=left]:rounded-r-(--pp-radius-2xl) data-[vaul-drawer-direction=left]:border-r-2 data-[vaul-drawer-direction=right]:rounded-l-(--pp-radius-2xl) data-[vaul-drawer-direction=right]:border-l-2 data-[vaul-drawer-direction=top]:rounded-b-(--pp-radius-2xl) data-[vaul-drawer-direction=top]:border-b-2;
+  }
+
+  .cn-drawer-popup {
+    @apply border-(--pp-neutral) bg-(--pp-base-100) text-sm text-foreground data-[swipe-direction=down]:rounded-t-(--pp-radius-2xl) data-[swipe-direction=down]:border-t-2 data-[swipe-direction=left]:rounded-r-(--pp-radius-2xl) data-[swipe-direction=left]:border-r-2 data-[swipe-direction=right]:rounded-l-(--pp-radius-2xl) data-[swipe-direction=right]:border-l-2 data-[swipe-direction=up]:rounded-b-(--pp-radius-2xl) data-[swipe-direction=up]:border-b-2;
+  }
+
+  .cn-drawer-title {
+    @apply text-lg leading-7 font-bold text-foreground;
+  }
+
+  /* MARK: Native Select — Plum's own select is native: pill, 48px, chevron at the right */
+  .cn-native-select {
+    @apply h-(--pp-control-md) w-full min-w-0 appearance-none rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-10 pl-4 text-sm font-semibold transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pr-8 data-[size=sm]:pl-3;
+  }
+
+  .cn-native-select-icon {
+    @apply top-1/2 right-4 size-4 -translate-y-1/2 text-foreground;
+  }
+
+  /* MARK: Input Group — the pill input with icons or buttons inside */
+  .cn-input-group {
+    @apply h-(--pp-control-md) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) transition-colors has-disabled:bg-muted has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:outline-foreground/20 has-[[data-slot][aria-invalid=true]]:border-destructive in-data-[slot=combobox-content]:focus-within:outline-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:rounded-(--pp-radius-2xl) has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:rounded-(--pp-radius-2xl) has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=inline-start]]:[&>input]:pl-2;
+  }
+
+  .cn-input-group-addon-align-inline-start {
+    @apply pl-4 has-[>button]:ml-[-0.4rem] has-[>kbd]:ml-[-0.15rem];
+  }
+
+  .cn-input-group-addon-align-inline-end {
+    @apply pr-4 has-[>button]:mr-[-0.4rem] has-[>kbd]:mr-[-0.15rem];
+  }
+
+  .cn-input-group-button-size-xs {
+    @apply h-7 gap-1 rounded-(--pp-radius-btn) px-3 [&>svg:not([class*='size-'])]:size-3.5;
+  }
+
+  .cn-input-group-button-size-icon-xs {
+    @apply size-7 rounded-full p-0 has-[>svg]:p-0;
+  }
+
+  .cn-input-group-button-size-icon-sm {
+    @apply size-8 rounded-full p-0 has-[>svg]:p-0;
+  }
+
+  .cn-input-group-input {
+    @apply h-full rounded-none border-0 bg-transparent px-4 shadow-none ring-0 focus-visible:outline-0 disabled:bg-transparent;
+  }
+
+  .cn-input-group-textarea {
+    @apply rounded-none border-0 bg-transparent px-4 py-2 shadow-none ring-0 focus-visible:outline-0 disabled:bg-transparent;
+  }
+
+  /* MARK: Combobox — the trigger chips look like the input */
+  .cn-combobox-chips {
+    @apply flex min-h-(--pp-control-md) flex-wrap items-center gap-1 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-1 text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-solid focus-within:outline-foreground/20 has-aria-invalid:border-destructive has-data-[slot=combobox-chip]:px-2;
+  }
+
+  .cn-combobox-chip {
+    @apply flex h-6 w-fit items-center justify-center gap-1 rounded-(--pp-radius-btn) bg-secondary px-2 text-xs font-medium whitespace-nowrap text-secondary-foreground has-data-[slot=combobox-chip-remove]:pr-0.5;
+  }
+
+  /* MARK: Command — the palette inside a dialog or popover */
+  .cn-command {
+    @apply rounded-(--pp-radius-xl)! bg-popover p-1.5 text-popover-foreground;
+  }
+
+  .cn-command-input-group {
+    @apply h-(--pp-control-md)! rounded-(--pp-radius-btn)! border-input! bg-(--pp-base-100)! shadow-none! *:data-[slot=input-group-addon]:pl-4!;
+  }
+
+  .cn-command-group {
+    @apply overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-bold **:[[cmdk-group-heading]]:text-muted-foreground;
+  }
+
+  .cn-command-item {
+    @apply relative flex cursor-default items-center gap-2 rounded-(--pp-radius-lg) px-3 py-2 text-sm outline-hidden select-none data-selected:bg-accent data-selected:text-accent-foreground [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  /* MARK: Input OTP — one cell per digit */
+  .cn-input-otp-group {
+    @apply rounded-(--pp-radius-xl) has-aria-invalid:border-destructive;
+  }
+
+  .cn-input-otp-slot {
+    @apply size-12 border-y border-r border-input bg-(--pp-base-100) text-base transition-all outline-none first:rounded-l-(--pp-radius-xl) first:border-l last:rounded-r-(--pp-radius-xl) aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:outline-2 data-[active=true]:outline-solid data-[active=true]:outline-foreground/20;
+  }
+
+  /* MARK: Avatar — a rounded square with an ink outline (pixel art inside looks right square) */
+  .cn-avatar {
+    @apply size-12 overflow-hidden rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-(--pp-avatar-bg) after:rounded-(--pp-radius-lg) data-[size=lg]:size-16 data-[size=sm]:size-9;
+  }
+
+  .cn-avatar-fallback {
+    @apply rounded-none bg-(--pp-avatar-bg) font-bold text-foreground;
+  }
+
+  .cn-avatar-image {
+    @apply rounded-none [image-rendering:pixelated];
+  }
+
+  .cn-avatar-badge {
+    @apply bg-primary text-primary-foreground ring-(--pp-base-100);
+  }
+
+  .cn-avatar-group-count {
+    @apply size-12 rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-muted text-sm font-bold text-foreground group-has-data-[size=lg]/avatar-group:size-16 group-has-data-[size=sm]/avatar-group:size-9;
+  }
+
+  /* MARK: Skeleton */
+  .cn-skeleton {
+    @apply animate-pulse rounded-(--pp-radius-lg) bg-(--pp-base-300);
+  }
+
+  /* MARK: Accordion — hairline rows, bold titles */
+  .cn-accordion-item {
+    @apply border-(--pp-base-300) not-last:border-b;
+  }
+
+  .cn-accordion-trigger {
+    @apply rounded-(--pp-radius-lg) py-4 text-left text-base font-bold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-foreground;
+  }
+
+  .cn-accordion-content {
+    @apply text-sm data-open:animate-accordion-down data-closed:animate-accordion-up;
+  }
+
+  .cn-accordion-content-inner {
+    @apply pt-0 pb-4;
+  }
+
+  /* MARK: Empty = EmptyState — a square pixel tile, a title, one sentence */
+  .cn-empty {
+    @apply gap-4 rounded-(--pp-radius-2xl) border-dashed px-6 py-14;
+  }
+
+  .cn-empty-media-icon {
+    @apply flex size-16 shrink-0 items-center justify-center border-2 border-(--pp-neutral) bg-muted text-foreground shadow-(--pp-shadow-pixel-sm) [&_svg:not([class*='size-'])]:size-8;
+  }
+
+  .cn-empty-title {
+    @apply text-lg leading-7 font-semibold;
+  }
+
+  .cn-empty-description {
+    @apply max-w-lg text-sm text-muted-foreground;
+  }
+
+  /* MARK: Item = ListRow */
+  .cn-item {
+    @apply rounded-(--pp-radius-xl) border text-sm [a]:hover:bg-muted;
+  }
+
+  .cn-item-variant-outline {
+    @apply border-(--pp-base-300) bg-card;
+  }
+
+  .cn-item-title {
+    @apply gap-2 text-sm leading-snug font-bold underline-offset-4;
+  }
+
+  /* MARK: Field — labels, hints, errors; a label wrapping a field is Plum's OptionCard */
+  /* Plum keeps the label and the typed text ink when a field is invalid: the red border and the message say it. */
+  .cn-field {
+    @apply gap-2;
+  }
+
+  .cn-field-label {
+    @apply gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-(--pp-radius-xl) has-[>[data-slot=field]]:border-2 has-[>[data-slot=field]]:border-(--pp-base-300) has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:transition-[border-color,background-color,box-shadow] has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:border-(--pp-neutral)/40 has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-offset-2 has-[>[data-slot=field]]:has-[:focus-visible]:outline-solid has-[>[data-slot=field]]:has-[:focus-visible]:outline-(--pp-neutral-focus) has-[>[data-slot=field]]:has-data-checked:border-(--pp-neutral) has-[>[data-slot=field]]:has-data-checked:bg-(--pp-primary-soft) has-[>[data-slot=field]]:has-data-checked:shadow-(--pp-shadow-pixel-sm) *:data-[slot=field]:p-3;
+  }
+
+  .cn-field-title {
+    @apply gap-2 text-sm leading-snug font-bold group-data-[disabled=true]/field:opacity-50;
+  }
+
+  .cn-field-description {
+    @apply text-left text-xs text-(--pp-ink-subtle) [[data-variant=legend]+&]:-mt-1.5;
+  }
+
+  .cn-field-error {
+    @apply text-xs text-(--pp-error-text);
+  }
+
+  .cn-field-legend {
+    @apply mb-1.5 font-bold data-[variant=label]:text-sm data-[variant=legend]:text-base;
+  }
+
+  /* MARK: Sidebar — Plum's dark plum navigation: roomy rows, the current page in primary */
+  .cn-sidebar-group-label {
+    @apply h-8 rounded-(--pp-radius-lg) px-3 text-xs font-bold text-sidebar-foreground/60 ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4;
+  }
+
+  .cn-sidebar-menu {
+    @apply gap-1;
+  }
+
+  .cn-sidebar-menu-button {
+    @apply gap-3 rounded-(--pp-radius-xl) px-3 text-left text-[15px] text-sidebar-foreground/90 ring-sidebar-ring transition-[width,height,padding,background-color] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-2.5! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-active:shadow-(--pp-shadow-pixel-sm) data-open:hover:bg-sidebar-accent;
+  }
+
+  .cn-sidebar-menu-button-size-default {
+    @apply h-11 text-[15px];
+  }
+
+  .cn-sidebar-menu-button-size-sm {
+    @apply h-8 text-sm;
+  }
+
+  .cn-sidebar-menu-button-size-lg {
+    @apply h-14 text-base group-data-[collapsible=icon]:p-0!;
+  }
+
+  .cn-sidebar-menu-sub-button {
+    @apply h-9 gap-2 rounded-(--pp-radius-lg) px-3 text-sidebar-foreground/90 ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-4;
+  }
+
+  .cn-sidebar-menu-badge {
+    @apply pointer-events-none absolute right-2 flex h-5 min-w-5 rounded-(--pp-radius-btn) bg-(--pp-error) px-1.5 text-xs font-bold text-(--pp-error-content) peer-data-[size=default]/menu-button:top-3 peer-data-[size=lg]/menu-button:top-4.5 peer-data-[size=sm]/menu-button:top-1.5;
+  }
+
+  /* MARK: Menubar */
+  .cn-menubar {
+    @apply h-(--pp-control-sm) gap-0.5 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) p-[3px];
+  }
+
+  .cn-menubar-trigger {
+    @apply rounded-(--pp-radius-btn) px-3 py-0.5 text-sm font-semibold hover:bg-muted aria-expanded:bg-muted;
+  }
+
+  /* MARK: Kbd */
+  .cn-kbd {
+    @apply h-5 w-fit min-w-5 gap-1 rounded-sm border border-b-2 border-(--pp-neutral)/30 bg-(--pp-base-100) px-1 font-mono text-xs text-foreground in-data-[slot=tooltip-content]:border-transparent in-data-[slot=tooltip-content]:bg-(--pp-white)/15 in-data-[slot=tooltip-content]:text-(--pp-neutral-content) [&_svg:not([class*='size-'])]:size-3;
+  }
+}

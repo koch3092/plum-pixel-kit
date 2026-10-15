@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "description": "shadcn button with the Plum Pixel style (Base UI).",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "ui/button.tsx",
+      "type": "registry:ui",
+      "content": "import { Button as ButtonPrimitive } from \"@base-ui/react/button\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nconst buttonVariants = cva(\n  \"rounded-(--pp-radius-btn) border border-transparent bg-clip-border text-sm leading-none font-semibold duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) active:not-aria-[haspopup]:scale-95 aria-invalid:border-destructive [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:border-transparent disabled:bg-(--pp-neutral)/20 disabled:text-foreground/20 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"border-2 border-(--pp-neutral) bg-primary text-primary-foreground hover:bg-(--pp-primary-focus) focus-visible:outline-primary\",\n        outline: \"border-2 border-(--pp-neutral) bg-(--pp-base-100) text-foreground hover:bg-(--pp-paper-hover) aria-expanded:bg-(--pp-paper-hover)\",\n        secondary: \"border-2 border-(--pp-neutral) bg-secondary text-secondary-foreground hover:bg-(--pp-neutral-focus) aria-expanded:bg-(--pp-neutral-focus)\",\n        ghost: \"bg-transparent text-current hover:bg-foreground/20 aria-expanded:bg-foreground/20 focus-visible:outline-current\",\n        destructive: \"border-destructive bg-destructive text-(--pp-error-content) hover:bg-destructive/90 focus-visible:outline-destructive\",\n        link: \"bg-transparent font-normal text-current underline underline-offset-4\",\n        cream: \"border-2 border-(--pp-neutral) bg-(--pp-cream) text-foreground hover:bg-(--pp-cream-hover) aria-expanded:bg-(--pp-cream-hover)\",\n      },\n      size: {\n        default: \"h-(--pp-control-md) gap-1 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3\",\n        xs: \"h-(--pp-control-xs) gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3\",\n        sm: \"h-(--pp-control-sm) gap-1 px-3 text-sm [&_svg:not([class*='size-'])]:size-3.5\",\n        lg: \"h-(--pp-control-lg) gap-2 px-6 text-lg\",\n        icon: \"size-(--pp-control-md) rounded-full\",\n        \"icon-xs\": \"size-(--pp-control-xs) rounded-full [&_svg:not([class*='size-'])]:size-3\",\n        \"icon-sm\": \"size-(--pp-control-sm) rounded-full\",\n        \"icon-lg\": \"size-(--pp-control-lg) rounded-full\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n)\n\nfunction Button({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {\n  return (\n    <ButtonPrimitive\n      data-slot=\"button\"\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Button, buttonVariants }\n"
+    }
+  ]
+}

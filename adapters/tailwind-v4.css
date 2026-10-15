@@ -1,0 +1,60 @@
+/* Plum Pixel → Tailwind CSS 4. Import after tokens.css:
+     @import "tailwindcss";
+     @import "./plum-pixel/tokens.css";
+     @import "./plum-pixel/tailwind-v4.css";
+   Then bg-primary, text-ink-muted, border-neutral, rounded-btn, shadow-pixel, font-sans, mobile:… resolve to
+   the Plum Pixel variables. Opacity modifiers (bg-primary/30) work here. */
+@theme inline {
+  --color-primary: var(--pp-primary);
+  --color-primary-focus: var(--pp-primary-focus);
+  --color-primary-content: var(--pp-primary-content);
+  --color-primary-soft: var(--pp-primary-soft);
+  --color-secondary: var(--pp-secondary);
+  --color-secondary-focus: var(--pp-secondary-focus);
+  --color-secondary-content: var(--pp-secondary-content);
+  --color-accent: var(--pp-accent);
+  --color-accent-focus: var(--pp-accent-focus);
+  --color-accent-content: var(--pp-accent-content);
+  --color-neutral: var(--pp-neutral);
+  --color-neutral-focus: var(--pp-neutral-focus);
+  --color-neutral-content: var(--pp-neutral-content);
+  --color-base-100: var(--pp-base-100);
+  --color-base-200: var(--pp-base-200);
+  --color-base-300: var(--pp-base-300);
+  --color-base-content: var(--pp-base-content);
+  --color-ink-muted: var(--pp-ink-muted);
+  --color-ink-subtle: var(--pp-ink-subtle);
+  --color-ink-faint: var(--pp-ink-faint);
+  --color-line: var(--pp-line);
+  --color-scrim: var(--pp-scrim);
+  --color-info: var(--pp-info);
+  --color-info-content: var(--pp-info-content);
+  --color-success: var(--pp-success);
+  --color-success-content: var(--pp-success-content);
+  --color-warning: var(--pp-warning);
+  --color-warning-content: var(--pp-warning-content);
+  --color-warning-text: var(--pp-warning-text);
+  --color-error: var(--pp-error);
+  --color-error-content: var(--pp-error-content);
+  --color-error-text: var(--pp-error-text);
+  --color-cream: var(--pp-cream);
+  --color-cream-hover: var(--pp-cream-hover);
+  --color-paper-hover: var(--pp-paper-hover);
+  --color-tray: var(--pp-tray);
+  --color-avatar: var(--pp-avatar-bg);
+  --color-avatar-ai: var(--pp-avatar-ai-bg);
+  --color-tag-red: var(--pp-tag-red);
+  --color-tag-blue: var(--pp-tag-blue);
+  --color-tag-orange: var(--pp-tag-orange);
+  --color-tag-green: var(--pp-tag-green);
+  --color-tag-purple: var(--pp-tag-purple);
+  --color-chart-teal: var(--pp-chart-teal);
+  /* Plum Pixel's own variables are all --pp-*, so these Tailwind names can point at them directly. */
+  --font-sans: var(--font-pp-sans);
+  --font-mono: var(--font-pp-mono);
+  --radius-btn: var(--pp-radius-btn);
+  --radius-box: var(--pp-radius-2xl);
+  --shadow-pixel: var(--pp-shadow-pixel);
+  --shadow-pixel-sm: var(--pp-shadow-pixel-sm);
+}
+@custom-variant mobile (@media (orientation: portrait) and (max-width: 1100px));

@@ -1,0 +1,963 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "plum-pixel",
+  "homepage": "https://github.com/<you>/plum-pixel",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Plum Pixel theme",
+      "description": "Plum Pixel tokens (--pp-*), shadcn's colour variables pointed at them, the mobile: variant (phone held upright), Plum radii/shadows as utilities and the type styles (pp-stat, pp-body-sm …)."
+    },
+    {
+      "name": "init",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "Plum Pixel preset (Base UI)",
+      "description": "Start a new project already themed as Plum Pixel: npx shadcn create -n my-app -t vite -b base --preset <this file's URL>",
+      "dependencies": [
+        "shadcn@latest",
+        "class-variance-authority",
+        "cn",
+        "tw-animate-css",
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "description": "shadcn accordion with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "description": "shadcn alert with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "description": "shadcn alert-dialog with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "description": "shadcn aspect-ratio with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "description": "shadcn avatar with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "description": "shadcn badge with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "description": "shadcn breadcrumb with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "description": "shadcn button with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "description": "shadcn button-group with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/separator",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "description": "shadcn calendar with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "date-fns",
+        "lucide-react",
+        "react-day-picker@latest"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "description": "shadcn card with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "description": "shadcn carousel with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "description": "shadcn chart with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [
+        "@plum/card",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "description": "shadcn checkbox with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "description": "shadcn collapsible with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "description": "shadcn combobox with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/input-group",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "description": "shadcn command with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/dialog",
+        "@plum/input-group",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "description": "shadcn context-menu with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "description": "shadcn dialog with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "description": "shadcn drawer with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "description": "shadcn dropdown-menu with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "description": "shadcn empty with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "description": "shadcn field with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/label",
+        "@plum/separator",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "description": "shadcn form with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "description": "shadcn hover-card with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "description": "shadcn input with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "description": "shadcn input-group with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/input",
+        "@plum/textarea",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "description": "shadcn input-otp with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "input-otp",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "description": "shadcn item with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/separator",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "description": "shadcn label with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "description": "shadcn menubar with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/dropdown-menu",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "description": "shadcn navigation-menu with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "description": "shadcn pagination with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "description": "shadcn popover with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "description": "shadcn progress with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "description": "shadcn radio-group with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "description": "shadcn resizable with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "description": "shadcn scroll-area with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "description": "shadcn select with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "description": "shadcn separator with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "description": "shadcn sheet with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "description": "shadcn sidebar with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/input",
+        "@plum/separator",
+        "@plum/sheet",
+        "@plum/skeleton",
+        "@plum/theme",
+        "@plum/tooltip",
+        "@plum/use-mobile"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "description": "shadcn skeleton with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "description": "shadcn slider with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "description": "shadcn sonner with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "lucide-react",
+        "next-themes",
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "description": "shadcn spinner with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "description": "shadcn switch with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "description": "shadcn table with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "description": "shadcn tabs with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "description": "shadcn textarea with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "description": "shadcn toast with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "description": "shadcn toggle with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "description": "shadcn toggle-group with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@plum/theme",
+        "@plum/toggle"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "description": "shadcn tooltip with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "description": "shadcn kbd with the Plum Pixel style (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "description": "shadcn native-select with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "description": "shadcn direction with the Plum Pixel style (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook"
+    },
+    {
+      "name": "charts",
+      "type": "registry:component",
+      "title": "charts",
+      "description": "three small charts in plain SVG/HTML (no chart library):",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "entry-tile",
+      "type": "registry:component",
+      "title": "entry-tile",
+      "description": "EntryTile: a big tappable card that opens a place (the home page's grid of entries).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "fact-sheet",
+      "type": "registry:component",
+      "title": "fact-sheet",
+      "description": "FactSheet: the grey label/value grid at the top of a detail view; PageTitle for admin pages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "list-row",
+      "type": "registry:component",
+      "title": "list-row",
+      "description": "ListRow: one person or thing in a list (friends, requests, search results), over shadcn's Item.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/item",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "marks",
+      "type": "registry:component",
+      "title": "marks",
+      "description": "small marks: presence dots, stars, categorical squares, rank badges, search highlights, two-line cells.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/badge",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "note-pin",
+      "type": "registry:component",
+      "title": "note-pin",
+      "description": "NotePin: a numbered yellow pin for an open question in a prototype (\"待确认\").",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/badge",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "notices",
+      "type": "registry:component",
+      "title": "notices",
+      "description": "things that float over a page or take the whole screen:",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/progress",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "option-card",
+      "type": "registry:component",
+      "title": "option-card",
+      "description": "OptionCard: one choice in a grid of choices (modes, plans, companions).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "registry:component",
+      "title": "panel",
+      "description": "Panel: the card every page is built from, as a shortcut over shadcn's Card.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/card",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "picker-row",
+      "type": "registry:component",
+      "title": "picker-row",
+      "description": "PickerRow: on a phone, a grid of choices collapses to this one row; tap it to open a SwipeSheet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "pixel-avatar",
+      "type": "registry:component",
+      "title": "pixel-avatar",
+      "description": "portraits: a person's pixel art, an AI's animated sprite, or an initial.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/pixel-data",
+        "@plum/pixel-icon",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "pixel-data",
+      "type": "registry:component",
+      "title": "pixel-data",
+      "description": "pixel data: the 8×8 pixel icons, the 24×24 line icons (SVG paths) and the 16×16 portraits.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "pixel-icon",
+      "type": "registry:component",
+      "title": "pixel-icon",
+      "description": "pixel icons, line icons and pixel art, all drawn in SVG so they stay crisp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/pixel-data",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:component",
+      "title": "stat",
+      "description": "numbers: flat stat tiles inside a panel, and KPI cards for dashboards.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/card",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "swipe-sheet",
+      "type": "registry:component",
+      "title": "swipe-sheet",
+      "description": "SwipeSheet: the phone's full-screen picker. One big card in the middle and the edges of",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/badge",
+        "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "use-mobile-layout",
+      "type": "registry:component",
+      "title": "use-mobile-layout",
+      "description": "the one layout switch: a window held upright and no wider than a tablet's short side.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "admin-shell",
+      "type": "registry:block",
+      "title": "admin-shell",
+      "description": "AdminShell: the back-office frame. Dark plum header, a light square-cornered menu,",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/pixel-icon",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "app-shell",
+      "description": "AppShell: the player-side frame, one page in two shells.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/button",
+        "@plum/pixel-icon",
+        "@plum/sidebar",
+        "@plum/theme",
+        "@plum/use-mobile-layout"
+      ]
+    },
+    {
+      "name": "starter",
+      "type": "registry:item",
+      "title": "Plum Pixel starter",
+      "description": "The theme, 32 Plum-styled shadcn components and every Plum composite. Add recipes (app-shell, admin-shell) on their own.",
+      "registryDependencies": [
+        "@plum/theme",
+        "@plum/button",
+        "@plum/badge",
+        "@plum/card",
+        "@plum/input",
+        "@plum/textarea",
+        "@plum/label",
+        "@plum/field",
+        "@plum/native-select",
+        "@plum/select",
+        "@plum/checkbox",
+        "@plum/radio-group",
+        "@plum/switch",
+        "@plum/slider",
+        "@plum/progress",
+        "@plum/tabs",
+        "@plum/toggle-group",
+        "@plum/dialog",
+        "@plum/alert-dialog",
+        "@plum/sheet",
+        "@plum/popover",
+        "@plum/dropdown-menu",
+        "@plum/tooltip",
+        "@plum/calendar",
+        "@plum/table",
+        "@plum/pagination",
+        "@plum/alert",
+        "@plum/sonner",
+        "@plum/avatar",
+        "@plum/skeleton",
+        "@plum/empty",
+        "@plum/item",
+        "@plum/separator",
+        "@plum/charts",
+        "@plum/entry-tile",
+        "@plum/fact-sheet",
+        "@plum/list-row",
+        "@plum/marks",
+        "@plum/note-pin",
+        "@plum/notices",
+        "@plum/option-card",
+        "@plum/panel",
+        "@plum/picker-row",
+        "@plum/pixel-avatar",
+        "@plum/pixel-data",
+        "@plum/pixel-icon",
+        "@plum/stat",
+        "@plum/swipe-sheet",
+        "@plum/use-mobile-layout"
+      ]
+    }
+  ]
+}

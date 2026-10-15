@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "entry-tile",
+  "type": "registry:component",
+  "title": "entry-tile",
+  "description": "EntryTile: a big tappable card that opens a place (the home page's grid of entries).",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plum/theme"
+  ],
+  "files": [
+    {
+      "path": "plum/entry-tile.tsx",
+      "type": "registry:component",
+      "content": "// Plum Pixel — EntryTile: a big tappable card that opens a place (the home page's grid of entries).\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport function EntryTile({\n  title,\n  description,\n  art,\n  corner,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"title\"> & {\n  title: React.ReactNode\n  description?: React.ReactNode\n  /** Picture area (112px tall; 64px on a phone): pixel art, an image, an AvatarStack. */\n  art?: React.ReactNode\n  /** Pinned to the top-right corner, outside the button: a NotePin or a count badge. */\n  corner?: React.ReactNode\n}) {\n  return (\n    <div data-slot=\"entry-tile\" className=\"relative h-full\">\n      <button\n        type=\"button\"\n        className={cn(\n          \"flex size-full cursor-pointer flex-col justify-between rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-5 text-left shadow-(--pp-shadow-pixel) transition-[transform,background-color] duration-(--pp-duration-hover) hover:-translate-y-0.5 hover:bg-(--pp-paper-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pp-neutral-focus) mobile:rounded-(--pp-radius-xl) mobile:p-3\",\n          className\n        )}\n        {...props}\n      >\n        <div className=\"flex h-28 w-full items-center justify-center mobile:h-16\">{art}</div>\n        <div className=\"mt-3 mobile:mt-2\">\n          <div className=\"pp-tile-title\">{title}</div>\n          {description && <div className=\"mt-1 text-sm text-muted-foreground mobile:text-xs\">{description}</div>}\n        </div>\n      </button>\n      {corner && <div className=\"absolute top-3 right-3\">{corner}</div>}\n    </div>\n  )\n}\n",
+      "target": "@components/plum/entry-tile.tsx"
+    }
+  ]
+}

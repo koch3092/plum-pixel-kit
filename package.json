@@ -1,0 +1,21 @@
+{
+  "name": "plum-pixel",
+  "private": true,
+  "description": "Plum Pixel design system: tokens, the shadcn registry (Base UI + Radix), the antd 6 adapter and Tailwind mappings.",
+  "scripts": {
+    "setup": "git clone --filter=blob:none --no-checkout https://github.com/shadcn-ui/ui vendor/shadcn-ui && git -C vendor/shadcn-ui sparse-checkout set apps/v4/registry && git -C vendor/shadcn-ui checkout 4233ed1caded8c38f4bc14b14afe1f93ebcaf966",
+    "build": "tsx build/tokens.ts && tsx build/theme.ts && tsx build/compile.ts base && tsx build/compile.ts radix && tsx build/registry.ts",
+    "verify": "node build/verify.mjs"
+  },
+  "devDependencies": {
+    "cn": "^0.2.4",
+    "postcss": "^8.5.30",
+    "postcss-selector-parser": "^7.1.6",
+    "ts-morph": "^26.0.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
