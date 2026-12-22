@@ -1,0 +1,37 @@
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { RouterProvider, useRouter } from "./docs/router"
+import { SettingsProvider } from "./docs/settings"
+import { DocsShell } from "./docs/Shell"
+import { ComponentDetailPage } from "./docs/pages/ComponentDetailPage"
+import { ComponentsIndexPage } from "./docs/pages/ComponentsIndexPage"
+import { FoundationsPage } from "./docs/pages/FoundationsPage"
+import { GettingStartedPage } from "./docs/pages/GettingStartedPage"
+import { HomePage } from "./docs/pages/HomePage"
+
+function RouteOutlet() {
+  const { segments } = useRouter()
+  const [first, second] = segments
+
+  if (!first) return <HomePage />
+  if (first === "getting-started") return <GettingStartedPage />
+  if (first === "foundations") return <FoundationsPage topic={second} />
+  if (first === "components") {
+    if (second && !second.startsWith("?")) return <ComponentDetailPage slug={second.split("?")[0]} />
+    return <ComponentsIndexPage />
+  }
+  return <HomePage />
+}
+
+export default function App() {
+  return (
+    <SettingsProvider>
+      <RouterProvider>
+        <TooltipProvider>
+          <DocsShell>
+            <RouteOutlet />
+          </DocsShell>
+        </TooltipProvider>
+      </RouterProvider>
+    </SettingsProvider>
+  )
+}

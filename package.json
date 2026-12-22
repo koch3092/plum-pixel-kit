@@ -5,7 +5,10 @@
   "scripts": {
     "setup": "git clone --filter=blob:none --no-checkout https://github.com/shadcn-ui/ui vendor/shadcn-ui && git -C vendor/shadcn-ui sparse-checkout set apps/v4/registry && git -C vendor/shadcn-ui checkout 4233ed1caded8c38f4bc14b14afe1f93ebcaf966",
     "build": "tsx build/tokens.ts && tsx build/theme.ts && tsx build/compile.ts base && tsx build/compile.ts radix && tsx build/registry.ts",
-    "verify": "node build/verify.mjs"
+    "verify": "node build/verify.mjs",
+    "site:sync": "node site/scripts/sync-registry.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
   },
   "devDependencies": {
     "cn": "^0.2.4",

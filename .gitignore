@@ -2,3 +2,10 @@ node_modules/
 out/
 vendor/
 .verify/
+site/dist/
+site/src/generated/
+site/src/components/
+site/src/hooks/
+site/public/r/
+site/public/registry.json
+site/public/assets/
