@@ -123,7 +123,7 @@ git add -A && git commit -m "…" && git push
 - 只有浅色。
 - 需要 React 19：React 18 下 Radix 版用 `asChild` 打开的浮层会跑到屏幕外，Base UI 版会报 ref 丢失的警告。
 - 仓库要公开：`create --preset` 和 `apply` 取预设时不能带令牌。
-- antd 适配器的差距：页签是下划线样式、开关配色相反、滑块已选段偏细、`Tag` 用 antd 自己的色板（[docs/antd.md](docs/antd.md)）。
+- antd 适配器的差距：页签是下划线样式、滑块已选段偏细、`Tag` 用 antd 自己的色板（[docs/antd.md](docs/antd.md)）。
 
 ## 目录
 

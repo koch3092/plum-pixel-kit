@@ -7,7 +7,8 @@
 | variant | 用在 |
 |---|---|
 | `default`（主色） | 当前、进行中 |
-| `secondary`（深色） | 中性的类别 |
+| `secondary`（暖灰） | 中性的类别、多选标签 |
+| `ink`（深色） | 深紫反差标签 |
 | `outline` | 休息中、标签 |
 | `ghost` | 安静的属性（均衡、离线） |
 | `destructive` | 封禁、超时 |
@@ -16,4 +17,4 @@
 | `pink` | 角色名、最高等级 |
 | `count` | 未读数（红底深红字 6.0:1，只放数字，按钮的 aria-label 里说清楚）。原来的红底白字只有 2.8:1 |
 
-后六种是 Plum 加进 shadcn Badge 的（改过的原件）。等级用组合组件 `LevelBadge`。
+`ink` 和后六种是 Plum 加进 shadcn Badge 的（改过的原件）。等级用组合组件 `LevelBadge`。

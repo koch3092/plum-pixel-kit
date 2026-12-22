@@ -193,8 +193,8 @@
   --popover-foreground: var(--pp-base-content);
   --primary: var(--pp-primary);
   --primary-foreground: var(--pp-primary-content);
-  --secondary: var(--pp-neutral);
-  --secondary-foreground: var(--pp-neutral-content);
+  --secondary: var(--pp-base-300);
+  --secondary-foreground: var(--pp-base-content);
   --muted: var(--pp-base-200);
   --muted-foreground: var(--pp-ink-muted);
   --accent: var(--pp-base-200);
@@ -228,8 +228,8 @@
   --popover-foreground: var(--pp-base-content);
   --primary: var(--pp-primary);
   --primary-foreground: var(--pp-primary-content);
-  --secondary: var(--pp-neutral);
-  --secondary-foreground: var(--pp-neutral-content);
+  --secondary: var(--pp-base-300);
+  --secondary-foreground: var(--pp-base-content);
   --muted: var(--pp-base-200);
   --muted-foreground: var(--pp-ink-muted);
   --accent: var(--pp-base-200);

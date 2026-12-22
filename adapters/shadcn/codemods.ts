@@ -9,9 +9,9 @@ export type Codemod = { file: string; why: string; find: string; replace: string
 export const CODEMODS: Codemod[] = [
   {
     file: "ui/button.tsx",
-    why: "Plum's 'cream' variant: the button that points at something already in progress (回到专注).",
+    why: "Plum's extra button tones: 'cream' (points at something already in progress, 回到专注) and 'ink' (dark plum emphasis after secondary became warm grey).",
     find: `link: "cn-button-variant-link",`,
-    replace: `link: "cn-button-variant-link",\n        cream: "cn-button-variant-cream",`,
+    replace: `link: "cn-button-variant-link",\n        cream: "cn-button-variant-cream",\n        ink: "cn-button-variant-ink",`,
   },
   {
     file: "ui/button.tsx",
@@ -103,9 +103,10 @@ export const CODEMODS: Codemod[] = [
   },
   {
     file: "ui/badge.tsx",
-    why: "Plum's status and category tones: info, success, warning, accent (amber, 演示), pink (roles, top rank) and count (dark-red number on red).",
+    why: "Plum's status and category tones: ink (dark plum), info, success, warning, accent (amber, 演示), pink (roles, top rank) and count (dark-red number on red).",
     find: `link: "cn-badge-variant-link",`,
     replace: `link: "cn-badge-variant-link",
+        ink: "cn-badge-variant-ink",
         info: "cn-badge-variant-info",
         success: "cn-badge-variant-success",
         warning: "cn-badge-variant-warning",

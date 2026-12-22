@@ -1,6 +1,6 @@
 # ToggleGroup（分段控件）
 
-连在一起的一排按钮，选一个值。Plum 的分段控件 = `variant="outline" spacing={0}`：未选段深色，选中段主色。
+连在一起的一排按钮，选一个值。Plum 的分段控件 = `variant="outline" spacing={0}`：未选段暖灰（`secondary`），选中段主色。
 
 **安装** `npx shadcn add @plum/toggle-group`
 

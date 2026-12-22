@@ -84,9 +84,9 @@ function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "
         paddingInlineSM: px("space-4"),
         paddingInlineLG: px("space-8"),
         contentFontSizeLG: 18,
-        primaryShadow: "none",
-        defaultShadow: "none",
-        dangerShadow: "none",
+        primaryShadow: v("shadow-pixel-sm"),
+        defaultShadow: v("shadow-pixel-sm"),
+        dangerShadow: v("shadow-pixel-sm"),
         defaultBg: c("base-100"),
         defaultColor: c("base-content"),
         defaultBorderColor: c("neutral"),
@@ -145,7 +145,7 @@ function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "
         rowSelectedBg: c("primary-soft"),
         cellPaddingBlock: px("space-4"),
         cellPaddingInline: px("space-4"),
-        cellFontSize: 16,
+        cellFontSize: 14,
         headerBorderRadius: px("radius-2xl"),
       },
       Tabs: { inkBarColor: c("primary"), itemColor: c("ink-faint"), itemHoverColor: c("base-content"), itemSelectedColor: c("base-content"), itemActiveColor: c("base-content") },
@@ -182,7 +182,7 @@ function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "
         colorBorder: c("neutral"),
       },
       Checkbox: { colorPrimary: c("base-content"), colorPrimaryHover: c("base-content"), controlInteractiveSize: 24, borderRadiusSM: px("radius-lg"), colorWhite: c("base-100") },
-      Switch: { colorPrimary: c("base-content"), colorPrimaryHover: c("neutral-focus"), trackHeight: 24, trackMinWidth: 48, handleSize: 20, trackPadding: 2, handleBg: c("base-100"), handleShadow: "none" },
+      Switch: { colorPrimary: c("primary"), colorPrimaryHover: c("primary-focus"), trackHeight: 24, trackMinWidth: 48, handleSize: 20, trackPadding: 2, handleBg: c("base-100"), handleShadow: "none" },
       Slider: {
         railSize: 8,
         controlSize: 24,
@@ -214,7 +214,7 @@ function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "
         const solid = props.type === "primary" || props.variant === "solid"
         if (props.disabled) return {}
         if (props.type === "link") return { root: { textDecoration: "underline", textUnderlineOffset: 4, fontWeight: 400 } }
-        if (props.danger && solid) return { root: { borderColor: c("error"), color: v("error-content") } }
+        if (props.danger && solid) return { root: { borderWidth: v("border-ink"), borderColor: v("neutral"), color: v("error-content") } }
         if (solid || props.type === "default" || (!props.type && !props.variant)) return { root: { borderWidth: v("border-ink"), borderColor: v("neutral") } }
         return {}
       },

@@ -5,30 +5,34 @@
    Values come from --pp-* tokens or from shadcn's semantic colours, which the Plum theme points at
    --pp-* tokens. Nothing is hardcoded except Tailwind's own spacing and type steps. */
 .style-plum {
-  /* MARK: Button — pill, 2px ink outline on filled variants, Plum sizes (24/32/40→48 on a phone/64).
+  /* MARK: Button — pill, 2px ink outline + 2px hard shadow on boxed variants (press sinks 2px into the shadow), Plum sizes (24/32/40→48 on a phone/64).
      Side padding = half the height (lg: the 1.9rem corner), so a two-character label never sits inside the round ends. */
   .cn-button {
-    @apply rounded-(--pp-radius-btn) border border-transparent bg-clip-border text-sm leading-none font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) active:not-aria-[haspopup]:scale-95 disabled:shadow-none aria-invalid:border-destructive [&_svg:not([class*='size-'])]:size-4;
+    @apply rounded-(--pp-radius-btn) border border-transparent bg-clip-border text-sm leading-none font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) disabled:translate-0 disabled:shadow-none aria-invalid:border-destructive [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-button-variant-default {
-    @apply border-2 border-(--pp-neutral) bg-primary text-primary-foreground hover:bg-(--pp-primary-focus) focus-visible:outline-primary;
+    @apply border-2 border-(--pp-neutral) bg-primary text-primary-foreground shadow-(--pp-shadow-pixel-sm) hover:bg-(--pp-primary-focus) active:not-aria-[haspopup]:translate-x-0.5 active:not-aria-[haspopup]:translate-y-0.5 active:not-aria-[haspopup]:shadow-none focus-visible:outline-primary;
   }
 
   .cn-button-variant-secondary {
-    @apply border-2 border-(--pp-neutral) bg-secondary text-secondary-foreground hover:bg-(--pp-neutral-focus) aria-expanded:bg-(--pp-neutral-focus);
+    @apply border-2 border-(--pp-neutral) bg-secondary text-secondary-foreground shadow-(--pp-shadow-pixel-sm) hover:bg-[color-mix(in_srgb,var(--pp-base-300)_88%,var(--pp-neutral))] aria-expanded:bg-[color-mix(in_srgb,var(--pp-base-300)_88%,var(--pp-neutral))] active:not-aria-[haspopup]:translate-x-0.5 active:not-aria-[haspopup]:translate-y-0.5 active:not-aria-[haspopup]:shadow-none;
+  }
+
+  .cn-button-variant-ink {
+    @apply border-2 border-(--pp-neutral) bg-(--pp-neutral) text-(--pp-neutral-content) shadow-(--pp-shadow-pixel-sm) hover:bg-(--pp-neutral-focus) aria-expanded:bg-(--pp-neutral-focus) active:not-aria-[haspopup]:translate-x-0.5 active:not-aria-[haspopup]:translate-y-0.5 active:not-aria-[haspopup]:shadow-none;
   }
 
   .cn-button-variant-outline {
-    @apply border-2 border-(--pp-neutral) bg-(--pp-base-100) text-foreground hover:bg-(--pp-paper-hover) aria-expanded:bg-(--pp-paper-hover);
+    @apply border-2 border-(--pp-neutral) bg-(--pp-base-100) text-foreground shadow-(--pp-shadow-pixel-sm) hover:bg-(--pp-paper-hover) aria-expanded:bg-(--pp-paper-hover) active:not-aria-[haspopup]:translate-x-0.5 active:not-aria-[haspopup]:translate-y-0.5 active:not-aria-[haspopup]:shadow-none;
   }
 
   .cn-button-variant-ghost {
-    @apply bg-transparent text-current hover:bg-foreground/20 aria-expanded:bg-foreground/20 focus-visible:outline-current;
+    @apply bg-transparent text-current hover:bg-foreground/15 aria-expanded:bg-foreground/15 active:not-aria-[haspopup]:scale-95 focus-visible:outline-current;
   }
 
   .cn-button-variant-destructive {
-    @apply border-2 border-(--pp-neutral) bg-destructive text-(--pp-error-content) hover:bg-destructive/90 focus-visible:outline-destructive;
+    @apply border-2 border-(--pp-neutral) bg-destructive text-(--pp-error-content) shadow-(--pp-shadow-pixel-sm) hover:bg-destructive/90 active:not-aria-[haspopup]:translate-x-0.5 active:not-aria-[haspopup]:translate-y-0.5 active:not-aria-[haspopup]:shadow-none focus-visible:outline-destructive;
   }
 
   .cn-button-variant-link {
@@ -37,7 +41,7 @@
 
   /* Added by a codemod: the button that points at something already in progress. */
   .cn-button-variant-cream {
-    @apply border-2 border-(--pp-neutral) bg-(--pp-cream) text-foreground hover:bg-(--pp-cream-hover) aria-expanded:bg-(--pp-cream-hover);
+    @apply border-2 border-(--pp-neutral) bg-(--pp-cream) text-foreground shadow-(--pp-shadow-pixel-sm) hover:bg-(--pp-cream-hover) aria-expanded:bg-(--pp-cream-hover) active:not-aria-[haspopup]:translate-x-0.5 active:not-aria-[haspopup]:translate-y-0.5 active:not-aria-[haspopup]:shadow-none;
   }
 
   .cn-button-size-xs {
@@ -100,7 +104,11 @@
   }
 
   .cn-badge-variant-secondary {
-    @apply border-secondary bg-secondary text-secondary-foreground;
+    @apply border-(--pp-neutral)/30 bg-secondary text-secondary-foreground;
+  }
+
+  .cn-badge-variant-ink {
+    @apply border-(--pp-neutral) bg-(--pp-neutral) text-(--pp-neutral-content);
   }
 
   .cn-badge-variant-outline {
@@ -226,14 +234,13 @@
     @apply text-sm;
   }
 
-  /* MARK: Switch = Toggle — 48×24, ink fill when on */
-  /* Paper track; the knob is grey when off and ink when on (daisyUI toggle). */
+  /* MARK: Switch = Toggle — 48×24, primary cyan fill + 2px ink rim when on */
   .cn-switch {
-    @apply shrink-0 rounded-(--pp-radius-btn) border border-foreground/20 bg-(--pp-base-100) p-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground data-checked:border-foreground data-[size=default]:h-6 data-[size=default]:w-12 data-[size=sm]:h-5 data-[size=sm]:w-8;
+    @apply shrink-0 rounded-(--pp-radius-btn) border-2 border-(--pp-neutral)/35 bg-(--pp-base-200) p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) data-checked:border-(--pp-neutral) data-checked:bg-primary data-[size=default]:h-6 data-[size=default]:w-12 data-[size=sm]:h-5 data-[size=sm]:w-9;
   }
 
   .cn-switch-thumb {
-    @apply rounded-(--pp-radius-btn) data-checked:bg-foreground data-unchecked:bg-foreground/50 group-data-[size=default]/switch:size-5 group-data-[size=sm]/switch:size-4 group-data-[size=default]/switch:data-checked:translate-x-6 group-data-[size=sm]/switch:data-checked:translate-x-3 group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0;
+    @apply rounded-full border-2 border-(--pp-neutral)/50 bg-(--pp-base-100) data-checked:border-(--pp-neutral) group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-6 group-data-[size=sm]/switch:data-checked:translate-x-4 group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0;
   }
 
   /* MARK: Checkbox / Radio — 24px, ink fill when on */
@@ -444,7 +451,7 @@
   }
 
   .cn-toggle-variant-outline {
-    @apply border border-(--pp-neutral) bg-secondary text-secondary-foreground hover:bg-(--pp-neutral-focus);
+    @apply border border-(--pp-neutral) bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--pp-base-300)_88%,var(--pp-neutral))];
   }
 
   .cn-toggle-size-default {
