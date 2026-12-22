@@ -33,6 +33,26 @@ export const CODEMODS: Codemod[] = [
     replace: "whitespace-nowrap text-foreground/50",
   },
   {
+    file: "ui/tabs.tsx",
+    why: "Keyboard focus is Plum's 2px solid ring with a 2px gap, not shadcn's 1px outline plus a 3px halo written into the trigger.",
+    find: "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring",
+    replace:
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus)",
+  },
+  {
+    file: "ui/toggle.tsx",
+    why: "The toggle's own hover and 3px halo sit after the cn-toggle hook and beat Plum's hover (10% ink) and focus ring; drop them so the hook decides.",
+    find: "outline-none hover:bg-muted focus-visible:ring-[3px] disabled:pointer-events-none",
+    replace: "outline-none disabled:pointer-events-none",
+  },
+  {
+    file: "ui/badge.tsx",
+    why: "A badge rendered as a link gets Plum's 2px focus ring instead of shadcn's 3px halo.",
+    find: "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    replace:
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus)",
+  },
+  {
     file: "ui/tooltip.tsx",
     why: "Tooltip text is lilac on ink (neutral-content), like the rest of Plum's dark surfaces.",
     find: "bg-foreground text-background",
@@ -83,7 +103,7 @@ export const CODEMODS: Codemod[] = [
   },
   {
     file: "ui/badge.tsx",
-    why: "Plum's status and category tones: info, success, warning, accent (amber, 演示), pink (roles, top rank) and count (white number on red).",
+    why: "Plum's status and category tones: info, success, warning, accent (amber, 演示), pink (roles, top rank) and count (dark-red number on red).",
     find: `link: "cn-badge-variant-link",`,
     replace: `link: "cn-badge-variant-link",
         info: "cn-badge-variant-info",

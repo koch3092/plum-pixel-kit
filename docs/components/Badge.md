@@ -14,6 +14,6 @@
 | `info` / `success` / `warning` | 权限范围（全量）、可做的事（可导出）、待定 |
 | `accent` | 演示数据 |
 | `pink` | 角色名、最高等级 |
-| `count` | 未读数（红底白字，只放数字，按钮的 aria-label 里说清楚） |
+| `count` | 未读数（红底深红字 6.0:1，只放数字，按钮的 aria-label 里说清楚）。原来的红底白字只有 2.8:1 |
 
 后六种是 Plum 加进 shadcn Badge 的（改过的原件）。等级用组合组件 `LevelBadge`。

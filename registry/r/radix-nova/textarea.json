@@ -11,7 +11,7 @@
     {
       "path": "ui/textarea.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-2 text-sm leading-7 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 disabled:border-muted disabled:bg-muted aria-invalid:border-destructive flex field-sizing-content min-h-16 w-full outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n"
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"rounded-(--pp-radius-2xl) border border-input bg-(--pp-base-100) px-4 py-3 text-base leading-6 transition-colors focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 disabled:border-muted disabled:bg-muted aria-invalid:border-destructive flex field-sizing-content min-h-16 w-full outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Field · Input · NativeSelect · Textarea
 
-表单的一行：标签、控件、提示或错误。输入框是胶囊：纸色底、20% 墨色细边、48px 高、16px 字。
+表单的一行：标签、控件、提示或错误。输入框是胶囊：纸色底、20% 墨色细边、48px 高、16px 常规字；`NativeSelect`、`Select` 和它一模一样。多行的 `Textarea` 用 16px 卡片圆角（长高以后不会变成椭圆）。聚焦时细边变成墨色。
 
 **安装** `npx shadcn add @plum/field @plum/input @plum/native-select @plum/textarea`
 

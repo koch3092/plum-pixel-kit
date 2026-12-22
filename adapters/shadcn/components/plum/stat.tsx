@@ -39,7 +39,7 @@ export function StatTiles({ className, ...props }: React.ComponentProps<"div">) 
   return <div className={cn("grid grid-cols-3 gap-4 mobile:gap-2", className)} {...props} />
 }
 
-/** A KPI card: label (with an optional badge), a 30px number, one line of context. */
+/** A KPI card: label (with an optional badge), a 30px 900 number (pp-stat, same as StatTile), one line of context. */
 export function StatCard({
   label,
   value,
@@ -60,7 +60,7 @@ export function StatCard({
         {label}
         {tag}
       </p>
-      <p className="text-3xl leading-9 font-bold tabular-nums">{value}</p>
+      <p className="pp-stat tabular-nums">{value}</p>
       {note && <p className="text-xs text-(--pp-ink-subtle)">{note}</p>}
     </Card>
   )

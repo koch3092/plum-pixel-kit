@@ -15,19 +15,20 @@ tokens.json ──► theme.ts ──► 主题（index.css 里的变量、mobil
 shadcn 原件（Base UI 版、Radix 版）
    └─► codemods.ts（改过的原件）──► 用 Plum 风格编译 ──► registry.ts ──► r/base-nova/*.json
                                                                         r/radix-nova/*.json
-style: nova 的规则 → 原则（自动）→ plum.css（手写，171 个钩子）
+style: nova 的规则 → 原则（自动）→ plum.css（手写，184 个钩子）
 ```
 
 1. **主题**（build/theme.ts）：全部 `--pp-*`；shadcn 的 `--primary`、`--background`… 指向它们；Plum 的字体和圆角；`shadow-pixel`、`border-ink`、`bg-cream` 等工具类；字号工具类 `pp-stat`、`pp-body-sm`…；`mobile:` 变体；四个动效（pop-in、NotePin 脉动、精灵图待机、“请把手机竖过来”）。同一份内容输出两次：`init`（`registry:base` 预设，给 `create --preset` 和 `apply` 用）和 `theme`（`registry:theme`，只补缺的值）。
 2. **原则**（build/compile.ts 里的 `applyPrinciples`）：没有手写的组件也按 Plum 的规矩改一遍——浮起的层（菜单、悬浮卡、组合框）加 2px 墨线和 2px 硬投影、圆角 12px；遮罩去掉模糊、换成 40% 墨色；菜单行加高、圆角 8px。
-3. **手写风格**（adapters/shadcn/plum.css）：171 个钩子逐个写成 Plum 的样子。值只来自 `--pp-*` 或 shadcn 的语义色。
+3. **手写风格**（adapters/shadcn/plum.css）：184 个钩子逐个写成 Plum 的样子。值只来自 `--pp-*` 或 shadcn 的语义色。
 4. **改过的原件**（adapters/shadcn/codemods.ts）：样式钩子够不着的地方——class 写死在组件里、排在钩子后面，钩子改不动：
 
 | 文件 | 改了什么 |
 |---|---|
 | button | 加 `cream` 变体；禁用改成灰底灰字（原版是半透明） |
-| badge | 加 info / success / warning / accent / pink / count 六种 |
-| tabs | 选中页签主色填充；未选 50% 墨色 |
+| badge | 加 info / success / warning / accent / pink / count 六种；做成链接时的焦点环换成 Plum 的 2px 实线 |
+| tabs | 选中页签主色填充；未选 50% 墨色；焦点环换成 Plum 的 2px 实线（原版是 1px 轮廓 + 3px 光晕） |
+| toggle | 去掉原件自带的 `hover:bg-muted` 和 3px 光晕：它们排在钩子后面，会盖掉 Plum 的悬停色和焦点环 |
 | tooltip | 字色改成浅紫 |
 | sonner | 白纸、墨线、12px 圆角、小硬投影 |
 | pagination | 页码用 32px 按钮 |

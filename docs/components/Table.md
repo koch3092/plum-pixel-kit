@@ -1,6 +1,6 @@
 # Table
 
-shadcn 的表格：表头 12px 粗体大写、base-200 底；单元格 16px 内边距；行之间 base-200 细线；悬停行微微变灰。
+shadcn 的表格：表头 12px 粗体大写、base-200 底；正文 14px；单元格 16px 内边距；行之间 base-200 细线；悬停行微微变灰。
 
 **安装** `npx shadcn add @plum/table`
 
