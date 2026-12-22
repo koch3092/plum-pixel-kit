@@ -8,7 +8,7 @@ Plum Pixel 的“长相”只写一次（设计值 + 规则），再接到你会
 |---|---|---|
 | 1. 设计值 | 颜色、字号、间距、圆角、投影：`--pp-*` 变量 | tokens.json → tokens.css |
 | 2. 主题 | 把 shadcn 的语义变量（`--primary`、`--background`…）指向 `--pp-*`，Plum 的字体和圆角，加上 `mobile:` 变体、`shadow-pixel` 等工具类、字号工具类（`pp-stat`…）。只有浅色：深色模式显示同样的颜色 | 预设 `init.json`：新项目 `create --preset`，老项目 `apply` |
-| 3. 风格 | shadcn 每个组件的样式钩子（`cn-*`）重写成 Plum 的样子：胶囊控件、墨线、硬投影、48px 控件 | adapters/shadcn/plum.css，编译进每个组件 |
+| 3. 风格 | shadcn 每个组件的样式钩子（`cn-*`）重写成 Plum 的样子：胶囊控件、墨线、硬投影、电脑 40px / 手机 48px 的控件 | adapters/shadcn/plum.css，编译进每个组件 |
 | 4. 改过的原件 | 风格够不着、写死在组件里的几处（选中的页签、禁用按钮、tooltip 字色、确认框的取消键），加上 Plum 多出来的变体（`cream` 按钮、徽章的 6 种颜色） | adapters/shadcn/codemods.ts |
 | 5. 组合组件 | shadcn 没有的 Plum 组件：Panel、OptionCard、PickerRow、SwipeSheet、StatTile、EntryTile、NotePin、像素图标和头像、小图表… 只用 `@/components/ui/*` 搭成 | `@plum/<名字>` → components/plum/ |
 | 6. 配方 | 页面外壳：AppShell（用户端，自带手机版）、AdminShell（后台）。拷进项目当起点改 | `@plum/app-shell`、`@plum/admin-shell` |
@@ -84,8 +84,23 @@ Plum Pixel 的“长相”只写一次（设计值 + 规则），再接到你会
 
 - 4px 网格（`pp-space-1` … `pp-space-8`）。电脑：页面内边距 24px，主栏和右栏间距 24px，卡片网格 16px，面板内边距 20px（后台 24px）。手机：页面和面板内边距都是 12px，网格 8px。
 - 常用版式：主栏 + 340px 右栏（开始专注、计时页）；四列入口卡；后台内容最宽 1200px，三列 KPI。
-- 控件高度：xs 24 · sm 32 · md 48 · lg 64。列表和卡片里的操作用 sm，页面主操作用 md。
+- 控件高度见下面的尺寸表。列表和卡片里的操作用 sm，页面主操作用 md。
 - 外壳尺寸：侧栏 208px、顶栏 64px、电脑最小宽度 1180px；手机标题栏 48px、标签栏 56px、内容最宽 672px；后台顶栏 56px、菜单 224px。
+
+### 尺寸表
+
+控件是拿来点的，所以中号按设备分两档：电脑用鼠标，点得准，40px 在弹窗和表单里比例合适；手机用手指，接触面约 8–10 毫米，要 48px（Apple ≥44pt、Google ≥48dp）。切换条件和布局一样，就是 `mobile:`。其他档两边一样。
+
+| 档 | 电脑 | 手机竖屏 | 按钮左右留白 | 用在 |
+|---|---|---|---|---|
+| xs | 24 | 24 | 12 | 手机顶栏的小工具 |
+| sm | 32 | 32 | 16 | 列表行、卡片里的操作；页签；分段控件（Toggle 默认） |
+| md | 40 | 48 | 20 / 24 | 页面主操作；输入框、下拉框 |
+| lg | 64 | 64 | 32 | 英雄按钮 |
+
+- **胶囊按钮的左右留白 = 高度的一半**（lg 按 1.9rem 圆角算）。胶囊两头是半圆，留白小于半径时，“查看”这种两个字的按钮会像竖着的扁球。
+- 写自己的控件时用 `h-(--pp-control-md) mobile:h-(--pp-control-md-touch)`。想在手机上也保持某个高度，要把 `mobile:` 一起写上，例如 `h-(--pp-control-sm) mobile:h-(--pp-control-sm)`。
+- 徽章不是拿来点的，另有三档：16（名字下面的 LevelBadge sm）· 20（Badge；列表行名字旁的 LevelBadge md）· 24（资料卡的 LevelBadge lg）。
 
 ## 圆角、墨线、投影
 

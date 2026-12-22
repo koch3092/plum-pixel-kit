@@ -1,13 +1,14 @@
 "use client"
 
-// Plum Pixel — the one layout switch: a window held upright and no wider than a tablet's short side.
-// Phones (360–440px) and upright iPads (744–1032px) get the phone layout; computers and iPads on
-// their side keep the computer layout. CSS uses the same switch as the `mobile:` variant.
+// Plum Pixel — the one layout switch: a touch screen held upright (phones 360–440px, upright iPads 744–1032px),
+// or a narrow portrait window (<640px). Split-screen desktop browser windows (640–1100px with a mouse) keep the
+// computer layout. CSS uses the same switch as the `mobile:` variant.
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-export const MOBILE_QUERY = "(orientation: portrait) and (max-width: 1100px)"
+export const MOBILE_QUERY =
+  "(orientation: portrait) and (max-width: 1100px) and (pointer: coarse), (orientation: portrait) and (max-width: 639px)"
 
 const ForcedLayout = React.createContext<"mobile" | "desktop" | null>(null)
 
@@ -31,7 +32,7 @@ export function useMobileLayout(): boolean {
 
 /**
  * Forces the phone (or computer) layout for everything inside, whatever the window is: previews,
- * docs, design reviews. Adds the `pp-mobile` class that the `mobile:` variant also keys on.
+ * docs, design reviews. Adds `pp-mobile` or `pp-desktop`, which the CSS `mobile:` variant also keys on.
  */
 export function LayoutScope({
   layout,
@@ -44,7 +45,7 @@ export function LayoutScope({
 }) {
   return (
     <ForcedLayout.Provider value={layout}>
-      <div className={cn(layout === "mobile" && "pp-mobile", className)}>{children}</div>
+      <div className={cn(layout === "mobile" ? "pp-mobile" : "pp-desktop", className)}>{children}</div>
     </ForcedLayout.Provider>
   )
 }

@@ -159,7 +159,8 @@
       "--pp-border-hair": "1px",
       "--pp-control-xs": "24px",
       "--pp-control-sm": "32px",
-      "--pp-control-md": "48px",
+      "--pp-control-md": "40px",
+      "--pp-control-md-touch": "48px",
       "--pp-control-lg": "64px",
       "--pp-pixel-icon": "16px",
       "--pp-avatar-sm": "36px",
@@ -255,10 +256,12 @@
       "--sidebar-ring": "var(--pp-primary)"
     },
     "@custom-variant mobile": {
-      "@media (orientation: portrait) and (max-width: 1100px)": {
-        "@slot": {}
+      "@media (orientation: portrait) and (max-width: 1100px) and (pointer: coarse), (orientation: portrait) and (max-width: 639px)": {
+        "&:where(:not(.pp-desktop, .pp-desktop *))": {
+          "@slot": {}
+        }
       },
-      "&:where(.pp-mobile, .pp-mobile *)": {
+      "&:where(.pp-mobile, .pp-mobile *):where(:not(.pp-mobile .pp-desktop, .pp-mobile .pp-desktop *))": {
         "@slot": {}
       }
     },

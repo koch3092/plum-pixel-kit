@@ -1,6 +1,6 @@
 # Button
 
-shadcn 的 Button，换上 Plum 的样子：胶囊、填色按钮带 2px 墨线、尺寸 24 / 32 / 48 / 64。
+shadcn 的 Button，换上 Plum 的样子：胶囊、填色按钮带 2px 墨线、尺寸 24 / 32 / 40 / 64（默认档在手机竖屏上是 48）。
 
 **安装** `npx shadcn add @plum/button`
 
@@ -15,7 +15,8 @@ shadcn 的 Button，换上 Plum 的样子：胶囊、填色按钮带 2px 墨线�
 | `link` | 行内文字链接 | 了解更多 |
 
 **规则**
-- 尺寸：页面主按钮 `default`（48px）；列表行和卡片里 `sm`（32px）；手机顶栏 `xs`（24px）；英雄按钮 `lg`（64px）。图标按钮用 `icon` / `icon-sm` / `icon-xs`，是圆的，记得给 `aria-label`。
+- 尺寸：页面主按钮 `default`（电脑 40px、手机 48px）；列表行和卡片里 `sm`（32px）；手机顶栏 `xs`（24px）；英雄按钮 `lg`（64px）。图标按钮用 `icon` / `icon-sm` / `icon-xs`，是圆的，记得给 `aria-label`。为什么分电脑和手机，见 README 的尺寸表。
+- 左右留白是高度的一半（12 / 16 / 20（手机 24）/ 32），两个字的按钮也不会挤进两头的半圆里。
 - 硬投影不是按钮的默认样子：整页唯一的英雄按钮加 `className="shadow-pixel"`，手机底部操作条上的按钮加 `shadow-pixel-sm`。
 - 按下时缩到 0.95；键盘焦点是 2px 实线外扩 2px。禁用是灰底灰字、去掉墨线（不是半透明）。
 - 后台密集表格里想去掉墨线：`className="border-transparent"`。

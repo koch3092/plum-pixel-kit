@@ -4,7 +4,7 @@
 
 ## 为什么是“风格”而不是“主题”
 
-shadcn 的主题只是一组颜色变量。只换主题，颜色和字体对了，但墨线、硬投影、胶囊形状、48px 的控件全都没有——看起来是“紫色的 shadcn”，不是 Plum Pixel。形状住在每个组件的 class 里，所以要换的是 **风格**。
+shadcn 的主题只是一组颜色变量。只换主题，颜色和字体对了，但墨线、硬投影、胶囊形状、电脑 40px / 手机 48px 的控件全都没有——看起来是“紫色的 shadcn”，不是 Plum Pixel。形状住在每个组件的 class 里，所以要换的是 **风格**。
 
 shadcn 自己的 8 套风格（nova、vega、maia…）就是这么做的：每个组件里有 `cn-button`、`cn-button-variant-default` 这样的 **钩子 class**，一份风格 CSS 写明每个钩子对应哪些 Tailwind class，构建时把钩子替换成真正的 class，再分别发给 Base UI 版和 Radix 版。Plum Pixel 用的是同一套机制、同一份编译函数（shadcn 仓库里的 `createStyleMap` / `transformStyle`）。
 

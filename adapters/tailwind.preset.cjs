@@ -38,8 +38,12 @@ module.exports = {
       borderRadius: { btn: v("radius-btn"), box: v("radius-2xl") },
       borderWidth: { ink: v("border-ink") },
       boxShadow: { pixel: v("shadow-pixel"), "pixel-sm": v("shadow-pixel-sm") },
-      // The phone layout: `mobile:` restyles for phones and iPads held upright.
-      screens: { mobile: { raw: "(orientation: portrait) and (max-width: 1100px)" } },
+      // The phone layout: `mobile:` restyles for phones and iPads held upright (without tripping split-screen desktop windows).
+      screens: {
+        mobile: {
+          raw: "(orientation: portrait) and (max-width: 1100px) and (pointer: coarse), (orientation: portrait) and (max-width: 639px)",
+        },
+      },
     },
   },
   // Touch screens keep :hover after a tap; hover styles only where there is a real pointer.

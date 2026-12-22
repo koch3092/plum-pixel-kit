@@ -57,4 +57,13 @@
   --shadow-pixel: var(--pp-shadow-pixel);
   --shadow-pixel-sm: var(--pp-shadow-pixel-sm);
 }
-@custom-variant mobile (@media (orientation: portrait) and (max-width: 1100px));
+@custom-variant mobile {
+  @media (orientation: portrait) and (max-width: 1100px) and (pointer: coarse), (orientation: portrait) and (max-width: 639px) {
+    &:where(:not(.pp-desktop, .pp-desktop *)) {
+      @slot;
+    }
+  }
+  &:where(.pp-mobile, .pp-mobile *):where(:not(.pp-mobile .pp-desktop, .pp-mobile .pp-desktop *)) {
+    @slot;
+  }
+}

@@ -869,7 +869,7 @@
       "name": "use-mobile-layout",
       "type": "registry:component",
       "title": "use-mobile-layout",
-      "description": "the one layout switch: a window held upright and no wider than a tablet's short side.",
+      "description": "the one layout switch: a touch screen held upright (phones 360–440px, upright iPads 744–1032px),",
       "dependencies": [],
       "registryDependencies": [
         "@plum/theme"

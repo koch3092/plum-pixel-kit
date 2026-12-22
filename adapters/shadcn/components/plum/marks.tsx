@@ -51,14 +51,19 @@ export function ColorSquares({ colors, title, label }: { colors: string[]; title
 
 const LEVEL_TONE = ["ghost", "ghost", "info", "info", "success", "success", "warning", "warning", "pink"] as const
 
-/** A rank on a ladder: two steps per colour (ghost → info → success → warning), the top one pink; ink outline, bold. */
-export function LevelBadge({ level, size = "sm", children }: { level: number; size?: "sm" | "lg"; children: React.ReactNode }) {
+/** A rank on a ladder: two steps per colour (ghost → info → success → warning), the top one pink; ink outline, bold.
+ *  Sizes follow the badge scale 16 / 20 / 24: sm under a name (UserChip), md beside a name in a list row (same height as Badge), lg on a profile card.
+ *  leading-none: a 16px badge has 14px inside its 1px outline, so a 16px line box would spill out. */
+export function LevelBadge({ level, size = "sm", children }: { level: number; size?: "sm" | "md" | "lg"; children: React.ReactNode }) {
   const tone = LEVEL_TONE[Math.max(0, Math.min(LEVEL_TONE.length - 1, level))]
   return (
     <Badge
       variant={tone}
       data-level={level}
-      className={cn("border-(--pp-neutral) font-bold", size === "sm" ? "h-4 px-1.5 text-xs leading-4" : "h-6 px-2.5 text-base leading-6")}
+      className={cn(
+        "border-(--pp-neutral) font-bold leading-none",
+        size === "sm" ? "h-4 px-1.5 text-xs" : size === "md" ? "h-5 px-2 text-xs" : "h-6 px-2.5 text-base"
+      )}
     >
       {children}
     </Badge>

@@ -24,6 +24,12 @@ function readTokens() {
 function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "theme" | "children"> } {
   const { c, px } = readTokens()
   const pill = px("radius-btn")
+  // Phone / upright tablet (the same query as Tailwind's mobile: variant) gets the 48px touch height; read once at start-up like the seeds.
+  const touch =
+    typeof window !== "undefined" &&
+    window.matchMedia(
+      "(orientation: portrait) and (max-width: 1100px) and (pointer: coarse), (orientation: portrait) and (max-width: 639px)"
+    ).matches
   const floating = { border: INK, boxShadow: v("shadow-pixel-sm"), borderRadius: px("radius-xl") }
 
   const theme: ThemeConfig = {
@@ -59,7 +65,7 @@ function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "
       borderRadius: px("radius-lg"),
       borderRadiusSM: px("radius-sm"),
       borderRadiusLG: px("radius-2xl"),
-      controlHeight: px("control-md"),
+      controlHeight: px(touch ? "control-md-touch" : "control-md"),
       controlHeightSM: px("control-sm"),
       controlHeightLG: px("control-lg"),
       boxShadow: v("shadow-pixel"),
@@ -73,9 +79,10 @@ function buildTheme(): { theme: ThemeConfig; config: Omit<ConfigProviderProps, "
         borderRadiusSM: pill,
         borderRadiusLG: pill,
         fontWeight: 600,
-        paddingInline: px("space-4"),
-        paddingInlineSM: px("space-3"),
-        paddingInlineLG: px("space-6"),
+        // side padding = half the height, like the shadcn version (md 20px, 24px on a phone; sm 16px; lg 32px)
+        paddingInline: px(touch ? "space-6" : "space-5"),
+        paddingInlineSM: px("space-4"),
+        paddingInlineLG: px("space-8"),
         contentFontSizeLG: 18,
         primaryShadow: "none",
         defaultShadow: "none",

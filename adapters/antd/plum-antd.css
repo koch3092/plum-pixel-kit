@@ -5,7 +5,7 @@
 }
 
 /* On a phone held upright the modal becomes a bottom sheet (same switch as Plum Pixel's MOBILE_QUERY). */
-@media (orientation: portrait) and (max-width: 1100px) {
+@media (orientation: portrait) and (max-width: 1100px) and (pointer: coarse), (orientation: portrait) and (max-width: 639px) {
   .pp-antd-modal-wrap { display: flex; align-items: flex-end; }
   .pp-antd-modal-wrap > .ant-modal { top: 0; width: 100% !important; max-width: var(--pp-mobile-content-max); margin: 0 auto; padding-bottom: 0; vertical-align: bottom; }
   .pp-antd-modal.ant-modal-container {

@@ -70,7 +70,8 @@
   --pp-border-hair: 1px;
   --pp-control-xs: 24px;
   --pp-control-sm: 32px;
-  --pp-control-md: 48px;
+  --pp-control-md: 40px;
+  --pp-control-md-touch: 48px;
   --pp-control-lg: 64px;
   --pp-pixel-icon: 16px;
   --pp-avatar-sm: 36px;

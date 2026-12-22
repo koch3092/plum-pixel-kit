@@ -5,7 +5,8 @@
    Values come from --pp-* tokens or from shadcn's semantic colours, which the Plum theme points at
    --pp-* tokens. Nothing is hardcoded except Tailwind's own spacing and type steps. */
 .style-plum {
-  /* MARK: Button — pill, 2px ink outline on filled variants, Plum sizes (24/32/48/64) */
+  /* MARK: Button — pill, 2px ink outline on filled variants, Plum sizes (24/32/40→48 on a phone/64).
+     Side padding = half the height (lg: the 1.9rem corner), so a two-character label never sits inside the round ends. */
   .cn-button {
     @apply rounded-(--pp-radius-btn) border border-transparent bg-clip-border text-sm leading-none font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--pp-neutral-focus) active:not-aria-[haspopup]:scale-95 disabled:shadow-none aria-invalid:border-destructive [&_svg:not([class*='size-'])]:size-4;
   }
@@ -40,19 +41,19 @@
   }
 
   .cn-button-size-xs {
-    @apply h-(--pp-control-xs) gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3;
+    @apply h-(--pp-control-xs) gap-1 px-3 text-xs [&_svg:not([class*='size-'])]:size-3;
   }
 
   .cn-button-size-sm {
-    @apply h-(--pp-control-sm) gap-1 px-3 text-sm [&_svg:not([class*='size-'])]:size-3.5;
+    @apply h-(--pp-control-sm) gap-1 px-4 text-sm [&_svg:not([class*='size-'])]:size-3.5;
   }
 
   .cn-button-size-default {
-    @apply h-(--pp-control-md) gap-1 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
+    @apply h-(--pp-control-md) gap-1 px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 mobile:h-(--pp-control-md-touch) mobile:px-6 mobile:has-data-[icon=inline-end]:pr-5 mobile:has-data-[icon=inline-start]:pl-5;
   }
 
   .cn-button-size-lg {
-    @apply h-(--pp-control-lg) gap-2 px-6 text-lg;
+    @apply h-(--pp-control-lg) gap-2 px-8 text-lg;
   }
 
   .cn-button-size-icon-xs {
@@ -64,7 +65,7 @@
   }
 
   .cn-button-size-icon {
-    @apply size-(--pp-control-md) rounded-full;
+    @apply size-(--pp-control-md) rounded-full mobile:size-(--pp-control-md-touch);
   }
 
   .cn-button-size-icon-lg {
@@ -168,10 +169,10 @@
     @apply px-(--card-spacing) pb-(--card-spacing);
   }
 
-  /* MARK: Input / Textarea — 48px, hairline at 20% ink, 16px text; focus turns the hairline to ink.
+  /* MARK: Input / Textarea — 40px (48px on a phone), hairline at 20% ink, 16px text; focus turns the hairline to ink.
      A one-line input is a pill; a textarea grows to several lines, so it takes the card corner (16px). */
   .cn-input {
-    @apply h-(--pp-control-md) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-0 text-base leading-6 transition-colors file:h-6 file:text-sm file:font-medium focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 disabled:border-muted disabled:bg-muted aria-invalid:border-destructive;
+    @apply h-(--pp-control-md) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-0 text-base leading-6 transition-colors mobile:h-(--pp-control-md-touch) file:h-6 file:text-sm file:font-medium focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 disabled:border-muted disabled:bg-muted aria-invalid:border-destructive;
   }
 
   .cn-textarea {
@@ -189,7 +190,7 @@
 
   /* MARK: Select — trigger looks like the input; the list is a floating layer */
   .cn-select-trigger {
-    @apply gap-2 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-3 pl-4 text-base font-normal transition-colors select-none focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-placeholder:font-normal data-placeholder:text-muted-foreground data-[size=default]:h-(--pp-control-md) data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pl-3 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4;
+    @apply gap-2 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-3 pl-4 text-base font-normal transition-colors select-none focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-placeholder:font-normal data-placeholder:text-muted-foreground data-[size=default]:h-(--pp-control-md) data-[size=default]:mobile:h-(--pp-control-md-touch) data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pl-3 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-select-trigger-icon {
@@ -455,7 +456,7 @@
   }
 
   .cn-toggle-size-lg {
-    @apply h-(--pp-control-md) min-w-(--pp-control-md) px-4;
+    @apply h-(--pp-control-md) min-w-(--pp-control-md) px-4 mobile:h-(--pp-control-md-touch) mobile:min-w-(--pp-control-md-touch);
   }
 
   .cn-toggle-group {
@@ -562,9 +563,9 @@
     @apply text-lg leading-7 font-bold text-foreground;
   }
 
-  /* MARK: Native Select — Plum's own select is native: pill, 48px, 16px text like the input, chevron at the right */
+  /* MARK: Native Select — Plum's own select is native: pill, 40px (48px on a phone), 16px text like the input, chevron at the right */
   .cn-native-select {
-    @apply h-(--pp-control-md) w-full min-w-0 appearance-none rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-10 pl-4 text-base font-normal transition-colors select-none focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pr-8 data-[size=sm]:pl-3;
+    @apply h-(--pp-control-md) mobile:h-(--pp-control-md-touch) w-full min-w-0 appearance-none rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-10 pl-4 text-base font-normal transition-colors select-none focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pr-8 data-[size=sm]:pl-3;
   }
 
   .cn-native-select-icon {
@@ -573,7 +574,7 @@
 
   /* MARK: Input Group — the pill input with icons or buttons inside */
   .cn-input-group {
-    @apply h-(--pp-control-md) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) transition-colors has-disabled:bg-muted has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:not-has-[[aria-invalid=true]]:border-(--pp-neutral) has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:outline-foreground/20 has-[[data-slot][aria-invalid=true]]:border-destructive in-data-[slot=combobox-content]:focus-within:outline-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:rounded-(--pp-radius-2xl) has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:rounded-(--pp-radius-2xl) has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=inline-start]]:[&>input]:pl-2;
+    @apply h-(--pp-control-md) mobile:h-(--pp-control-md-touch) rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) transition-colors has-disabled:bg-muted has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:not-has-[[aria-invalid=true]]:border-(--pp-neutral) has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:outline-foreground/20 has-[[data-slot][aria-invalid=true]]:border-destructive in-data-[slot=combobox-content]:focus-within:outline-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:rounded-(--pp-radius-2xl) has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:rounded-(--pp-radius-2xl) has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=inline-start]]:[&>input]:pl-2;
   }
 
   .cn-input-group-addon-align-inline-start {
@@ -606,7 +607,7 @@
 
   /* MARK: Combobox — the trigger chips look like the input */
   .cn-combobox-chips {
-    @apply flex min-h-(--pp-control-md) flex-wrap items-center gap-1 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-1 text-sm transition-colors focus-within:not-has-aria-invalid:border-(--pp-neutral) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-solid focus-within:outline-foreground/20 has-aria-invalid:border-destructive has-data-[slot=combobox-chip]:px-2;
+    @apply flex min-h-(--pp-control-md) mobile:min-h-(--pp-control-md-touch) flex-wrap items-center gap-1 rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) px-4 py-1 text-sm transition-colors focus-within:not-has-aria-invalid:border-(--pp-neutral) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-solid focus-within:outline-foreground/20 has-aria-invalid:border-destructive has-data-[slot=combobox-chip]:px-2;
   }
 
   .cn-combobox-chip {
@@ -619,7 +620,7 @@
   }
 
   .cn-command-input-group {
-    @apply h-(--pp-control-md)! rounded-(--pp-radius-btn)! border-input! bg-(--pp-base-100)! shadow-none! *:data-[slot=input-group-addon]:pl-4!;
+    @apply h-(--pp-control-md)! mobile:h-(--pp-control-md-touch)! rounded-(--pp-radius-btn)! border-input! bg-(--pp-base-100)! shadow-none! *:data-[slot=input-group-addon]:pl-4!;
   }
 
   .cn-command-group {

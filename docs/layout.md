@@ -3,10 +3,11 @@
 同一套页面、同一套组件，按设备换外壳和排布。判断条件只有一个：
 
 ```css
-@media (orientation: portrait) and (max-width: 1100px)   /* = MOBILE_QUERY，= Tailwind 的 mobile: */
+@media (orientation: portrait) and (max-width: 1100px) and (pointer: coarse),
+       (orientation: portrait) and (max-width: 639px)   /* = MOBILE_QUERY，= Tailwind 的 mobile: */
 ```
 
-竖着拿的手机（360–440px）和竖着拿的 iPad（744–1032px）用手机布局；电脑、横着拿的 iPad 用电脑布局。电脑浏览器窗口拉成窄竖条也会切到手机布局。样式差别用 Tailwind 的 `mobile:` 变体（主题自带，就是这条媒体查询），结构差别用 `useMobileLayout()`（`@plum/use-mobile-layout`）；要在电脑上演示手机布局，用 `DeviceFrame` 或 `LayoutScope layout="mobile"`（它们加上 `.pp-mobile` 类，`mobile:` 也认这个类）。
+竖着拿的触屏设备——手机（360–440px）和竖着拿的 iPad（744–1032px）——用手机布局；电脑（包括左右分屏、640–1100px 宽的桌面窗口）和横着拿的 iPad 用电脑布局。只有在电脑上把浏览器窗口拉到手机宽度（<640px 的竖条）或打开开发者工具触屏模拟时，才会切到手机布局。样式差别用 Tailwind 的 `mobile:` 变体（主题自带，就是这条媒体查询），结构差别用 `useMobileLayout()`（`@plum/use-mobile-layout`）；要在任意窗口里强制演示手机或电脑布局，用 `DeviceFrame` 或 `LayoutScope layout="mobile" | "desktop"`（它们分别加上 `.pp-mobile` 或 `.pp-desktop` 类，`mobile:` 也会同步识别）。
 
 ## 两套外壳对照
 
@@ -16,6 +17,7 @@
 | 标题 | 顶栏 64px：左边页面标题（20px 900），右边 LiveChip、个人ID、好友、账号 | 吸顶标题栏 48px：二级页有“‹”，标题单行放不下以 … 结尾；右边最多三个小控件 |
 | 内容 | 内边距 24px，主栏 + 340px 右栏，最小宽度 1180px（更窄就横向滚动，不重排） | 单列，内边距 12px，最宽 672px 居中；页面本身滚动（让浏览器自己收起地址栏） |
 | 主操作 | 在右栏或面板里，英雄按钮带 4px 硬投影 | `ActionBar` 钉在标签栏正上方，左边写已选内容 |
+| 控件高度（md） | 40px：鼠标点得准 | 48px：手指要大一点（组件已写好 `mobile:`） |
 | 选项网格 | 4 列 OptionCard | 2 列；带大图的选项收成一行 `PickerRow`，点开全屏 `SwipeSheet` 左右滑 |
 | 弹窗 | 居中对话框 | 底部弹层：贴底、上圆角、最高 90% 屏高，按钮固定在底部并平分宽度 |
 | 面板 | `pp-radius-2xl`、内边距 20px | `pp-radius-xl`、内边距 12px |
