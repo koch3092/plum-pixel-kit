@@ -26,6 +26,7 @@ export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
   const active = TOPICS.some((t) => t.id === topic) ? topic : "principles"
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null)
   const [colorQuery, setColorQuery] = React.useState("")
+  const [iconQuery, setIconQuery] = React.useState("")
   const [iconSize, setIconSize] = React.useState<16 | 24 | 32>(24)
 
   const copy = (text: string, key: string) => {
@@ -251,24 +252,35 @@ export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
               </div>
             }
           >
-            <p className="mb-3 text-xs text-(--pp-ink-muted)">按 8 的整数倍显示以保持像素边缘锐利，点击任意卡片复制 JSX：</p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {Object.keys(PIXEL_ICONS).map((name) => {
-                const jsx = `<PixelIcon name="${name}" size={${iconSize}} />`
-                return (
-                  <button
-                    key={name}
-                    type="button"
-                    onClick={() => copy(jsx, `px-${name}`)}
-                    className="flex cursor-pointer flex-col items-center gap-2 rounded-(--pp-radius-xl) border-2 border-(--pp-base-300) bg-card p-3 hover:border-(--pp-neutral) hover:shadow-(--pp-shadow-pixel-sm)"
-                  >
-                    <PixelIcon name={name} size={iconSize} />
-                    <span className="font-mono text-xs font-bold">
-                      {copiedKey === `px-${name}` ? "✓ 已复制" : name}
-                    </span>
-                  </button>
-                )
-              })}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <Input
+                value={iconQuery}
+                onChange={(e) => setIconQuery(e.target.value)}
+                placeholder="搜索 60 个像素图标（如 search、plus、bell、trophy、flame、chat、lock）…"
+                className="max-w-md"
+              />
+              <span className="text-xs text-(--pp-ink-muted)">按 8 的整数倍显示保持锐利，点击任意卡片复制 JSX</span>
+            </div>
+            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 xl:grid-cols-10 gap-2.5">
+              {Object.keys(PIXEL_ICONS)
+                .filter((n) => !iconQuery.trim() || n.includes(iconQuery.trim().toLowerCase()))
+                .map((name) => {
+                  const jsx = `<PixelIcon name="${name}" size={${iconSize}} />`
+                  return (
+                    <button
+                      key={name}
+                      type="button"
+                      title={jsx}
+                      onClick={() => copy(jsx, `px-${name}`)}
+                      className="flex cursor-pointer flex-col items-center gap-2 rounded-(--pp-radius-xl) border-2 border-(--pp-base-300) bg-card px-1.5 py-2.5 hover:border-(--pp-neutral) hover:shadow-(--pp-shadow-pixel-sm)"
+                    >
+                      <PixelIcon name={name} size={iconSize} />
+                      <span className="w-full truncate text-center font-mono text-[11px] font-bold">
+                        {copiedKey === `px-${name}` ? "✓ 已复制" : name}
+                      </span>
+                    </button>
+                  )
+                })}
             </div>
           </Panel>
 

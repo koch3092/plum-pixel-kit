@@ -1462,17 +1462,25 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
   },
 
   "pixel-icon": {
-    usage: `import { PixelIcon, LineIcon, PixelArt } from "@/components/plum/pixel-icon"`,
+    usage: `import { PixelIcon, LineIcon, PixelArt } from "@/components/plum/pixel-icon"
+
+<PixelIcon name="sparkles" size={16} />
+<PixelIcon name="trophy" size={24} />`,
     render: () => (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-4">
-          {["dashboard", "puzzle", "target", "friends", "gear", "book", "replay"].map((n) => (
-            <span key={n} className="inline-flex items-center gap-1.5 rounded-(--pp-radius-lg) border border-(--pp-base-300) bg-card px-2.5 py-1.5 text-xs font-bold">
+        <div className="text-xs font-bold text-(--pp-ink-muted)">60 个内置 8×8 用户端像素图标代表（完整可搜索图标墙见「设计基础 → 像素图标与头像」）：</div>
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            "home", "dashboard", "search", "plus", "edit", "trash", "copy", "share",
+            "download", "filter", "refresh", "bell", "heart", "star", "trophy", "flame",
+            "bolt", "sparkles", "clock", "calendar", "folder", "tag", "chat", "send", "play", "lock",
+          ].map((n) => (
+            <span key={n} className="inline-flex items-center gap-1.5 rounded-(--pp-radius-lg) border border-(--pp-base-300) bg-card px-2.5 py-1.5 font-mono text-xs font-bold">
               <PixelIcon name={n} size={16} /> {n}
             </span>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 pt-1">
           {["search", "chart", "shield", "download", "users"].map((n) => (
             <span key={n} className="inline-flex items-center gap-1.5 text-xs text-(--pp-ink-muted)">
               <LineIcon name={n} size={20} /> {n}

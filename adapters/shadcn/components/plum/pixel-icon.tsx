@@ -2,7 +2,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { LINE_ICONS, PIXEL_AVATARS, PIXEL_ICONS, type PixelArtData } from "@/components/plum/pixel-data"
+import { LINE_ICONS, PIXEL_AVATARS, PIXEL_ICONS, type PixelArtData, type PixelIconName } from "@/components/plum/pixel-data"
 
 /** An 8×8 pixel icon in currentColor. Keep `size` a multiple of 8 (16 is the standard). */
 export function PixelIcon({
@@ -11,14 +11,32 @@ export function PixelIcon({
   className,
   title,
 }: {
-  /** One of PIXEL_ICONS: dashboard, puzzle, target, grid, replay, person, friends, login, gear, book. */
-  name: string
+  /** One of the 60 built-in PIXEL_ICONS names (or a custom key added to PIXEL_ICONS). */
+  name: PixelIconName | (string & {})
   size?: number
   className?: string
   /** Accessible name; without it the icon is decorative. */
   title?: string
 }) {
-  const rows = PIXEL_ICONS[name] ?? PIXEL_ICONS.dashboard
+  const rows = (PIXEL_ICONS as Record<string, readonly string[]>)[name] ?? PIXEL_ICONS.dashboard
+  const rects = React.useMemo(() => {
+    const out: { x: number; y: number; w: number }[] = []
+    rows.forEach((row, y) => {
+      let x = 0
+      while (x < row.length) {
+        if (row[x] === "#") {
+          let w = 1
+          while (x + w < row.length && row[x + w] === "#") w++
+          out.push({ x, y, w })
+          x += w
+        } else {
+          x++
+        }
+      }
+    })
+    return out
+  }, [rows])
+
   return (
     <svg
       data-slot="pixel-icon"
@@ -31,9 +49,9 @@ export function PixelIcon({
       role={title ? "img" : undefined}
       aria-label={title}
     >
-      {rows.flatMap((row, y) =>
-        row.split("").map((ch, x) => (ch === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="currentColor" /> : null))
-      )}
+      {rects.map((r, i) => (
+        <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill="currentColor" />
+      ))}
     </svg>
   )
 }
