@@ -116,19 +116,23 @@ import { Toggle } from "@/components/ui/toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 import { BarList, ColumnChart, RadarChart } from "@/components/plum/charts"
+import { Dropzone } from "@/components/plum/dropzone"
 import { EntryTile } from "@/components/plum/entry-tile"
 import { Fact, FactSheet, PageTitle } from "@/components/plum/fact-sheet"
 import { List, ListRow } from "@/components/plum/list-row"
 import { CellStack, ColorSquares, Highlight, LevelBadge, Stars, StatusDot } from "@/components/plum/marks"
 import { NotePin } from "@/components/plum/note-pin"
 import { ActionBar, FloatingNotice, FullscreenNotice, LiveChip, PopupCard } from "@/components/plum/notices"
+import { NumberStepper } from "@/components/plum/number-stepper"
 import { OptionCard, OptionGroup } from "@/components/plum/option-card"
 import { Inset, Panel } from "@/components/plum/panel"
 import { PickerRow } from "@/components/plum/picker-row"
 import { AvatarStack, PixelAvatar } from "@/components/plum/pixel-avatar"
 import { LineIcon, PixelArt, PixelIcon } from "@/components/plum/pixel-icon"
+import { Rating } from "@/components/plum/rating"
 import { StatCard, StatTile, StatTiles } from "@/components/plum/stat"
 import { SwipeSheet } from "@/components/plum/swipe-sheet"
+import { TagInput } from "@/components/plum/tag-input"
 import { DeviceFrame, LayoutScope, useMobileLayout } from "@/components/plum/use-mobile-layout"
 import { AdminCrudBlock } from "@/components/recipes/admin-crud-page"
 import { AdminShell } from "@/components/recipes/admin-shell"
@@ -163,30 +167,13 @@ function AuthBlockDemo() {
 }
 
 function AdminConsoleDemo() {
-  const mobile = useMobileLayout()
   const [active, setActive] = React.useState("members")
   const [pendingCount, setPendingCount] = React.useState(3)
-  if (mobile) {
-    return (
-      <FullscreenNotice
-        wordmark="PLUM ADMIN"
-        illustration={
-          <span className="flex size-20 items-center justify-center rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card shadow-(--pp-shadow-pixel)">
-            <LineIcon name="monitor" size={40} />
-          </span>
-        }
-        title="请使用电脑浏览器打开"
-        code="https://admin.plum.dev/members"
-      >
-        运营后台按鼠标和宽屏设计，表格、批量操作和详情抽屉在手机上无法完整使用。
-      </FullscreenNotice>
-    )
-  }
   return (
     <div className="overflow-hidden rounded-(--pp-radius-xl) border-2 border-(--pp-neutral)">
       <div>
         <AdminShell
-          className="h-[760px]"
+          className="h-[720px] mobile:h-[620px]"
           mark={
             <span className="flex size-7 items-center justify-center border-2 border-(--pp-base-100) bg-(--pp-primary) text-sm font-black text-(--pp-primary-content)">
               P
@@ -238,6 +225,235 @@ function AdminConsoleDemo() {
   )
 }
 
+function ResizableDemo() {
+  const [leftPct, setLeftPct] = React.useState(40)
+  const boxRef = React.useRef<HTMLDivElement>(null)
+  const draggingRef = React.useRef(false)
+
+  const updateFromClientX = (clientX: number) => {
+    const el = boxRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    if (rect.width <= 0) return
+    const pct = Math.round(((clientX - rect.left) / rect.width) * 100)
+    setLeftPct(Math.min(78, Math.max(22, pct)))
+  }
+
+  return (
+    <div className="max-w-xl space-y-2">
+      <div
+        ref={boxRef}
+        className="flex h-36 w-full overflow-hidden rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card select-none"
+      >
+        <div
+          style={{ width: `${leftPct}%` }}
+          className="flex min-w-0 flex-col items-center justify-center p-3 text-center"
+        >
+          <span className="truncate text-xs font-bold">左栏导航</span>
+          <span className="font-mono text-xs text-(--pp-ink-subtle)">{leftPct}%</span>
+        </div>
+
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-valuenow={leftPct}
+          aria-valuemin={22}
+          aria-valuemax={78}
+          aria-label="左右拖拽调节分栏比例"
+          onPointerDown={(e) => {
+            draggingRef.current = true
+            e.currentTarget.setPointerCapture(e.pointerId)
+          }}
+          onPointerMove={(e) => {
+            if (draggingRef.current) updateFromClientX(e.clientX)
+          }}
+          onPointerUp={(e) => {
+            draggingRef.current = false
+            e.currentTarget.releasePointerCapture(e.pointerId)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault()
+              setLeftPct((p) => Math.max(22, p - 4))
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault()
+              setLeftPct((p) => Math.min(78, p + 4))
+            }
+          }}
+          className="group relative flex w-3 shrink-0 cursor-col-resize touch-none items-center justify-center border-x border-(--pp-base-300) bg-(--pp-base-200) transition-colors hover:bg-(--pp-primary-soft) focus-visible:bg-(--pp-primary-soft) focus-visible:outline-none"
+        >
+          <span className="h-8 w-1 rounded-full bg-(--pp-neutral)/50 group-hover:bg-(--pp-neutral)" />
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col items-center justify-center bg-muted/45 p-3 text-center">
+          <span className="truncate text-xs font-bold">右栏详情面板</span>
+          <span className="font-mono text-xs text-(--pp-ink-subtle)">{100 - leftPct}%</span>
+        </div>
+      </div>
+      <p className="text-xs text-(--pp-ink-muted)">按住中间分隔条左右拖动（或聚焦后按左右方向键）实时调整宽度比例。</p>
+    </div>
+  )
+}
+
+function CarouselDemo() {
+  const mobile = useMobileLayout()
+  const slides = [
+    { title: "番茄钟 · 25 分钟", desc: "轻快冲刺，休息 5 分钟", art: "cat" },
+    { title: "深度专注 · 50 分钟", desc: "长周期攻坚，免打扰计时", art: "rocket" },
+    { title: "同伴自习 · 60 分钟", desc: "与在线好友同步开始结算", art: "planet" },
+    { title: "晚间阅读 · 40 分钟", desc: "柔和提示音，记录笔记", art: "book" },
+  ]
+  const perView = mobile ? 1 : 2
+  const maxIndex = Math.max(0, slides.length - perView)
+  const [index, setIndex] = React.useState(0)
+  const safeIndex = Math.min(index, maxIndex)
+
+  return (
+    <div className="w-full max-w-xl min-w-0 space-y-3">
+      <div className="flex min-w-0 items-center gap-2">
+        <Button
+          variant="secondary"
+          size="icon-sm"
+          disabled={safeIndex <= 0}
+          onClick={() => setIndex(Math.max(0, safeIndex - 1))}
+          aria-label="上一张"
+          className="shrink-0"
+        >
+          <ChevronLeftIcon />
+        </Button>
+
+        <div className="min-w-0 flex-1 overflow-hidden py-1">
+          <div
+            className="flex transition-transform duration-200 ease-out"
+            style={{ transform: `translateX(-${safeIndex * (100 / perView)}%)` }}
+          >
+            {slides.map((s) => (
+              <div
+                key={s.title}
+                style={{ width: `${100 / perView}%` }}
+                className="shrink-0 px-1.5"
+              >
+                <div className="flex items-center gap-3 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-3.5 shadow-(--pp-shadow-pixel-sm)">
+                  <PixelAvatar art={s.art} size={40} />
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-bold">{s.title}</div>
+                    <div className="truncate text-xs text-(--pp-ink-muted)">{s.desc}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Button
+          variant="secondary"
+          size="icon-sm"
+          disabled={safeIndex >= maxIndex}
+          onClick={() => setIndex(Math.min(maxIndex, safeIndex + 1))}
+          aria-label="下一张"
+          className="shrink-0"
+        >
+          <ChevronRightIcon />
+        </Button>
+      </div>
+
+      <div className="flex items-center justify-center gap-1.5">
+        {Array.from({ length: maxIndex + 1 }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`跳到第 ${i + 1} 组`}
+            className={`h-2 cursor-pointer rounded-full border border-(--pp-neutral) transition-all ${
+              i === safeIndex ? "w-6 bg-primary" : "w-2 bg-(--pp-base-300)"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function DrawerDemo() {
+  const [open, setOpen] = React.useState(false)
+  const [dragY, setDragY] = React.useState(0)
+  const startYRef = React.useRef<number | null>(null)
+
+  const resetAndClose = () => {
+    setDragY(0)
+    startYRef.current = null
+    setOpen(false)
+  }
+
+  return (
+    <div className="space-y-2">
+      <Button variant="secondary" onClick={() => { setDragY(0); setOpen(true) }}>
+        打开底部手势抽屉 (Drawer)
+      </Button>
+      <p className="text-xs text-(--pp-ink-muted)">
+        点击打开底部弹层：可按住顶部灰色横条向下拖动超过 70px 松手收起，或点按钮确认。
+      </p>
+
+      <Sheet
+        open={open}
+        onOpenChange={(next) => {
+          setDragY(0)
+          setOpen(next)
+        }}
+      >
+        <SheetContent
+          side="bottom"
+          showCloseButton={false}
+          style={dragY > 0 ? { transform: `translateY(${dragY}px)`, transition: "none" } : undefined}
+          className="mx-auto max-w-lg rounded-t-(--pp-radius-2xl) border-2 border-b-0 border-(--pp-neutral) p-0"
+        >
+          <div
+            onPointerDown={(e) => {
+              startYRef.current = e.clientY
+              e.currentTarget.setPointerCapture(e.pointerId)
+            }}
+            onPointerMove={(e) => {
+              if (startYRef.current !== null) {
+                setDragY(Math.max(0, e.clientY - startYRef.current))
+              }
+            }}
+            onPointerUp={(e) => {
+              e.currentTarget.releasePointerCapture(e.pointerId)
+              if (dragY > 70) {
+                resetAndClose()
+              } else {
+                setDragY(0)
+                startYRef.current = null
+              }
+            }}
+            className="flex cursor-grab touch-none flex-col items-center pt-3 pb-2 active:cursor-grabbing"
+          >
+            <div className="h-1.5 w-12 rounded-full bg-(--pp-neutral)/30" />
+            <span className="mt-1 text-[11px] text-(--pp-ink-subtle)">向下拖动横条可收起</span>
+          </div>
+
+          <div className="space-y-4 px-5 pt-1 pb-6">
+            <SheetHeader className="p-0">
+              <SheetTitle>快速设置本轮目标</SheetTitle>
+              <SheetDescription>手机单手操作时从屏幕底部滑出，拇指不用够到屏幕顶端。</SheetDescription>
+            </SheetHeader>
+            <Input defaultValue="阅读论文第 4 章并整理笔记" />
+            <div className="flex gap-2.5">
+              <Button variant="ghost" className="flex-1" onClick={resetAndClose}>
+                取消
+              </Button>
+              <Button className="flex-1" onClick={resetAndClose}>
+                保存目标
+              </Button>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  )
+}
+
 function StatusBlockDemo() {
   const [kind, setKind] = React.useState<StatusKind>("404")
   const kinds: { id: StatusKind; label: string }[] = [
@@ -266,6 +482,69 @@ function StatusBlockDemo() {
         pathLabel={kind === "empty" ? undefined : "/api/v1/workspaces/plum"}
         traceId={kind === "empty" ? undefined : "req_9f3a2c81"}
       />
+    </div>
+  )
+}
+
+function AppShellRealDemo() {
+  const [active, setActive] = React.useState("focus")
+  const titles: Record<string, string> = {
+    focus: "开始专注",
+    challenge: "好友挑战",
+    review: "本周回顾",
+    settings: "偏好设置",
+  }
+  return (
+    <div className="overflow-hidden rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-background">
+      <AppShell
+        className="h-[520px]"
+        title={titles[active] ?? "开始专注"}
+        active={active}
+        onNavigate={(k) => setActive(k)}
+        brand={{
+          mark: <PixelArt art="planet" size={24} />,
+          name: "小行星",
+          sub: "Plum Pixel",
+        }}
+        nav={[
+          { key: "focus", label: "专注", icon: "target" },
+          { key: "challenge", label: "挑战", icon: "trophy" },
+          { key: "review", label: "回顾", icon: "chart" },
+          { key: "settings", label: "设置", icon: "gear" },
+        ]}
+        right={
+          <>
+            <LiveChip>专注中 · 12:34</LiveChip>
+            <UserChip
+              avatar={<PixelAvatar art="cat" size={32} />}
+              name="早睡早起"
+              badge={<LevelBadge level={2}>熟练</LevelBadge>}
+            />
+          </>
+        }
+        mobileRight={<Badge variant="count">2</Badge>}
+        me={{
+          avatar: <PixelAvatar art="cat" size={36} />,
+          title: "早睡早起",
+          sub: "ID 10492 · 在线",
+        }}
+      >
+        <div className="space-y-4">
+          <Panel title={`${titles[active] ?? "开始专注"} · 真实 AppShell 外壳`}>
+            <p className="text-sm leading-relaxed text-(--pp-ink-muted)">
+              电脑端固定深紫侧栏 + 64px 顶栏，手机竖屏自动切换为 48px 吸顶标题栏 + 56px 底部标签栏。传入{" "}
+              <code>className=&quot;h-[520px]&quot;</code> 嵌入预览框时自管滚动，不会溢出遮挡外层顶栏。
+            </p>
+          </Panel>
+          <Panel title="本周完成概览">
+            <StatTiles>
+              <StatTile label="完成轮次" value="28" />
+              <StatTile label="达成率" value="87.5%" />
+              <StatTile label="连胜天数" value="9 天" mobileValue="9d" />
+            </StatTiles>
+          </Panel>
+        </div>
+      </AppShell>
     </div>
   )
 }
@@ -461,17 +740,19 @@ import { Input } from "@/components/ui/input"
   <FieldDescription>2–12 个字，好友可见</FieldDescription>
 </Field>`,
     render: () => (
-      <div className="grid max-w-xl grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field>
-          <FieldLabel htmlFor="f-room">自习室名</FieldLabel>
-          <Input id="f-room" defaultValue="周末早起冲刺" />
-          <FieldDescription>2–12 个字，好友能看到</FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="f-code">验证码（错误示例）</FieldLabel>
-          <Input id="f-code" defaultValue="4821" aria-invalid className="font-mono" />
-          <FieldError>验证码已过期，请重新获取</FieldError>
-        </Field>
+      <div className="@container max-w-xl">
+        <div className="grid grid-cols-1 gap-4 @[26rem]:grid-cols-2 mobile:grid-cols-1">
+          <Field>
+            <FieldLabel htmlFor="f-room">自习室名</FieldLabel>
+            <Input id="f-room" defaultValue="周末早起冲刺" />
+            <FieldDescription>2–12 个字，好友能看到</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="f-code">验证码（错误示例）</FieldLabel>
+            <Input id="f-code" defaultValue="4821" aria-invalid className="font-mono" />
+            <FieldError>验证码已过期，请重新获取</FieldError>
+          </Field>
+        </div>
       </div>
     ),
   },
@@ -718,38 +999,23 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
   },
 
   "app-shell": {
-    usage: `import { AppShell } from "@/components/recipes/app-shell"`,
-    render: () => (
-      <div className="overflow-hidden rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-background">
-        <div className="flex min-h-64">
-          <div className="w-44 bg-(--pp-neutral) p-3 text-(--pp-neutral-content) space-y-1.5">
-            <div className="flex items-center gap-2 px-2 py-1.5 font-black text-white">
-              <PixelArt art="planet" size={22} /> 小行星
-            </div>
-            <div className="flex items-center gap-2 rounded-(--pp-radius-xl) bg-(--pp-primary) px-3 py-2 text-sm font-bold text-(--pp-primary-content) shadow-(--pp-shadow-pixel-sm)">
-              <PixelIcon name="dashboard" /> 专注
-            </div>
-            <div className="flex items-center gap-2 rounded-(--pp-radius-xl) px-3 py-2 text-sm opacity-85">
-              <PixelIcon name="puzzle" /> 挑战
-            </div>
-            <div className="flex items-center gap-2 rounded-(--pp-radius-xl) px-3 py-2 text-sm opacity-85">
-              <PixelIcon name="gear" /> 设置
-            </div>
-          </div>
-          <div className="flex-1">
-            <div className="flex h-12 items-center justify-between border-b-2 border-(--pp-line) bg-card px-4">
-              <span className="font-black">开始专注</span>
-              <UserChip avatar={<PixelAvatar art="cat" size={32} />} name="早睡早起" badge={<LevelBadge level={2}>熟练</LevelBadge>} />
-            </div>
-            <div className="p-4">
-              <Panel title="AppShell 外壳微缩预览">
-                <p className="text-xs text-(--pp-ink-muted)">在电脑端是深紫侧栏 + 顶栏；在手机竖屏自动变成吸顶标题栏 + 底部 56px 标签栏。</p>
-              </Panel>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
+    usage: `import { AppShell } from "@/components/recipes/app-shell"
+
+// 默认铺满视口；嵌进预览框或局部容器时通过 className 给定高度即可自管滚动
+<AppShell
+  title="开始专注"
+  active={active}
+  onNavigate={setActive}
+  nav={[
+    { key: "focus", label: "专注", icon: "target" },
+    { key: "challenge", label: "挑战", icon: "trophy" },
+    { key: "review", label: "回顾", icon: "chart" },
+    { key: "settings", label: "设置", icon: "gear" },
+  ]}
+>
+  {children}
+</AppShell>`,
+    render: () => <AppShellRealDemo />,
   },
 
   "admin-shell": {
@@ -891,13 +1157,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
 
   resizable: {
     usage: `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"`,
-    render: () => (
-      <div className="grid h-32 max-w-lg grid-cols-[1fr_6px_1.4fr] overflow-hidden rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card">
-        <div className="flex items-center justify-center p-3 text-xs font-bold">左栏面板 (40%)</div>
-        <div className="cursor-col-resize bg-(--pp-base-300) hover:bg-primary" />
-        <div className="flex items-center justify-center bg-muted/50 p-3 text-xs font-bold">右栏详情 (60%)</div>
-      </div>
-    ),
+    render: () => <ResizableDemo />,
   },
 
   "scroll-area": {
@@ -1043,15 +1303,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
   stat: {
     usage: `import { StatCard, StatTile, StatTiles } from "@/components/plum/stat"`,
     render: () => (
-      <div className="space-y-4">
+      <div className="@container space-y-4">
         <Panel title="面板内 StatTiles">
           <StatTiles>
             <StatTile label="总次数" value="55" />
             <StatTile label="完成率" value="83.6%" />
-            <StatTile label="累计时长" value="18 小时" mobileValue="18h" />
+            <StatTile label="累计时长" value="18 小时 20 分" mobileValue="18h20m" />
           </StatTiles>
         </Panel>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 @[26rem]:grid-cols-2 mobile:grid-cols-1">
           <StatCard label="平均单次时长" tag={<Badge variant="accent">演示</Badge>} value="42.5 分钟" note="近 7 天共 197 条记录" />
           <StatCard label="次日留存率" value="64.2%" note="较上周 +4.8%" />
         </div>
@@ -1062,41 +1322,43 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
   charts: {
     usage: `import { BarList, ColumnChart, RadarChart } from "@/components/plum/charts"`,
     render: () => (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <Panel title="习惯排行 (BarList)">
-          <BarList
-            rows={[
-              { label: "写代码", value: 42 },
-              { label: "阅读论文", value: 28 },
-              { label: "英语听力", value: 19 },
-            ]}
-          />
-        </Panel>
-        <Panel title="每日专注分钟 (ColumnChart)">
-          <ColumnChart
-            data={[
-              { label: "周一", value: 50 },
-              { label: "周二", value: 75 },
-              { label: "周三", value: 45 },
-              { label: "周四", value: 100 },
-              { label: "周五", value: 80 },
-            ]}
-          />
-        </Panel>
-        <Panel title="专注六维画像 (RadarChart)" className="lg:col-span-2">
-          <RadarChart
-            size={220}
-            axes={[
-              { name: "时长", desc: "本周总时长达标度" },
-              { name: "连胜", desc: "连续打卡天数" },
-              { name: "早起", desc: "9 点前开启专注比例" },
-              { name: "定力", desc: "零中断完成率" },
-              { name: "结伴", desc: "好友自习室参与次数" },
-              { name: "复盘", desc: "结束后填写总结比例" },
-            ]}
-            values={[0.85, 0.72, 0.9, 0.8, 0.65, 0.76]}
-          />
-        </Panel>
+      <div className="@container">
+        <div className="grid grid-cols-1 gap-4 @[38rem]:grid-cols-2 mobile:grid-cols-1">
+          <Panel title="习惯排行 (BarList)">
+            <BarList
+              rows={[
+                { label: "写代码", value: 42 },
+                { label: "阅读论文", value: 28 },
+                { label: "英语听力", value: 19 },
+              ]}
+            />
+          </Panel>
+          <Panel title="每日专注分钟 (ColumnChart)">
+            <ColumnChart
+              data={[
+                { label: "周一", value: 50 },
+                { label: "周二", value: 75 },
+                { label: "周三", value: 45 },
+                { label: "周四", value: 100 },
+                { label: "周五", value: 80 },
+              ]}
+            />
+          </Panel>
+          <Panel title="专注六维画像 (RadarChart)" className="@[38rem]:col-span-2 mobile:col-span-1">
+            <RadarChart
+              size={220}
+              axes={[
+                { name: "时长", desc: "本周总时长达标度" },
+                { name: "连胜", desc: "连续打卡天数" },
+                { name: "早起", desc: "9 点前开启专注比例" },
+                { name: "定力", desc: "零中断完成率" },
+                { name: "结伴", desc: "好友自习室参与次数" },
+                { name: "复盘", desc: "结束后填写总结比例" },
+              ]}
+              values={[0.85, 0.72, 0.9, 0.8, 0.65, 0.76]}
+            />
+          </Panel>
+        </div>
       </div>
     ),
   },
@@ -1151,19 +1413,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
   carousel: {
     usage: `import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"`,
-    render: () => (
-      <div className="flex items-center gap-3">
-        <Button variant="outline" size="icon-sm" aria-label="上一张"><ChevronLeftIcon /></Button>
-        <div className="flex gap-3">
-          {["番茄钟 · 25m", "深度专注 · 50m"].map((t) => (
-            <div key={t} className="w-44 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4 text-center font-bold shadow-(--pp-shadow-pixel-sm)">
-              {t}
-            </div>
-          ))}
-        </div>
-        <Button variant="outline" size="icon-sm" aria-label="下一张"><ChevronRightIcon /></Button>
-      </div>
-    ),
+    render: () => <CarouselDemo />,
   },
 
   empty: {
@@ -1198,10 +1448,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
   },
 
   notices: {
-    usage: `import { FloatingNotice, LiveChip, PopupCard } from "@/components/plum/notices"`,
+    usage: `import { ActionBar, FloatingNotice, LiveChip, PopupCard } from "@/components/plum/notices"`,
     render: () => (
-      <div className="space-y-4">
-        <div className="flex items-center gap-3">
+      <div className="min-w-0 space-y-4">
+        <div className="flex flex-wrap items-center gap-2.5">
           <LiveChip>剩 12:34</LiveChip>
           <LiveChip urgent>最后 00:08</LiveChip>
         </div>
@@ -1209,18 +1459,23 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
           你有一次 <b>深度专注</b> 正在后台计时
         </FloatingNotice>
         <PopupCard
-          media={<PixelAvatar art="rocket" size={48} />}
+          media={<PixelAvatar art="rocket" size={44} />}
           title="小番茄 邀请你一起专注"
-          description="模式：番茄钟 · 25 分钟"
+          description="番茄钟 · 25 分钟"
           count={9}
           progress={{ value: 7, max: 10 }}
           actions={
             <>
               <Button variant="ghost" size="sm">拒绝</Button>
-              <Button size="sm">接受，一起专注</Button>
+              <Button size="sm">接受邀请</Button>
             </>
           }
         />
+        <div className="overflow-hidden rounded-(--pp-radius-xl) border-2 border-(--pp-neutral)">
+          <ActionBar standalone className="static" action={<Button size="sm">立即开始</Button>}>
+            已选：<b>深度专注 · 50 分钟</b>
+          </ActionBar>
+        </div>
       </div>
     ),
   },
@@ -1386,13 +1641,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
   drawer: {
     usage: `import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"`,
-    render: () => (
-      <div className="max-w-sm rounded-t-(--pp-radius-2xl) border-2 border-b-0 border-(--pp-neutral) bg-(--pp-base-100) p-4">
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-(--pp-base-300)" />
-        <div className="font-bold">手机底部手势弹层 (Drawer)</div>
-        <p className="mt-1 text-xs text-(--pp-ink-muted)">顶部 16px 圆角 + 2px 墨线，支持手指下滑收起。</p>
-      </div>
-    ),
+    render: () => <DrawerDemo />,
   },
 
   "swipe-sheet": {
@@ -1658,15 +1907,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
   "use-mobile-layout": {
     usage: `import { DeviceFrame, LayoutScope, useMobileLayout } from "@/components/plum/use-mobile-layout"`,
     render: () => (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <LayoutScope layout="desktop" className="rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4 space-y-2">
-          <div className="text-xs font-bold">LayoutScope layout="desktop" (40px)</div>
-          <Button>电脑高度按钮 (40px)</Button>
-        </LayoutScope>
-        <LayoutScope layout="mobile" className="rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4 space-y-2">
-          <div className="text-xs font-bold">LayoutScope layout="mobile" (48px)</div>
-          <Button className="w-full">手机触控高度按钮 (48px)</Button>
-        </LayoutScope>
+      <div className="@container">
+        <div className="grid grid-cols-1 gap-4 @[30rem]:grid-cols-2 mobile:grid-cols-1">
+          <LayoutScope layout="desktop" className="min-w-0 space-y-2.5 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4">
+            <div className="text-xs font-bold text-(--pp-ink-muted)">强制电脑端 (40px)</div>
+            <Button className="max-w-full">电脑端按钮 (40px)</Button>
+          </LayoutScope>
+          <LayoutScope layout="mobile" className="min-w-0 space-y-2.5 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4">
+            <div className="text-xs font-bold text-(--pp-ink-muted)">强制手机端 (48px)</div>
+            <Button className="w-full">手机触控按钮 (48px)</Button>
+          </LayoutScope>
+        </div>
       </div>
     ),
   },
@@ -1705,13 +1956,8 @@ export default function SettingsRoute() {
   "admin-crud-page": {
     usage: `import { AdminShell } from "@/components/recipes/admin-shell"
 import { AdminCrudBlock } from "@/components/recipes/admin-crud-page"
-import { FullscreenNotice } from "@/components/plum/notices"
-import { useMobileLayout } from "@/components/plum/use-mobile-layout"
 
 export default function MembersPage({ members }) {
-  // 后台只做电脑版：手机上整页提示换电脑
-  if (useMobileLayout()) return <FullscreenNotice title="请使用电脑浏览器打开" />
-
   return (
     <AdminShell
       title="Plum 运营后台"
@@ -1749,5 +1995,99 @@ export default function NotFoundPage() {
   )
 }`,
     render: () => <StatusBlockDemo />,
+  },
+
+  "number-stepper": {
+    usage: `import { NumberStepper } from "@/components/plum/number-stepper"
+
+<NumberStepper defaultValue={50} min={5} max={180} step={5} suffix="分钟" />
+<NumberStepper defaultValue={3} min={1} max={20} suffix="席" size="sm" />`,
+    render: () => (
+      <div className="flex flex-wrap items-end gap-6">
+        <Field className="w-fit">
+          <FieldLabel>单轮专注时长 (md · 40/48px)</FieldLabel>
+          <NumberStepper defaultValue={50} min={5} max={180} step={5} suffix="分钟" />
+        </Field>
+        <Field className="w-fit">
+          <FieldLabel>房间人数上限 (sm · 32px)</FieldLabel>
+          <NumberStepper defaultValue={4} min={1} max={12} step={1} suffix="人" size="sm" />
+        </Field>
+        <Field className="w-fit">
+          <FieldLabel>禁用态</FieldLabel>
+          <NumberStepper defaultValue={10} disabled suffix="次" />
+        </Field>
+      </div>
+    ),
+  },
+
+  rating: {
+    usage: `import { Rating } from "@/components/plum/rating"
+
+<Rating defaultValue={4} labels={["很差", "一般", "还行", "顺手", "非常棒"]} />
+<Rating defaultValue={3} icon="heart" />
+<Rating defaultValue={5} icon="flame" readOnly />`,
+    render: () => (
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="w-28 text-xs font-bold text-(--pp-ink-muted)">星级评价 (star)：</span>
+          <Rating defaultValue={4} labels={["吃力", "偏难", "适中", "顺手", "非常顺手"]} />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="w-28 text-xs font-bold text-(--pp-ink-muted)">喜爱度 (heart)：</span>
+          <Rating defaultValue={3} icon="heart" labels={["无感", "还行", "喜欢", "很喜欢", "最爱"]} />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="w-28 text-xs font-bold text-(--pp-ink-muted)">挑战强度 (flame)：</span>
+          <Rating defaultValue={4} icon="flame" size={16} labels={["轻松", "常规", "进阶", "高强", "极限"]} />
+        </div>
+      </div>
+    ),
+  },
+
+  "tag-input": {
+    usage: `import { TagInput } from "@/components/plum/tag-input"
+
+<TagInput
+  defaultValue={["后端开发", "React 19"]}
+  suggestions={["像素风", "Tailwind v4", "TypeScript", "开源组件库"]}
+  maxTags={6}
+/>`,
+    render: () => (
+      <div className="max-w-lg">
+        <Field>
+          <FieldLabel htmlFor="demo-tags">项目标签（按回车或逗号添加，Backspace 删除）</FieldLabel>
+          <TagInput
+            id="demo-tags"
+            defaultValue={["后端友好", "Plum Pixel"]}
+            suggestions={["React 19", "Tailwind v4", "像素风", "双端自适应", "shadcn Registry"]}
+            maxTags={6}
+          />
+        </Field>
+      </div>
+    ),
+  },
+
+  dropzone: {
+    usage: `import { Dropzone } from "@/components/plum/dropzone"
+
+<Dropzone
+  accept=".json,.csv,image/*"
+  acceptLabel="支持 PNG、SVG、JSON、CSV"
+  maxSizeMB={5}
+  onFilesChange={(files) => console.log(files)}
+/>`,
+    render: () => (
+      <div className="max-w-lg">
+        <Dropzone
+          accept=".json,.csv,.svg,.png,image/*"
+          acceptLabel="支持 PNG、SVG、JSON、CSV"
+          maxSizeMB={5}
+          defaultFiles={[
+            { id: "seed-1", name: "plum-tokens.json", size: 28410, type: "application/json" },
+            { id: "seed-2", name: "avatar-planet.svg", size: 4120, type: "image/svg+xml" },
+          ]}
+        />
+      </div>
+    ),
   },
 }

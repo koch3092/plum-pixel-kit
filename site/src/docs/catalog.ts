@@ -68,6 +68,10 @@ export const CATALOG: ComponentEntry[] = [
   { slug: "calendar", title: "Calendar", zhTitle: "日历面板", category: "forms", layer: "ui", summary: "装在 Popover 里的日期选择面板，选中日期以主色胶囊高亮。", docKeys: ["DatePicker"], related: ["popover", "input"] },
   { slug: "label", title: "Label", zhTitle: "表单标签", category: "forms", layer: "ui", summary: "14px 字重标签，与控件绑定后点击文字即可触发聚焦或切换。", docKeys: ["Field", "Choices"], related: ["field", "checkbox", "switch"] },
   { slug: "form", title: "Form", zhTitle: "表单校验绑定", category: "forms", layer: "ui", summary: "对接受控校验状态与无障碍 aria-invalid / aria-describedby 关联的表单原语。", docKeys: ["Field"], related: ["field", "input"] },
+  { slug: "number-stepper", title: "NumberStepper", zhTitle: "数字步进器", category: "forms", layer: "plum", summary: "胶囊整数步进器（− / 数值 / +），带 2px 墨线与小硬投影，支持上下方向键、单位后缀与电脑 40px / 手机 48px 双档尺寸。", docKeys: ["NumberStepper"], related: ["input", "slider", "field"] },
+  { slug: "rating", title: "Rating", zhTitle: "可交互像素评分器", category: "forms", layer: "plum", summary: "支持 star / heart / flame 三种 8×8 像素图标的可交互评分控件，具备悬停预览、分档短词提示与键盘方向键切换。", docKeys: ["Rating"], related: ["marks", "pixel-icon", "field"] },
+  { slug: "tag-input", title: "TagInput", zhTitle: "多标签胶囊输入框", category: "forms", layer: "plum", summary: "回车或逗号生成带墨线胶囊标签、退格删除末尾标签，内置重复防抖提示、上限计数与快捷推荐标签行。", docKeys: ["TagInput"], related: ["input", "combobox", "badge"] },
+  { slug: "dropzone", title: "Dropzone", zhTitle: "文件拖拽上传框", category: "forms", layer: "plum", summary: "支持拖拽悬停墨线高亮、扩展名与体积上限校验、已选文件清单与移除操作的上传区组件。", docKeys: ["Dropzone"], related: ["empty", "field", "button"] },
 
   // 3. Layout & Panels
   { slug: "panel", title: "Panel · Inset", zhTitle: "标准内容面板", category: "layout", layer: "plum", summary: "页面最常用的 2px 墨线 + 4px 硬投影区块卡片，支持右上角操作区、贴边表格与内嵌扁平块 Inset。", docKeys: ["Panel"], related: ["card", "table", "stat"] },

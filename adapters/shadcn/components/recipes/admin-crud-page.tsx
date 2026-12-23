@@ -258,24 +258,26 @@ export function AdminCrudBlock({
       {/* 3. One card: filter → (batch) → rows → paging */}
       <Panel flush size="lg">
         <div className="flex flex-wrap items-center gap-3 px-(--card-spacing) pb-4">
-          <Tabs
-            value={tab}
-            onValueChange={(v) => {
-              setTab(v as "all" | MemberStatus)
-              setSelected([])
-              setPage(1)
-            }}
-          >
-            <TabsList>
-              {TABS.map((t) => (
-                <TabsTrigger key={t.id} value={t.id}>
-                  {t.label}
-                  <span className="font-mono text-xs opacity-70">{counts[t.id]}</span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="max-w-full overflow-x-auto">
+            <Tabs
+              value={tab}
+              onValueChange={(v) => {
+                setTab(v as "all" | MemberStatus)
+                setSelected([])
+                setPage(1)
+              }}
+            >
+              <TabsList className="mobile:w-max">
+                {TABS.map((t) => (
+                  <TabsTrigger key={t.id} value={t.id} className="mobile:px-3">
+                    {t.label}
+                    <span className="font-mono text-xs opacity-70">{counts[t.id]}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </div>
+          <div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center mobile:w-full mobile:flex-col">
             <Input
               value={query}
               onChange={(e) => {
@@ -284,7 +286,7 @@ export function AdminCrudBlock({
               }}
               placeholder="搜索姓名、邮箱、UID 或团队"
               aria-label="搜索成员"
-              className="w-64"
+              className="w-full sm:w-64 mobile:w-full"
             />
             <NativeSelect
               value={role}
@@ -293,6 +295,7 @@ export function AdminCrudBlock({
                 setPage(1)
               }}
               aria-label="按角色筛选"
+              className="mobile:w-full"
             >
               <NativeSelectOption value="all">全部角色</NativeSelectOption>
               {roles.map((r) => (

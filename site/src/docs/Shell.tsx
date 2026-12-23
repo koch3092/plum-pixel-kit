@@ -191,9 +191,9 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   }, [query])
 
   const vpOptions: { id: PreviewViewport; label: string; icon: React.ReactNode }[] = [
-    { id: "desktop", label: "电脑 40px", icon: <MonitorIcon className="size-3.5" /> },
-    { id: "mobile", label: "手机 48px", icon: <SmartphoneIcon className="size-3.5" /> },
-    { id: "split", label: "双端并排", icon: <Columns2Icon className="size-3.5" /> },
+    { id: "desktop", label: "电脑端 40px", icon: <MonitorIcon className="size-3.5" /> },
+    { id: "mobile", label: "手机端 48px", icon: <SmartphoneIcon className="size-3.5" /> },
+    { id: "split", label: "双端对照", icon: <Columns2Icon className="size-3.5" /> },
   ]
 
   return (

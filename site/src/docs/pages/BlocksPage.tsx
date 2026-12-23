@@ -44,9 +44,9 @@ export function BlocksPage({ activeSlug }: { activeSlug?: string }) {
   const ex = current ? EXAMPLES[current.slug] : undefined
 
   const vpChoices: { id: PreviewViewport; label: string; icon: React.ReactNode }[] = [
-    { id: "desktop", label: "电脑桌面 (40px)", icon: <MonitorIcon className="size-3.5" /> },
-    { id: "mobile", label: "手机竖屏 390px (48px)", icon: <SmartphoneIcon className="size-3.5" /> },
-    { id: "split", label: "双端并排对照", icon: <Columns2Icon className="size-3.5" /> },
+    { id: "desktop", label: "电脑端 (40px)", icon: <MonitorIcon className="size-3.5" /> },
+    { id: "mobile", label: "手机端 390px (48px)", icon: <SmartphoneIcon className="size-3.5" /> },
+    { id: "split", label: "双端对照", icon: <Columns2Icon className="size-3.5" /> },
   ]
 
   return (
@@ -139,36 +139,36 @@ export function BlocksPage({ activeSlug }: { activeSlug?: string }) {
             <div className="bg-(--pp-base-200)/65 p-4 lg:p-7">
               {ex ? (
                 viewport === "desktop" ? (
-                  <LayoutScope layout="desktop">{ex.render()}</LayoutScope>
+                  <LayoutScope layout="desktop" className="min-w-0">{ex.render()}</LayoutScope>
                 ) : viewport === "mobile" ? (
                   <LayoutScope
                     layout="mobile"
-                    className="mx-auto w-full max-w-[390px] rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
+                    className="mx-auto w-full max-w-[390px] min-w-0 rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
                   >
                     <div className="mb-3 flex items-center justify-between border-b border-(--pp-base-300) pb-2 text-xs font-bold text-(--pp-ink-muted)">
-                      <span>手机竖屏视口 (390px · 控件 48px)</span>
+                      <span>手机端预览 (390px · 触控 48px)</span>
                       <Badge variant="pink">.pp-mobile</Badge>
                     </div>
                     {ex.render()}
                   </LayoutScope>
                 ) : (
-                  <div className="grid grid-cols-1 xl:grid-cols-[1fr_390px] gap-6 items-start">
+                  <div className="space-y-6">
                     <LayoutScope
                       layout="desktop"
-                      className="min-w-0 rounded-(--pp-radius-2xl) border-2 border-dashed border-(--pp-neutral)/25 bg-background p-4"
+                      className="min-w-0 rounded-(--pp-radius-2xl) border-2 border-dashed border-(--pp-neutral)/25 bg-background p-4 lg:p-5"
                     >
                       <div className="mb-3 flex items-center justify-between text-xs font-bold text-(--pp-ink-muted)">
-                        <span>电脑桌面视口 (md = 40px)</span>
+                        <span>电脑端完整宽幅预览 (默认控件 40px)</span>
                         <Badge variant="info">.pp-desktop</Badge>
                       </div>
                       {ex.render()}
                     </LayoutScope>
                     <LayoutScope
                       layout="mobile"
-                      className="mx-auto w-full max-w-[390px] rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
+                      className="mx-auto w-full max-w-[390px] min-w-0 rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
                     >
                       <div className="mb-3 flex items-center justify-between text-xs font-bold text-(--pp-ink-muted)">
-                        <span>手机竖屏视口 (390px · md = 48px)</span>
+                        <span>手机端竖屏预览 (390px · 触控控件 48px)</span>
                         <Badge variant="pink">.pp-mobile</Badge>
                       </div>
                       {ex.render()}

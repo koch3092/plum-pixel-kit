@@ -124,16 +124,16 @@ export function AuthBlock({
   const activeError = error ?? localError
 
   return (
-    <div
-      data-slot="auth-block"
-      className={cn(
-        "mx-auto grid w-full items-stretch gap-6",
-        withShowcase ? "max-w-4xl lg:grid-cols-[1.05fr_1fr] mobile:grid-cols-1" : "max-w-md",
-        className
-      )}
-    >
+    <div data-slot="auth-block-container" className={cn("@container w-full", className)}>
+      <div
+        data-slot="auth-block"
+        className={cn(
+          "mx-auto grid w-full items-stretch gap-6",
+          withShowcase ? "max-w-4xl @[46rem]:grid-cols-[1.05fr_1fr] mobile:grid-cols-1" : "max-w-md"
+        )}
+      >
       {withShowcase && (
-        <div className="flex flex-col justify-between rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-(--pp-cream) p-7 shadow-(--pp-shadow-pixel) mobile:hidden">
+        <div className="hidden flex-col justify-between rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-(--pp-cream) p-7 shadow-(--pp-shadow-pixel) @[46rem]:flex mobile:hidden">
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <span className="flex size-11 items-center justify-center rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-card shadow-(--pp-shadow-pixel-sm)">
@@ -185,9 +185,9 @@ export function AuthBlock({
         </div>
       )}
 
-      <Panel size="lg" className="rounded-(--pp-radius-3xl)">
-        {/* Compact brand header (always visible on mobile or single-card mode) */}
-        <div className={cn("mb-5 flex items-center justify-between gap-3", withShowcase && "lg:hidden mobile:flex")}>
+      <Panel size="lg" className="@container rounded-(--pp-radius-3xl)">
+        {/* Compact brand header (always visible when showcase is hidden) */}
+        <div className={cn("mb-5 flex items-center justify-between gap-3", withShowcase && "@[46rem]:hidden mobile:flex")}>
           <div className="flex items-center gap-2.5">
             <span className="flex size-10 items-center justify-center rounded-(--pp-radius-xl) border-2 border-(--pp-neutral) bg-(--pp-cream)">
               {brandMark}
@@ -336,7 +336,7 @@ export function AuthBlock({
             {oauthProviders.length > 0 && (
               <>
                 <FieldSeparator>或通过以下方式继续</FieldSeparator>
-                <div className="grid grid-cols-1 sm:grid-cols-2 mobile:grid-cols-1 gap-2.5">
+                <div className="grid grid-cols-1 gap-2.5 @[26rem]:grid-cols-2 mobile:grid-cols-1">
                   {oauthProviders.map((p) => (
                     <Button
                       key={p.key}
@@ -346,10 +346,10 @@ export function AuthBlock({
                         onOAuthClick?.(p.key)
                         if (!onOAuthClick) setSubmittedNotice(`正在跳转至 ${p.key.toUpperCase()} 授权页…`)
                       }}
-                      className="w-full"
+                      className="w-full whitespace-nowrap"
                     >
                       {typeof p.icon === "string" ? <PixelIcon name={p.icon as PixelIconName} size={16} /> : p.icon}
-                      {p.label}
+                      <span className="truncate">{p.label}</span>
                     </Button>
                   ))}
                 </div>
@@ -362,6 +362,7 @@ export function AuthBlock({
           {footerNote ?? "遇到登录问题？可联系系统管理员获取一次性恢复码。"}
         </div>
       </Panel>
+      </div>
     </div>
   )
 }

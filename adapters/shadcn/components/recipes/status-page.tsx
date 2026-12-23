@@ -127,7 +127,7 @@ export function StatusBlock({
       data-slot="status-block"
       className={cn("mx-auto flex w-full max-w-lg flex-col items-center justify-center py-8", className)}
     >
-      <Panel size="lg" className="w-full rounded-(--pp-radius-3xl) text-center">
+      <Panel size="lg" className="@container w-full rounded-(--pp-radius-3xl) text-center">
         <div className="flex flex-col items-center">
           {/* Pixel Illustration Tile */}
           <div className="relative mb-4 flex items-center gap-3 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-(--pp-cream) px-5 py-3.5 shadow-(--pp-shadow-pixel-sm)">
@@ -160,9 +160,9 @@ export function StatusBlock({
             </Inset>
           )}
 
-          <div className="mt-6 flex w-full flex-col sm:flex-row mobile:flex-col items-center justify-center gap-2.5">
+          <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 @[24rem]:flex-row mobile:flex-col">
             <Button
-              className="w-full sm:w-auto mobile:w-full"
+              className="w-full @[24rem]:w-auto mobile:w-full"
               onClick={primaryAction?.onClick}
             >
               <PixelIcon name={preset.icon} size={16} />
@@ -170,7 +170,7 @@ export function StatusBlock({
             </Button>
             <Button
               variant="secondary"
-              className="w-full sm:w-auto mobile:w-full"
+              className="w-full @[24rem]:w-auto mobile:w-full"
               onClick={secondaryAction?.onClick}
             >
               {secondaryAction?.label ?? preset.secondaryLabel}

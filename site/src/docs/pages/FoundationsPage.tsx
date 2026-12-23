@@ -347,7 +347,7 @@ export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
             <div className="flex justify-center">
               <DeviceFrame width={360} height={220} className="p-4">
                 <div className="space-y-3">
-                  <div className="pp-page-title-mobile">手机视口内部 (.pp-mobile)</div>
+                  <div className="pp-page-title-mobile">手机端预览 (.pp-mobile)</div>
                   <p className="text-xs text-(--pp-ink-muted)">即使当前在宽屏电脑上，框内控件也自动切换为 48px 手机触控高度：</p>
                   <Button className="w-full">48px 手机主操作按钮</Button>
                 </div>

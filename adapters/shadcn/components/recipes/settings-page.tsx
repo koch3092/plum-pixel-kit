@@ -85,7 +85,7 @@ export function SettingsBlock({
   }
 
   return (
-    <div data-slot="settings-block" className={cn("mx-auto w-full max-w-4xl space-y-5", className)}>
+    <div data-slot="settings-block" className={cn("@container mx-auto w-full max-w-4xl space-y-5", className)}>
       {/* Top Profile Banner */}
       <Panel>
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -139,7 +139,7 @@ export function SettingsBlock({
         {/* Tab 1: Profile */}
         <TabsContent value="profile" className="space-y-5">
           <Panel title="像素头像选择" extra={<span className="text-xs text-(--pp-ink-muted)">16×16 整数倍渲染</span>}>
-            <div className="grid grid-cols-4 sm:grid-cols-8 mobile:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-4 gap-2.5 @[34rem]:grid-cols-8 mobile:grid-cols-4">
               {AVATAR_PRESETS.map((art) => {
                 const active = form.avatar === art
                 return (
@@ -166,7 +166,7 @@ export function SettingsBlock({
           <Panel title="基本资料">
             <form onSubmit={handleSave} className="space-y-5">
               <FieldGroup>
-                <div className="grid grid-cols-1 sm:grid-cols-2 mobile:grid-cols-1 gap-4">
+                <div className="grid grid-cols-1 gap-4 @[28rem]:grid-cols-2 mobile:grid-cols-1">
                   <Field>
                     <FieldLabel htmlFor="pp-settings-nickname">显示昵称</FieldLabel>
                     <Input

@@ -54,7 +54,9 @@ export function ComponentsIndexPage() {
           </div>
           <h1 className="mt-2 text-3xl font-black">全部组件画廊</h1>
           <p className="mt-1.5 text-sm text-(--pp-ink-muted)">
-            涵盖 56 个 Plum 风格化 shadcn 基础组件、16 个 Plum 原创组合组件与 6 套跨设备页面级模板配方 (Blocks)。
+            涵盖 {CATALOG.filter((c) => c.layer === "ui").length} 个 Plum 风格化 shadcn 基础组件、
+            {CATALOG.filter((c) => c.layer === "plum").length} 个 Plum 原创组合组件与{" "}
+            {CATALOG.filter((c) => c.layer === "recipe").length} 套跨设备页面级模板配方 (Blocks)。
           </p>
         </div>
 

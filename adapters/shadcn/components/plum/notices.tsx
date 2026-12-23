@@ -62,7 +62,7 @@ export function FloatingNotice({
     <div
       data-slot="floating-notice"
       className={cn(
-        "flex animate-pp-pop-in items-center gap-3 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-(--pp-cream) py-2 pr-2 pl-4 shadow-(--pp-shadow-pixel) mobile:gap-2 mobile:pl-3 mobile:text-sm",
+        "flex w-full max-w-full animate-pp-pop-in items-center gap-3 rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-(--pp-cream) py-2 pr-2 pl-4 shadow-(--pp-shadow-pixel) [&>[data-slot=button]]:shrink-0 mobile:gap-2 mobile:pl-3 mobile:text-sm",
         docked && "mobile:mx-auto mobile:max-w-(--pp-mobile-content-max)",
         className
       )}
@@ -113,20 +113,20 @@ export function PopupCard({
       aria-live="assertive"
       data-slot="popup-card"
       className={cn(
-        "w-105 max-w-[calc(100vw-16px)] animate-pp-pop-in rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4 shadow-(--pp-shadow-pixel)",
-        fixed && "fixed top-6 left-1/2 z-40 -translate-x-1/2 mobile:top-2 mobile:right-2 mobile:left-2 mobile:mx-auto mobile:w-auto mobile:max-w-md mobile:translate-x-0",
+        "w-105 max-w-full animate-pp-pop-in rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card p-4 shadow-(--pp-shadow-pixel) mobile:p-3",
+        fixed && "fixed top-6 left-1/2 z-40 max-w-[calc(100vw-16px)] -translate-x-1/2 mobile:top-2 mobile:right-2 mobile:left-2 mobile:mx-auto mobile:w-auto mobile:max-w-md mobile:translate-x-0",
         className
       )}
     >
-      <div className="flex items-center gap-3">
-        {media}
+      <div className="flex items-center gap-3 mobile:gap-2.5">
+        {media && <div className="shrink-0">{media}</div>}
         <div className="min-w-0 flex-1">
-          <div className="font-bold">{title}</div>
-          {description && <div className="text-sm text-muted-foreground">{description}</div>}
+          <div className="truncate font-bold">{title}</div>
+          {description && <div className="truncate text-sm text-muted-foreground">{description}</div>}
         </div>
-        {count !== undefined && <span className="pp-countdown">{count}</span>}
+        {count !== undefined && <span className="pp-countdown shrink-0 mobile:text-2xl">{count}</span>}
       </div>
-      {actions && <div className="mt-3 flex justify-end gap-2">{actions}</div>}
+      {actions && <div className="mt-3 flex flex-wrap justify-end gap-2">{actions}</div>}
       {progress && (
         <Progress
           value={(progress.value / progress.max) * 100}

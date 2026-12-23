@@ -1,9 +1,9 @@
 "use client"
 
 // Plum Pixel recipe — AppShell: the player-side frame, one page in two shells.
-// Computer: the dark plum sidebar (shadcn Sidebar) + a 64px top bar + scrolling content, at least 1180px wide.
-// Phone held upright: a 48px sticky header + content (max 672px) + a bottom tab bar.
-// Copy it and change what you need: it's a starting point, not a black box.
+// Computer: the dark plum sidebar (shadcn Sidebar) + a 64px top bar + scrolling content.
+// Phone held upright: a 48px sticky header + content (max 672px) + a sticky bottom tab bar.
+// Fills the viewport by default; pass a height via className (e.g. "h-[540px]") to embed inside a preview or container without escaping it.
 import * as React from "react"
 import { ChevronLeftIcon } from "lucide-react"
 
@@ -52,6 +52,7 @@ export function AppShell({
   onBack,
   withActionBar,
   layout = "auto",
+  className,
   children,
 }: {
   title: React.ReactNode
@@ -76,6 +77,8 @@ export function AppShell({
   withActionBar?: boolean
   /** auto follows the window; desktop / mobile force one (previews). */
   layout?: "auto" | "desktop" | "mobile"
+  /** Height override when embedding inside a bounded frame (e.g. "h-[540px]"). Defaults to full viewport. */
+  className?: string
   children: React.ReactNode
 }) {
   const auto = useMobileLayout()
@@ -83,7 +86,14 @@ export function AppShell({
 
   if (mobile) {
     const shell = (
-      <div data-slot="mobile-shell" className="flex min-h-dvh flex-col bg-background">
+      <div
+        data-slot="mobile-shell"
+        className={cn(
+          "flex min-h-dvh flex-col bg-background",
+          className && "min-h-0 overflow-y-auto",
+          className
+        )}
+      >
         <header className="sticky top-0 z-(--pp-z-bar) flex h-(--pp-mobile-header-height) flex-none items-center justify-between gap-2 border-b-2 border-(--pp-line) bg-card px-3">
           <div className="flex min-w-0 items-center">
             {onBack && (
@@ -95,7 +105,7 @@ export function AppShell({
           </div>
           {mobileRight && <div className="flex flex-none items-center gap-1.5">{mobileRight}</div>}
         </header>
-        <main className={cn("flex-1 px-3 pt-3 pb-20", withActionBar && "pb-34")}>
+        <main className={cn("flex-1 px-3 pt-3 pb-6", withActionBar && "pb-20")}>
           <div className="mx-auto w-full max-w-(--pp-mobile-content-max)">{children}</div>
         </main>
         <TabBar items={tabs ?? nav.slice(0, 5)} active={active} onNavigate={(k) => onNavigate(k)} />
@@ -106,10 +116,10 @@ export function AppShell({
 
   return (
     <SidebarProvider
-      className="min-h-full min-w-(--pp-desktop-min-width)"
+      className={cn("h-dvh min-h-0 overflow-hidden", className)}
       style={{ "--sidebar-width": "var(--pp-sidebar-width)" } as React.CSSProperties}
     >
-      <Sidebar collapsible="none" className="sticky top-0 h-svh px-3 py-4">
+      <Sidebar collapsible="none" className="h-full flex-none overflow-y-auto px-3 py-4">
         {brand && (
           <SidebarHeader className="mb-4 p-0">
             <button type="button" onClick={brand.onClick} className="flex cursor-pointer items-center gap-2 px-2 text-left">
@@ -166,23 +176,36 @@ export function AppShell({
           </SidebarFooter>
         )}
       </Sidebar>
-      <SidebarInset className="min-w-0">
-        <header className="flex h-(--pp-topbar-height) flex-none items-center justify-between gap-4 border-b-2 border-(--pp-line) bg-card px-6">
-          <h1 className="pp-page-title flex items-center gap-2">{title}</h1>
-          {right && <div className="flex items-center gap-3">{right}</div>}
+      <SidebarInset className="min-h-0 min-w-0 overflow-hidden">
+        <header className="flex h-(--pp-topbar-height) flex-none items-center justify-between gap-3 border-b-2 border-(--pp-line) bg-card px-6">
+          <h1 className="pp-page-title min-w-0 truncate whitespace-nowrap">{title}</h1>
+          {right && <div className="flex shrink-0 items-center gap-2.5">{right}</div>}
         </header>
-        <div className="flex-1 overflow-auto px-6 pt-6 pb-16">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-16">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   )
 }
 
 /** The phone's bottom tab bar (3–5 places): pixel icon in a pill, the current one in primary. */
-export function TabBar({ items, active, onNavigate }: { items: NavItem[]; active: string; onNavigate: (key: string) => void }) {
+export function TabBar({
+  items,
+  active,
+  onNavigate,
+  className,
+}: {
+  items: NavItem[]
+  active: string
+  onNavigate: (key: string) => void
+  className?: string
+}) {
   return (
     <nav
       data-slot="tab-bar"
-      className="fixed inset-x-0 bottom-0 z-(--pp-z-bar) grid h-(--pp-tabbar-height) grid-cols-[repeat(var(--pp-tabs),minmax(0,1fr))] border-t-2 border-(--pp-line) bg-card"
+      className={cn(
+        "sticky inset-x-0 bottom-0 z-(--pp-z-bar) grid h-(--pp-tabbar-height) flex-none grid-cols-[repeat(var(--pp-tabs),minmax(0,1fr))] border-t-2 border-(--pp-line) bg-card",
+        className
+      )}
       style={{ "--pp-tabs": items.length } as React.CSSProperties}
     >
       {items.map((t) => (
@@ -206,7 +229,7 @@ export function TabBar({ items, active, onNavigate }: { items: NavItem[]; active
 /** The account in the top bar's right end: avatar, name over a level badge. */
 export function UserChip({ avatar, name, badge, onClick }: { avatar: React.ReactNode; name: React.ReactNode; badge?: React.ReactNode; onClick?: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="flex cursor-pointer items-center gap-2 rounded-(--pp-radius-xl) px-2 py-1 text-left hover:bg-muted">
+    <button type="button" onClick={onClick} className="flex shrink-0 cursor-pointer items-center gap-2 rounded-(--pp-radius-xl) px-2 py-1 text-left whitespace-nowrap hover:bg-muted">
       {avatar}
       <span>
         <span className="block text-sm leading-tight font-bold">{name}</span>

@@ -18,6 +18,21 @@ import { EXAMPLES } from "../examples"
 import { useRouter } from "../router"
 import { type BaseKind, type PreviewViewport, useSettings } from "../settings"
 
+const WIDE_PREVIEW_SLUGS = new Set([
+  "table",
+  "charts",
+  "notices",
+  "list-row",
+  "fact-sheet",
+  "stat",
+  "use-mobile-layout",
+  "carousel",
+])
+
+function shortTitle(title: string) {
+  return title.split(" · ")[0]
+}
+
 export function ComponentDetailPage({ slug }: { slug: string }) {
   const { navigate } = useRouter()
   const { base, viewport, setViewport } = useSettings()
@@ -55,10 +70,11 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
         : regItem?.baseFiles ?? []
 
   const vpChoices: { id: PreviewViewport; label: string; icon: React.ReactNode }[] = [
-    { id: "desktop", label: "电脑桌面 (40px)", icon: <MonitorIcon className="size-3.5" /> },
-    { id: "mobile", label: "手机竖屏 390px (48px)", icon: <SmartphoneIcon className="size-3.5" /> },
-    { id: "split", label: "双端并排对照", icon: <Columns2Icon className="size-3.5" /> },
+    { id: "desktop", label: "电脑端 (40px)", icon: <MonitorIcon className="size-3.5" /> },
+    { id: "mobile", label: "手机端 390px (48px)", icon: <SmartphoneIcon className="size-3.5" /> },
+    { id: "split", label: "双端对照", icon: <Columns2Icon className="size-3.5" /> },
   ]
+  const stackSplit = entry.layer === "recipe" || WIDE_PREVIEW_SLUGS.has(entry.slug)
 
   return (
     <div className="space-y-8">
@@ -159,39 +175,39 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
             </div>
           </div>
 
-          <TabsContent value="preview" className="bg-(--pp-base-200)/60 p-5 lg:p-7">
+          <TabsContent value="preview" className="bg-(--pp-base-200)/60 p-4 lg:p-7">
             {ex ? (
               viewport === "desktop" ? (
-                <LayoutScope layout="desktop">{ex.render()}</LayoutScope>
+                <LayoutScope layout="desktop" className="min-w-0">{ex.render()}</LayoutScope>
               ) : viewport === "mobile" ? (
                 <LayoutScope
                   layout="mobile"
-                  className="mx-auto w-full max-w-[390px] rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
+                  className="mx-auto w-full max-w-[390px] min-w-0 rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
                 >
                   <div className="mb-3 flex items-center justify-between border-b border-(--pp-base-300) pb-2 text-xs font-bold text-(--pp-ink-muted)">
-                    <span>手机竖屏视口 (390px · 控件 48px)</span>
+                    <span>手机端预览 (390px · 触控 48px)</span>
                     <Badge variant="pink">.pp-mobile</Badge>
                   </div>
                   {ex.render()}
                 </LayoutScope>
               ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-[1fr_390px] gap-6 items-start">
+                <div className={stackSplit ? "space-y-6" : "grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_390px] gap-6 items-start"}>
                   <LayoutScope
                     layout="desktop"
-                    className="rounded-(--pp-radius-2xl) border-2 border-dashed border-(--pp-neutral)/25 bg-background p-4"
+                    className="min-w-0 rounded-(--pp-radius-2xl) border-2 border-dashed border-(--pp-neutral)/25 bg-background p-4"
                   >
                     <div className="mb-3 flex items-center justify-between text-xs font-bold text-(--pp-ink-muted)">
-                      <span>电脑桌面视口 (md = 40px)</span>
+                      <span>电脑端预览 (默认控件 40px)</span>
                       <Badge variant="info">.pp-desktop</Badge>
                     </div>
                     {ex.render()}
                   </LayoutScope>
                   <LayoutScope
                     layout="mobile"
-                    className="mx-auto w-full max-w-[390px] rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
+                    className="mx-auto w-full max-w-[390px] min-w-0 rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-background p-4 shadow-(--pp-shadow-pixel)"
                   >
                     <div className="mb-3 flex items-center justify-between text-xs font-bold text-(--pp-ink-muted)">
-                      <span>手机竖屏视口 (390px · md = 48px)</span>
+                      <span>手机端预览 (390px · 触控 48px)</span>
                       <Badge variant="pink">.pp-mobile</Badge>
                     </div>
                     {ex.render()}
@@ -254,8 +270,14 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
               const rel = CATALOG_BY_SLUG.get(relSlug)
               if (!rel) return null
               return (
-                <Button key={rel.slug} variant="outline" size="sm" onClick={() => navigate(`/components/${rel.slug}`)}>
-                  {rel.title} · {rel.zhTitle}
+                <Button
+                  key={rel.slug}
+                  variant="outline"
+                  size="sm"
+                  className="max-w-full"
+                  onClick={() => navigate(`/components/${rel.slug}`)}
+                >
+                  <span className="truncate">{shortTitle(rel.title)} · {rel.zhTitle}</span>
                 </Button>
               )
             })}
@@ -264,17 +286,19 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
       )}
 
       {/* Prev / Next Footer Pager */}
-      <div className="flex items-center justify-between border-t-2 border-(--pp-line) pt-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-(--pp-line) pt-6">
         {prev ? (
-          <Button variant="secondary" onClick={() => navigate(`/components/${prev.slug}`)}>
-            <ArrowLeftIcon /> {prev.title} · {prev.zhTitle}
+          <Button variant="secondary" className="max-w-full" onClick={() => navigate(`/components/${prev.slug}`)}>
+            <ArrowLeftIcon />
+            <span className="truncate">{shortTitle(prev.title)} · {prev.zhTitle}</span>
           </Button>
         ) : (
           <span />
         )}
         {next ? (
-          <Button variant="secondary" onClick={() => navigate(`/components/${next.slug}`)}>
-            {next.title} · {next.zhTitle} <ArrowRightIcon />
+          <Button variant="secondary" className="max-w-full" onClick={() => navigate(`/components/${next.slug}`)}>
+            <span className="truncate">{shortTitle(next.title)} · {next.zhTitle}</span>
+            <ArrowRightIcon />
           </Button>
         ) : (
           <span />

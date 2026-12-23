@@ -710,6 +710,19 @@
       ]
     },
     {
+      "name": "dropzone",
+      "type": "registry:component",
+      "title": "dropzone",
+      "description": "Dropzone: drag-and-drop file upload zone with size/type validation, ink highlight on drag-over, and removable attachment rows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/badge",
+        "@plum/button",
+        "@plum/pixel-icon",
+        "@plum/theme"
+      ]
+    },
+    {
       "name": "entry-tile",
       "type": "registry:component",
       "title": "entry-tile",
@@ -773,6 +786,17 @@
       "registryDependencies": [
         "@plum/button",
         "@plum/progress",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:component",
+      "title": "number-stepper",
+      "description": "NumberStepper: tactile pill numeric stepper (− / value / +) matching 40px desktop & 48px phone controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/pixel-icon",
         "@plum/theme"
       ]
     },
@@ -841,6 +865,17 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "rating",
+      "description": "Rating: interactive keyboard-accessible pixel rating picker (star, heart, or flame) with hover preview and optional step labels.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/pixel-icon",
+        "@plum/theme"
+      ]
+    },
+    {
       "name": "stat",
       "type": "registry:component",
       "title": "stat",
@@ -862,6 +897,17 @@
       "registryDependencies": [
         "@plum/badge",
         "@plum/button",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "tag-input",
+      "description": "TagInput: multi-tag pill input supporting Enter/comma creation, Backspace deletion, duplicate guard, max count, and quick suggestion chips.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/pixel-icon",
         "@plum/theme"
       ]
     },
@@ -907,11 +953,15 @@
       "name": "admin-shell",
       "type": "registry:block",
       "title": "admin-shell",
-      "description": "AdminShell: the back-office frame. Unified dark-plum L-frame (header + left navigation,",
-      "dependencies": [],
+      "description": "AdminShell: the back-office frame.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@plum/pixel-icon",
-        "@plum/theme"
+        "@plum/sheet",
+        "@plum/theme",
+        "@plum/use-mobile-layout"
       ]
     },
     {
@@ -1028,20 +1078,24 @@
         "@plum/item",
         "@plum/separator",
         "@plum/charts",
+        "@plum/dropzone",
         "@plum/entry-tile",
         "@plum/fact-sheet",
         "@plum/list-row",
         "@plum/marks",
         "@plum/note-pin",
         "@plum/notices",
+        "@plum/number-stepper",
         "@plum/option-card",
         "@plum/panel",
         "@plum/picker-row",
         "@plum/pixel-avatar",
         "@plum/pixel-data",
         "@plum/pixel-icon",
+        "@plum/rating",
         "@plum/stat",
         "@plum/swipe-sheet",
+        "@plum/tag-input",
         "@plum/use-mobile-layout"
       ]
     }
