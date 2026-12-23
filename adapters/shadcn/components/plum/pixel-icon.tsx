@@ -4,6 +4,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { LINE_ICONS, PIXEL_AVATARS, PIXEL_ICONS, type PixelArtData, type PixelIconName } from "@/components/plum/pixel-data"
 
+export type { PixelArtData, PixelIconName }
+
 /** An 8×8 pixel icon in currentColor. Keep `size` a multiple of 8 (16 is the standard). */
 export function PixelIcon({
   name,

@@ -58,6 +58,10 @@ export function HomePage() {
             浏览 {CATALOG.length} 个组件
             <ArrowRightIcon />
           </Button>
+          <Button variant="cream" onClick={() => navigate("/blocks")}>
+            <LayersIcon />
+            预览 6 套整页模板 (Blocks)
+          </Button>
           <Button variant="secondary" onClick={() => navigate("/getting-started")}>
             三条命令上手
           </Button>

@@ -876,10 +876,38 @@
       ]
     },
     {
+      "name": "admin-crud-page",
+      "type": "registry:block",
+      "title": "admin-crud-page",
+      "description": "AdminCrudBlock: the back office's working list page, built around what an operator does:",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@plum/alert-dialog",
+        "@plum/button",
+        "@plum/checkbox",
+        "@plum/dialog",
+        "@plum/empty",
+        "@plum/fact-sheet",
+        "@plum/field",
+        "@plum/input",
+        "@plum/marks",
+        "@plum/native-select",
+        "@plum/panel",
+        "@plum/pixel-avatar",
+        "@plum/pixel-icon",
+        "@plum/sheet",
+        "@plum/table",
+        "@plum/tabs",
+        "@plum/theme"
+      ]
+    },
+    {
       "name": "admin-shell",
       "type": "registry:block",
       "title": "admin-shell",
-      "description": "AdminShell: the back-office frame. Dark plum header, a light square-cornered menu,",
+      "description": "AdminShell: the back-office frame. Unified dark-plum L-frame (header + left navigation,",
       "dependencies": [],
       "registryDependencies": [
         "@plum/pixel-icon",
@@ -903,10 +931,68 @@
       ]
     },
     {
+      "name": "auth-card",
+      "type": "registry:block",
+      "title": "auth-card",
+      "description": "AuthBlock: sign-in and sign-up page block with optional brand showcase, mode tabs, password reveal, OAuth buttons, and inline error feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/alert",
+        "@plum/badge",
+        "@plum/button",
+        "@plum/checkbox",
+        "@plum/field",
+        "@plum/input",
+        "@plum/marks",
+        "@plum/panel",
+        "@plum/pixel-icon",
+        "@plum/tabs",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "settings-page",
+      "description": "SettingsBlock: multi-tab profile, notification preferences, and account security settings page with pixel avatar picker and danger zone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/badge",
+        "@plum/button",
+        "@plum/fact-sheet",
+        "@plum/field",
+        "@plum/input",
+        "@plum/marks",
+        "@plum/native-select",
+        "@plum/option-card",
+        "@plum/panel",
+        "@plum/pixel-avatar",
+        "@plum/pixel-icon",
+        "@plum/switch",
+        "@plum/tabs",
+        "@plum/textarea",
+        "@plum/theme"
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "status-page",
+      "description": "StatusBlock: ready-to-use 404, 403, 500, maintenance, and empty-workspace full-page state screen with trace ID copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plum/badge",
+        "@plum/button",
+        "@plum/panel",
+        "@plum/pixel-icon",
+        "@plum/theme"
+      ]
+    },
+    {
       "name": "starter",
       "type": "registry:item",
       "title": "Plum Pixel starter",
-      "description": "The theme, 32 Plum-styled shadcn components and every Plum composite. Add recipes (app-shell, admin-shell) on their own.",
+      "description": "The theme, 32 Plum-styled shadcn components and every Plum composite. Add page recipes (app-shell, admin-shell, auth-card, settings-page, admin-crud-page, status-page) on their own.",
       "registryDependencies": [
         "@plum/theme",
         "@plum/button",

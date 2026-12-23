@@ -86,7 +86,7 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
             </>
           )}
           <Badge variant={entry.layer === "plum" ? "pink" : entry.layer === "recipe" ? "accent" : "secondary"}>
-            {entry.layer === "plum" ? "Plum 组合组件" : entry.layer === "recipe" ? "页面外壳配方" : "shadcn UI"}
+            {entry.layer === "plum" ? "Plum 组合组件" : entry.layer === "recipe" ? "页面模板配方 (Block)" : "shadcn UI"}
           </Badge>
         </div>
 

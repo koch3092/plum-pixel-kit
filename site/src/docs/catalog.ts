@@ -1,6 +1,7 @@
 import { COMPONENT_DOCS, REGISTRY_ITEMS, UNPACKED_SLUGS } from "@/generated/catalog-data"
 
 export type CategoryId =
+  | "blocks"
   | "actions"
   | "forms"
   | "layout"
@@ -24,9 +25,10 @@ export interface ComponentEntry {
 }
 
 export const CATEGORIES: { id: CategoryId; label: string; icon: string; description: string }[] = [
+  { id: "blocks", label: "页面模板与外壳 Blocks", icon: "compass", description: "开箱即用的登录注册、个人设置、后台 CRUD 表格、异常状态页与双端应用外壳" },
   { id: "actions", label: "操作与按钮", icon: "target", description: "主次按钮、按钮组、切换开关与快捷键帽" },
   { id: "forms", label: "表单与输入", icon: "book", description: "输入框、选择器、单多选、滑块、日期与表单行" },
-  { id: "layout", label: "布局、面板与外壳", icon: "dashboard", description: "电脑/手机双端外壳、面板卡片、选项网格与分割容器" },
+  { id: "layout", label: "布局与面板容器", icon: "dashboard", description: "标准面板卡片、选项网格、入口卡、手风琴与分割容器" },
   { id: "data", label: "数据、列表与图表", icon: "grid", description: "表格、列表行、统计数字块、轻量图表、头像与徽章" },
   { id: "feedback", label: "反馈、状态与提醒", icon: "replay", description: "提示条、浮动进行中胶囊、限时邀请卡、批注圆钉与加载态" },
   { id: "overlays", label: "弹窗、抽屉与浮层", icon: "puzzle", description: "居中弹窗/手机底弹层、确认框、侧边抽屉、左右滑选层与气泡" },
@@ -35,6 +37,14 @@ export const CATEGORIES: { id: CategoryId; label: string; icon: string; descript
 ]
 
 export const CATALOG: ComponentEntry[] = [
+  // 0. Page Blocks & Shells
+  { slug: "auth-card", title: "AuthBlock", zhTitle: "登录与注册认证页", category: "blocks", layer: "recipe", summary: "含双栏品牌亮点卡、登录/注册页签切换、密码明文开关、第三方 OAuth 与错误提示的整页认证模板。", docKeys: ["AuthBlock"], related: ["app-shell", "field", "input", "alert"] },
+  { slug: "settings-page", title: "SettingsBlock", zhTitle: "个人资料与偏好设置页", category: "blocks", layer: "recipe", summary: "涵盖 16×16 像素头像选择、基本资料、节奏选项卡、声音通知开关、安全键值表与二次确认危险操作区。", docKeys: ["SettingsBlock"], related: ["app-shell", "tabs", "option-card", "switch"] },
+  { slug: "admin-crud-page", title: "AdminCrudBlock", zhTitle: "后台筛选与数据表格页", category: "blocks", layer: "recipe", summary: "按运营动作组织的成员管理页：状态页签即计数与筛选、待审核提醒、一张卡里完成搜索/批量/分页，行点开详情抽屉，新增用弹窗，停用先确认，操作后可撤销。", docKeys: ["AdminCrudBlock"], related: ["admin-shell", "table", "stat", "fact-sheet"] },
+  { slug: "status-page", title: "StatusBlock", zhTitle: "404 与异常状态整页", category: "blocks", layer: "recipe", summary: "内置 404、403、500、系统维护与空工作区 5 套像素预设，附带后端 PATH / TRACE 追踪号一键复制条。", docKeys: ["StatusBlock"], related: ["empty", "notices", "panel"] },
+  { slug: "app-shell", title: "AppShell", zhTitle: "用户端双布局外壳", category: "blocks", layer: "recipe", summary: "同一套页面在电脑上是深紫侧栏+顶栏，在手机竖屏自动切换为吸顶标题栏+底部标签栏。", docKeys: ["AppShell", "AppShellPhone"], related: ["auth-card", "settings-page", "sidebar", "use-mobile-layout"] },
+  { slug: "admin-shell", title: "AdminShell", zhTitle: "管理后台外壳", category: "blocks", layer: "recipe", summary: "深紫顶栏 + 深紫一体侧栏 + 最宽 1200px 暖纸画布的桌面后台框架，与用户端共享统一导航视觉语言。", docKeys: ["AdminShell"], related: ["admin-crud-page", "fact-sheet", "table"] },
+
   // 1. Actions
   { slug: "button", title: "Button", zhTitle: "按钮", category: "actions", layer: "ui", summary: "胶囊形、2px 墨线与 2px 小硬投影，按下向右下压实 2px，电脑 40px / 手机 48px。", docKeys: ["Button"], related: ["button-group", "toggle", "badge"] },
   { slug: "button-group", title: "ButtonGroup", zhTitle: "按钮组", category: "actions", layer: "ui", summary: "并排相连的一组胶囊按钮，首尾保留完整半圆弧，内部共享墨线。", docKeys: ["Button"], related: ["button", "toggle-group"] },
@@ -59,9 +69,7 @@ export const CATALOG: ComponentEntry[] = [
   { slug: "label", title: "Label", zhTitle: "表单标签", category: "forms", layer: "ui", summary: "14px 字重标签，与控件绑定后点击文字即可触发聚焦或切换。", docKeys: ["Field", "Choices"], related: ["field", "checkbox", "switch"] },
   { slug: "form", title: "Form", zhTitle: "表单校验绑定", category: "forms", layer: "ui", summary: "对接受控校验状态与无障碍 aria-invalid / aria-describedby 关联的表单原语。", docKeys: ["Field"], related: ["field", "input"] },
 
-  // 3. Layout & Shells
-  { slug: "app-shell", title: "AppShell", zhTitle: "用户端双布局外壳", category: "layout", layer: "recipe", summary: "同一套页面在电脑上是深紫侧栏+顶栏，在手机竖屏自动切换为吸顶标题栏+底部标签栏。", docKeys: ["AppShell", "AppShellPhone"], related: ["admin-shell", "sidebar", "use-mobile-layout", "notices"] },
-  { slug: "admin-shell", title: "AdminShell", zhTitle: "管理后台外壳", category: "layout", layer: "recipe", summary: "深紫顶栏 + 左侧浅色直角菜单 + 最宽 1200px 内容区的桌面后台框架。", docKeys: ["AdminShell"], related: ["app-shell", "fact-sheet", "table"] },
+  // 3. Layout & Panels
   { slug: "panel", title: "Panel · Inset", zhTitle: "标准内容面板", category: "layout", layer: "plum", summary: "页面最常用的 2px 墨线 + 4px 硬投影区块卡片，支持右上角操作区、贴边表格与内嵌扁平块 Inset。", docKeys: ["Panel"], related: ["card", "table", "stat"] },
   { slug: "card", title: "Card", zhTitle: "基础卡片", category: "layout", layer: "ui", summary: "Panel 的底层 shadcn 卡片原语：纸色底、16px 圆角（手机 12px）、2px 墨线与 4px 硬投影。", docKeys: ["Card"], related: ["panel", "entry-tile"] },
   { slug: "option-card", title: "OptionCard · OptionGroup", zhTitle: "选项卡片网格", category: "layout", layer: "plum", summary: "多列选择卡片：未选中淡边，选中立刻浮起 2px 墨线、浅青底色与 2px 小硬投影。", docKeys: ["OptionCard"], related: ["picker-row", "swipe-sheet", "radio-group"] },

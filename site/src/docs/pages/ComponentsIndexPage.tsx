@@ -54,7 +54,7 @@ export function ComponentsIndexPage() {
           </div>
           <h1 className="mt-2 text-3xl font-black">全部组件画廊</h1>
           <p className="mt-1.5 text-sm text-(--pp-ink-muted)">
-            涵盖 56 个 Plum 风格化 shadcn 基础组件、16 个 Plum 原创组合组件与 2 套跨设备页面外壳配方。
+            涵盖 56 个 Plum 风格化 shadcn 基础组件、16 个 Plum 原创组合组件与 6 套跨设备页面级模板配方 (Blocks)。
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export function ComponentsIndexPage() {
                 { id: "all", label: `全部 (${CATALOG.length})` },
                 { id: "ui", label: `shadcn UI (${CATALOG.filter((c) => c.layer === "ui").length})` },
                 { id: "plum", label: `Plum 组合 (${CATALOG.filter((c) => c.layer === "plum").length})` },
-                { id: "recipe", label: `页面外壳 (${CATALOG.filter((c) => c.layer === "recipe").length})` },
+                { id: "recipe", label: `页面模板 (${CATALOG.filter((c) => c.layer === "recipe").length})` },
               ] as const
             ).map((lf) => (
               <Button
@@ -148,7 +148,7 @@ export function ComponentsIndexPage() {
                           comp.layer === "plum" ? "pink" : comp.layer === "recipe" ? "accent" : "secondary"
                         }
                       >
-                        {comp.layer === "plum" ? "Plum 组合" : comp.layer === "recipe" ? "外壳配方" : "shadcn UI"}
+                        {comp.layer === "plum" ? "Plum 组合" : comp.layer === "recipe" ? "页面模板" : "shadcn UI"}
                       </Badge>
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed text-(--pp-ink-muted)">{comp.summary}</p>

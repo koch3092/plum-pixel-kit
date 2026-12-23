@@ -2,6 +2,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { RouterProvider, useRouter } from "./docs/router"
 import { SettingsProvider } from "./docs/settings"
 import { DocsShell } from "./docs/Shell"
+import { BlocksPage } from "./docs/pages/BlocksPage"
 import { ComponentDetailPage } from "./docs/pages/ComponentDetailPage"
 import { ComponentsIndexPage } from "./docs/pages/ComponentsIndexPage"
 import { FoundationsPage } from "./docs/pages/FoundationsPage"
@@ -14,6 +15,7 @@ function RouteOutlet() {
 
   if (!first) return <HomePage />
   if (first === "getting-started") return <GettingStartedPage />
+  if (first === "blocks") return <BlocksPage activeSlug={second?.split("?")[0]} />
   if (first === "foundations") return <FoundationsPage topic={second} />
   if (first === "components") {
     if (second && !second.startsWith("?")) return <ComponentDetailPage slug={second.split("?")[0]} />

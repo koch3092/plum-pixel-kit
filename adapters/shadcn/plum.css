@@ -572,7 +572,7 @@
 
   /* MARK: Native Select — Plum's own select is native: pill, 40px (48px on a phone), 16px text like the input, chevron at the right */
   .cn-native-select {
-    @apply h-(--pp-control-md) mobile:h-(--pp-control-md-touch) w-full min-w-0 appearance-none rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-10 pl-4 text-base font-normal transition-colors select-none focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pr-8 data-[size=sm]:pl-3;
+    @apply h-(--pp-control-md) mobile:h-(--pp-control-md-touch) w-full min-w-0 appearance-none [-webkit-appearance:none] [&::picker-icon]:hidden [&::-ms-expand]:hidden rounded-(--pp-radius-btn) border border-input bg-(--pp-base-100) py-0 pr-10 pl-4 text-base font-normal transition-colors select-none focus-visible:not-aria-invalid:border-(--pp-neutral) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground/20 aria-invalid:border-destructive data-[size=sm]:h-(--pp-control-sm) data-[size=sm]:pr-8 data-[size=sm]:pl-3;
   }
 
   .cn-native-select-icon {

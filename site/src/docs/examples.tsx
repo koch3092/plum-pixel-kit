@@ -129,13 +129,145 @@ import { AvatarStack, PixelAvatar } from "@/components/plum/pixel-avatar"
 import { LineIcon, PixelArt, PixelIcon } from "@/components/plum/pixel-icon"
 import { StatCard, StatTile, StatTiles } from "@/components/plum/stat"
 import { SwipeSheet } from "@/components/plum/swipe-sheet"
-import { DeviceFrame, LayoutScope } from "@/components/plum/use-mobile-layout"
+import { DeviceFrame, LayoutScope, useMobileLayout } from "@/components/plum/use-mobile-layout"
+import { AdminCrudBlock } from "@/components/recipes/admin-crud-page"
 import { AdminShell } from "@/components/recipes/admin-shell"
 import { AppShell, UserChip } from "@/components/recipes/app-shell"
+import { AuthBlock } from "@/components/recipes/auth-card"
+import { SettingsBlock } from "@/components/recipes/settings-page"
+import { StatusBlock, type StatusKind } from "@/components/recipes/status-page"
 
 export interface ExampleSpec {
   usage: string
   render: () => React.ReactNode
+}
+
+function AuthBlockDemo() {
+  const [withShowcase, setWithShowcase] = React.useState(true)
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-bold text-(--pp-ink-muted)">切换版式查看双栏品牌页与单卡片居中登录页：</span>
+        <div className="flex gap-1.5">
+          <Button size="xs" variant={withShowcase ? "default" : "secondary"} onClick={() => setWithShowcase(true)}>
+            双栏品牌模式
+          </Button>
+          <Button size="xs" variant={!withShowcase ? "default" : "secondary"} onClick={() => setWithShowcase(false)}>
+            单卡片居中模式
+          </Button>
+        </div>
+      </div>
+      <AuthBlock withShowcase={withShowcase} />
+    </div>
+  )
+}
+
+function AdminConsoleDemo() {
+  const mobile = useMobileLayout()
+  const [active, setActive] = React.useState("members")
+  const [pendingCount, setPendingCount] = React.useState(3)
+  if (mobile) {
+    return (
+      <FullscreenNotice
+        wordmark="PLUM ADMIN"
+        illustration={
+          <span className="flex size-20 items-center justify-center rounded-(--pp-radius-2xl) border-2 border-(--pp-neutral) bg-card shadow-(--pp-shadow-pixel)">
+            <LineIcon name="monitor" size={40} />
+          </span>
+        }
+        title="请使用电脑浏览器打开"
+        code="https://admin.plum.dev/members"
+      >
+        运营后台按鼠标和宽屏设计，表格、批量操作和详情抽屉在手机上无法完整使用。
+      </FullscreenNotice>
+    )
+  }
+  return (
+    <div className="overflow-hidden rounded-(--pp-radius-xl) border-2 border-(--pp-neutral)">
+      <div>
+        <AdminShell
+          className="h-[760px]"
+          mark={
+            <span className="flex size-7 items-center justify-center border-2 border-(--pp-base-100) bg-(--pp-primary) text-sm font-black text-(--pp-primary-content)">
+              P
+            </span>
+          }
+          title="Plum 运营后台"
+          badges={<Badge variant="accent">演示数据</Badge>}
+          right={
+            <>
+              <Badge variant="pink">超级管理员</Badge>
+              <span className="text-sm text-(--pp-neutral-content)">林小梅</span>
+            </>
+          }
+          active={active}
+          onNavigate={setActive}
+          nav={[
+            {
+              key: "members",
+              group: "日常业务",
+              icon: "users",
+              label: "成员管理",
+              badge:
+                pendingCount > 0 ? (
+                  <Badge variant="count" aria-label={`${pendingCount} 条待审核`}>
+                    {pendingCount}
+                  </Badge>
+                ) : undefined,
+            },
+            { key: "audit", group: "日常业务", icon: "history", label: "操作日志" },
+            { key: "roles", group: "系统配置", icon: "key", label: "角色与权限" },
+            { key: "security", group: "系统配置", icon: "shield", label: "安全策略" },
+          ]}
+          navFooter="数据每 5 分钟同步 · v1.4"
+        >
+          {active === "members" ? (
+            <AdminCrudBlock onCountsChange={(c) => setPendingCount(c.pending)} />
+          ) : (
+            <StatusBlock
+              kind="empty"
+              title="这个页面不在演示范围内"
+              description="演示只包含「成员管理」。你的后台可以用同样的 PageTitle + Panel + Table 组合其他页面。"
+              primaryAction={{ label: "回到成员管理", onClick: () => setActive("members") }}
+              secondaryAction={{ label: "查看 AdminShell 文档" }}
+            />
+          )}
+        </AdminShell>
+      </div>
+    </div>
+  )
+}
+
+function StatusBlockDemo() {
+  const [kind, setKind] = React.useState<StatusKind>("404")
+  const kinds: { id: StatusKind; label: string }[] = [
+    { id: "404", label: "404 未找到" },
+    { id: "403", label: "403 无权限" },
+    { id: "500", label: "500 服务异常" },
+    { id: "maintenance", label: "计划内维护" },
+    { id: "empty", label: "全新空工作区" },
+  ]
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        {kinds.map((k) => (
+          <Button
+            key={k.id}
+            size="xs"
+            variant={kind === k.id ? "default" : "secondary"}
+            onClick={() => setKind(k.id)}
+          >
+            {k.label}
+          </Button>
+        ))}
+      </div>
+      <StatusBlock
+        kind={kind}
+        pathLabel={kind === "empty" ? undefined : "/api/v1/workspaces/plum"}
+        traceId={kind === "empty" ? undefined : "req_9f3a2c81"}
+      />
+    </div>
+  )
 }
 
 function SwipeSheetDemo() {
@@ -621,20 +753,34 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
   },
 
   "admin-shell": {
-    usage: `import { AdminShell } from "@/components/recipes/admin-shell"`,
+    usage: `import { AdminShell } from "@/components/recipes/admin-shell"
+
+// 默认铺满视口（h-dvh），只有内容区滚动；放进页面或预览时用 className 给高度
+<AdminShell title="小行星 · 运营后台" nav={nav} active="records" onNavigate={go}>
+  <PageTitle title="专注记录查询" />
+</AdminShell>`,
     render: () => (
       <div className="overflow-hidden rounded-(--pp-radius-xl) border-2 border-(--pp-neutral)">
         <AdminShell
           title="小行星 · 运营后台"
           badges={<Badge variant="accent">演示数据</Badge>}
           nav={[
-            { key: "records", label: "专注记录", icon: "list" },
-            { key: "users", label: "用户管理", icon: "users" },
+            { key: "records", group: "日常业务", label: "专注记录", icon: "list" },
+            { key: "users", group: "日常业务", label: "用户管理", icon: "users", badge: <Badge variant="count">3</Badge> },
+            { key: "security", group: "系统配置", label: "安全策略", icon: "shield" },
           ]}
           active="records"
-          className="min-h-60"
+          onNavigate={() => {}}
+          navFooter="数据每 5 分钟同步"
+          className="h-[420px]"
         >
-          <PageTitle title="专注记录查询" badges={<Badge variant="info">全量</Badge>} description="后台专属深紫顶栏 + 浅色直角菜单外壳。" />
+          <PageTitle title="专注记录查询" badges={<Badge variant="info">全量</Badge>} description="深紫 L 形一体外框（顶栏 + 侧栏）固定，只有这一栏暖纸画布滚动。" />
+          <Panel title="今日概况">
+            <FactSheet>
+              <Fact label="今日专注次数">1,284</Fact>
+              <Fact label="人均时长">38 分钟</Fact>
+            </FactSheet>
+          </Panel>
         </AdminShell>
       </div>
     ),
@@ -1523,5 +1669,85 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
         </LayoutScope>
       </div>
     ),
+  },
+
+  "auth-card": {
+    usage: `import { AuthBlock } from "@/components/recipes/auth-card"
+
+export default function LoginPage() {
+  return (
+    <main className="min-h-dvh bg-background p-4 lg:p-10 flex items-center">
+      <AuthBlock
+        onSubmit={({ mode, account, password, remember }) => {
+          console.log(mode, account, password, remember)
+        }}
+      />
+    </main>
+  )
+}`,
+    render: () => <AuthBlockDemo />,
+  },
+
+  "settings-page": {
+    usage: `import { SettingsBlock } from "@/components/recipes/settings-page"
+
+export default function SettingsRoute() {
+  return (
+    <SettingsBlock
+      email="koko@plum-pixel.dev"
+      onSave={(next) => console.log("saved", next)}
+    />
+  )
+}`,
+    render: () => <SettingsBlock />,
+  },
+
+  "admin-crud-page": {
+    usage: `import { AdminShell } from "@/components/recipes/admin-shell"
+import { AdminCrudBlock } from "@/components/recipes/admin-crud-page"
+import { FullscreenNotice } from "@/components/plum/notices"
+import { useMobileLayout } from "@/components/plum/use-mobile-layout"
+
+export default function MembersPage({ members }) {
+  // 后台只做电脑版：手机上整页提示换电脑
+  if (useMobileLayout()) return <FullscreenNotice title="请使用电脑浏览器打开" />
+
+  return (
+    <AdminShell
+      title="Plum 运营后台"
+      active="members"
+      nav={[
+        { key: "members", label: "成员管理", icon: "users" },
+        { key: "audit", label: "操作日志", icon: "history" },
+      ]}
+    >
+      <AdminCrudBlock
+        records={members}
+        onCreate={(draft) => api.post("/members", draft)}
+        onStatusChange={(ids, next) => api.patch("/members/status", { ids, next })}
+        onReject={(ids) => api.post("/members/reject", { ids })}
+        onRoleChange={(id, role) => api.patch(\`/members/\${id}\`, { role })}
+        onNotify={(text) => toast(text)}
+      />
+    </AdminShell>
+  )
+}`,
+    render: () => <AdminConsoleDemo />,
+  },
+
+  "status-page": {
+    usage: `import { StatusBlock } from "@/components/recipes/status-page"
+
+export default function NotFoundPage() {
+  return (
+    <StatusBlock
+      kind="404"
+      pathLabel="/projects/archived-42"
+      traceId="req_9f3a2c81"
+      primaryAction={{ label: "返回首页", onClick: () => (location.href = "/") }}
+    />
+  )
+}`,
+    render: () => <StatusBlockDemo />,
   },
 }

@@ -140,7 +140,7 @@ async function buildStyle(base: "base" | "radix") {
     name: "starter",
     type: "registry:item",
     title: "Plum Pixel starter",
-    description: "The theme, 32 Plum-styled shadcn components and every Plum composite. Add recipes (app-shell, admin-shell) on their own.",
+    description: "The theme, 32 Plum-styled shadcn components and every Plum composite. Add page recipes (app-shell, admin-shell, auth-card, settings-page, admin-crud-page, status-page) on their own.",
     registryDependencies: [`${NS}/theme`, ...STARTER_UI.map((n) => `${NS}/${n}`), ...composites.map((n) => `${NS}/${n}`)],
   })
   return names.length

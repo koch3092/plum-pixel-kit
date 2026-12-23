@@ -54,6 +54,15 @@ function NavTree({ onPick }: { onPick?: () => void }) {
               上手与接入指南
             </span>
           </button>
+          <button type="button" onClick={() => go("/blocks")} className={itemCls(path === "/blocks" || path.startsWith("/blocks/"))}>
+            <span className="flex items-center gap-2.5">
+              <PixelIcon name="compass" />
+              页面模板 Blocks
+            </span>
+            <span className="rounded-full bg-white/15 px-1.5 py-0.2 font-mono text-[10px] font-bold">
+              {CATALOG.filter((c) => c.layer === "recipe").length}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -144,7 +153,7 @@ function NavTree({ onPick }: { onPick?: () => void }) {
 }
 
 export function DocsShell({ children }: { children: React.ReactNode }) {
-  const { navigate } = useRouter()
+  const { path, navigate } = useRouter()
   const { base, setBase, viewport, setViewport } = useSettings()
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false)
@@ -318,7 +327,11 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 lg:px-8">
+        <main
+          className={`mx-auto w-full flex-1 px-4 py-8 lg:px-8 ${
+            path.startsWith("/blocks") || path.startsWith("/components/admin-") ? "max-w-7xl" : "max-w-6xl"
+          }`}
+        >
           {children}
         </main>
 
