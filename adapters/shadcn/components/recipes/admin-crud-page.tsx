@@ -256,7 +256,7 @@ export function AdminCrudBlock({
       )}
 
       {/* 3. One card: filter → (batch) → rows → paging */}
-      <Panel flush size="lg">
+      <Panel flush size="lg" className="@container">
         <div className="flex flex-wrap items-center gap-3 px-(--card-spacing) pb-4">
           <div className="max-w-full overflow-x-auto">
             <Tabs
@@ -277,7 +277,7 @@ export function AdminCrudBlock({
               </TabsList>
             </Tabs>
           </div>
-          <div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center mobile:w-full mobile:flex-col">
+          <div className="ml-auto flex w-full flex-col gap-2 @[38rem]:w-auto @[38rem]:flex-row @[38rem]:items-center mobile:w-full mobile:flex-col">
             <Input
               value={query}
               onChange={(e) => {
@@ -286,7 +286,7 @@ export function AdminCrudBlock({
               }}
               placeholder="搜索姓名、邮箱、UID 或团队"
               aria-label="搜索成员"
-              className="w-full sm:w-64 mobile:w-full"
+              className="w-full @[38rem]:w-64 mobile:w-full"
             />
             <NativeSelect
               value={role}

@@ -49,20 +49,20 @@ export function ComponentsIndexPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Badge variant="default">Components Catalog</Badge>
+            <Badge variant="default">组件清单</Badge>
             <Badge variant="secondary">共 {CATALOG.length} 项</Badge>
           </div>
-          <h1 className="mt-2 text-3xl font-black">全部组件画廊</h1>
+          <h1 className="mt-2 text-3xl font-black">全部组件与页面模板</h1>
           <p className="mt-1.5 text-sm text-(--pp-ink-muted)">
-            涵盖 {CATALOG.filter((c) => c.layer === "ui").length} 个 Plum 风格化 shadcn 基础组件、
-            {CATALOG.filter((c) => c.layer === "plum").length} 个 Plum 原创组合组件与{" "}
-            {CATALOG.filter((c) => c.layer === "recipe").length} 套跨设备页面级模板配方 (Blocks)。
+            包含 {CATALOG.filter((c) => c.layer === "ui").length} 个改好样式的 shadcn 基础组件、
+            {CATALOG.filter((c) => c.layer === "plum").length} 个扩展业务组件和{" "}
+            {CATALOG.filter((c) => c.layer === "recipe").length} 套现成整页模板。
           </p>
         </div>
 
         <Button variant="cream" size="sm" onClick={surpriseMe}>
           <ShuffleIcon />
-          随机逛一个组件
+          随便看一个
         </Button>
       </div>
 
@@ -79,9 +79,9 @@ export function ComponentsIndexPage() {
             {(
               [
                 { id: "all", label: `全部 (${CATALOG.length})` },
-                { id: "ui", label: `shadcn UI (${CATALOG.filter((c) => c.layer === "ui").length})` },
-                { id: "plum", label: `Plum 组合 (${CATALOG.filter((c) => c.layer === "plum").length})` },
-                { id: "recipe", label: `页面模板 (${CATALOG.filter((c) => c.layer === "recipe").length})` },
+                { id: "ui", label: `基础组件 (${CATALOG.filter((c) => c.layer === "ui").length})` },
+                { id: "plum", label: `扩展组件 (${CATALOG.filter((c) => c.layer === "plum").length})` },
+                { id: "recipe", label: `整页模板 (${CATALOG.filter((c) => c.layer === "recipe").length})` },
               ] as const
             ).map((lf) => (
               <Button
@@ -150,7 +150,7 @@ export function ComponentsIndexPage() {
                           comp.layer === "plum" ? "pink" : comp.layer === "recipe" ? "accent" : "secondary"
                         }
                       >
-                        {comp.layer === "plum" ? "Plum 组合" : comp.layer === "recipe" ? "页面模板" : "shadcn UI"}
+                        {comp.layer === "plum" ? "扩展组件" : comp.layer === "recipe" ? "整页模板" : "基础组件"}
                       </Badge>
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed text-(--pp-ink-muted)">{comp.summary}</p>

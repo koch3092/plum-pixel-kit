@@ -32,6 +32,7 @@ jobs:
           npm install
           npm run setup
           npm run build
+          npm run check:tokens
 
       - name: Install & build documentation site (includes /r/{style}/{name}.json)
         run: |

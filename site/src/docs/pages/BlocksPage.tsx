@@ -54,12 +54,12 @@ export function BlocksPage({ activeSlug }: { activeSlug?: string }) {
       {/* Header */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="default">Page Blocks · 页面模板配方</Badge>
-          <Badge variant="accent">共 {blocks.length} 套整页模板</Badge>
+          <Badge variant="default">整页模板</Badge>
+          <Badge variant="accent">共 {blocks.length} 套现成页面</Badge>
         </div>
-        <h1 className="text-3xl font-black">开箱即用的页面级模板 (Blocks)</h1>
+        <h1 className="text-3xl font-black">现成的整页模板</h1>
         <p className="max-w-3xl text-sm leading-relaxed text-(--pp-ink-muted)">
-          不用从零拼表单和后台布局：一条命令把整页源码装进 <code>components/recipes/</code>，传入你的后端接口回调即可上线，所有控件已自动适配电脑 40px 与手机竖屏 48px。
+          登录页、个人设置页、后台成员审核表、404 异常页和前后台外框都已经搭好了。一条命令装进 <code>components/recipes/</code>，把里面的提交和查询回调换成你的后端接口就能跑。
         </p>
       </div>
 

@@ -13,12 +13,12 @@ import { useRouter } from "./router"
 import { type PreviewViewport, useSettings } from "./settings"
 
 const FOUNDATION_LINKS = [
-  { slug: "principles", label: "设计原则与语气" },
-  { slug: "colors", label: `颜色色板 (${TOKENS.color.tokens.length})` },
-  { slug: "typography", label: "字体与字号层级" },
-  { slug: "sizing", label: "尺寸表 · 圆角 · 投影" },
+  { slug: "principles", label: "基本规矩与文案习惯" },
+  { slug: "colors", label: `颜色表 (${TOKENS.color.tokens.length})` },
+  { slug: "typography", label: "字体与字号" },
+  { slug: "sizing", label: "尺寸 · 圆角 · 阴影" },
   { slug: "icons", label: "像素图标与头像" },
-  { slug: "layout", label: "电脑与手机双布局" },
+  { slug: "layout", label: "电脑与手机双端布局" },
 ]
 
 function NavTree({ onPick }: { onPick?: () => void }) {
@@ -51,13 +51,13 @@ function NavTree({ onPick }: { onPick?: () => void }) {
           <button type="button" onClick={() => go("/getting-started")} className={itemCls(path === "/getting-started")}>
             <span className="flex items-center gap-2.5">
               <PixelIcon name="login" />
-              上手与接入指南
+              怎么接入项目
             </span>
           </button>
           <button type="button" onClick={() => go("/blocks")} className={itemCls(path === "/blocks" || path.startsWith("/blocks/"))}>
             <span className="flex items-center gap-2.5">
               <PixelIcon name="compass" />
-              页面模板 Blocks
+              现成页面模板
             </span>
             <span className="rounded-full bg-white/15 px-1.5 py-0.2 font-mono text-[10px] font-bold">
               {CATALOG.filter((c) => c.layer === "recipe").length}
@@ -68,7 +68,7 @@ function NavTree({ onPick }: { onPick?: () => void }) {
 
       <div>
         <div className="mb-1.5 px-3 text-xs font-bold tracking-wider text-(--pp-neutral-content)/55 uppercase">
-          设计基础 Foundations
+          配色与尺寸规范
         </div>
         <div className="space-y-0.5">
           {FOUNDATION_LINKS.map((f) => {
@@ -96,7 +96,7 @@ function NavTree({ onPick }: { onPick?: () => void }) {
           <button type="button" onClick={() => go("/components")} className={itemCls(path === "/components")}>
             <span className="flex items-center gap-2.5">
               <PixelIcon name="grid" />
-              全部组件画廊
+              全部组件列表
             </span>
           </button>
         </div>
@@ -136,7 +136,7 @@ function NavTree({ onPick }: { onPick?: () => void }) {
                               active ? "bg-black/15 text-(--pp-primary-content)" : "bg-white/12 text-(--pp-cream)"
                             }`}
                           >
-                            {comp.layer}
+                            {comp.layer === "plum" ? "扩展" : "模板"}
                           </span>
                         )}
                       </button>
@@ -213,7 +213,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
               <span>
                 <span className="block text-base font-black text-white leading-tight">Plum Pixel</span>
                 <span className="block font-mono text-[11px] text-(--pp-neutral-content)/65">
-                  shadcn Registry · {CATALOG.length} 组件
+                  共 {CATALOG.length} 个组件与页面
                 </span>
               </span>
             </button>
@@ -340,10 +340,18 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2">
               <PixelArt art="planet" size={18} />
               <span className="font-bold text-foreground">Plum Pixel</span>
-              <span>· 奶油纸面、2px 李子紫墨线、右下硬投影、8×8 像素图标</span>
+              <span>· 基于 shadcn/ui 的轻像素风 React 组件库</span>
             </div>
-            <div>
-              以 shadcn Registry 源码形式分发（支持 Base UI &amp; Radix 双底座 + Ant Design 6 适配器）
+            <div className="flex flex-wrap items-center gap-3">
+              <span>代码直接装进项目（支持 Base UI 与 Radix，另附 Ant Design 6 适配器）</span>
+              <a
+                href="./llms.txt"
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono font-bold text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                llms.txt
+              </a>
             </div>
           </div>
         </footer>
@@ -385,7 +393,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                       <div className="truncate text-xs text-(--pp-ink-subtle)">{c.summary}</div>
                     </div>
                     <Badge variant={c.layer === "plum" ? "pink" : c.layer === "recipe" ? "accent" : "secondary"}>
-                      {c.layer}
+                      {c.layer === "plum" ? "扩展组件" : c.layer === "recipe" ? "整页模板" : "基础组件"}
                     </Badge>
                   </button>
                 ))}

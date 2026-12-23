@@ -21,6 +21,9 @@ function copyDir(src, dest) {
 ensureDir(path.join(SITE_DIR, "public"))
 copyDir(path.join(ROOT_DIR, "registry/r"), path.join(SITE_DIR, "public/r"))
 fs.copyFileSync(path.join(ROOT_DIR, "registry/registry.json"), path.join(SITE_DIR, "public/registry.json"))
+if (fs.existsSync(path.join(ROOT_DIR, "llms.txt"))) {
+  fs.copyFileSync(path.join(ROOT_DIR, "llms.txt"), path.join(SITE_DIR, "public/llms.txt"))
+}
 
 // Copy character sprites & logos for visual foundations preview
 ensureDir(path.join(SITE_DIR, "public/assets"))

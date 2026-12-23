@@ -2,6 +2,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { RouterProvider, useRouter } from "./docs/router"
 import { SettingsProvider } from "./docs/settings"
 import { DocsShell } from "./docs/Shell"
+import { ShotsPage } from "./docs/ShotsPage"
 import { BlocksPage } from "./docs/pages/BlocksPage"
 import { ComponentDetailPage } from "./docs/pages/ComponentDetailPage"
 import { ComponentsIndexPage } from "./docs/pages/ComponentsIndexPage"
@@ -29,11 +30,21 @@ export default function App() {
     <SettingsProvider>
       <RouterProvider>
         <TooltipProvider>
-          <DocsShell>
-            <RouteOutlet />
-          </DocsShell>
+          <AppFrame />
         </TooltipProvider>
       </RouterProvider>
     </SettingsProvider>
+  )
+}
+
+function AppFrame() {
+  const { segments } = useRouter()
+  if (segments[0] === "shots") {
+    return <ShotsPage kind={segments[1]} />
+  }
+  return (
+    <DocsShell>
+      <RouteOutlet />
+    </DocsShell>
   )
 }

@@ -13,12 +13,12 @@ import { DocMarkdown } from "../DocMarkdown"
 import { useRouter } from "../router"
 
 const TOPICS = [
-  { id: "principles", label: "原则与语气" },
-  { id: "colors", label: `颜色色板 (${TOKENS.color.tokens.length})` },
-  { id: "typography", label: "字体排版" },
-  { id: "sizing", label: "尺寸 · 圆角 · 投影" },
+  { id: "principles", label: "基本规矩与文案" },
+  { id: "colors", label: `颜色表 (${TOKENS.color.tokens.length})` },
+  { id: "typography", label: "字体与字号" },
+  { id: "sizing", label: "尺寸 · 圆角 · 阴影" },
   { id: "icons", label: "像素图标与头像" },
-  { id: "layout", label: "电脑与手机双布局" },
+  { id: "layout", label: "电脑与手机双端布局" },
 ] as const
 
 export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
@@ -38,10 +38,10 @@ export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <Badge variant="pink">Foundations · 设计基础</Badge>
-        <h1 className="mt-2 text-3xl font-black">设计令牌与视觉规范</h1>
+        <Badge variant="pink">配色与尺寸规范</Badge>
+        <h1 className="mt-2 text-3xl font-black">配色、字号与尺寸速查</h1>
         <p className="mt-1.5 text-sm text-(--pp-ink-muted)">
-          以下所有色值、字号、尺寸、圆角与说明均由单一来源 <code>tokens/tokens.json</code> 实时生成，点击任意胶囊即可复制变量名或工具类。
+          下面列出的色值、字号、圆角和间距都来自根目录的 <code>tokens/tokens.json</code>，点任意色卡或类名就能直接复制。
         </p>
       </div>
 
@@ -61,7 +61,7 @@ export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
 
       {/* 1. Principles */}
       {active === "principles" && (
-        <Panel title="设计原则、文字语气与规则清单">
+        <Panel title="基本规矩、文案习惯与组件速查表">
           <DocMarkdown markdown={GUIDE_DOCS["README"] ?? ""} />
         </Panel>
       )}
@@ -107,7 +107,7 @@ export function FoundationsPage({ topic = "principles" }: { topic?: string }) {
                         <code className="font-mono text-sm font-bold text-foreground">--{tok.name}</code>
                         <span className="font-mono text-xs text-(--pp-ink-subtle)">
                           {isCopied ? (
-                            <span className="inline-flex items-center gap-1 font-bold text-[#007a7e]">
+                            <span className="inline-flex items-center gap-1 font-bold text-(--pp-primary-content)">
                               <CheckIcon className="size-3" /> 已复制
                             </span>
                           ) : (

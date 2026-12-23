@@ -1,0 +1,115 @@
+# Plum Pixel Design System & shadcn Registry
+
+> Warm cream-paper (#faf7f5 / #efeae6), 2px dark-plum ink outline (#291334), unblurred 2px/4px hard bottom-right pixel drop-shadows, and crisp 8x8 pixel icons for React 19 + Tailwind CSS v4 (compiled for both Base UI and Radix UI, plus an Ant Design 6 adapter).
+
+## Quick Start (shadcn CLI v4)
+
+### New Project (Base UI)
+```bash
+npx shadcn@latest create -n my-app -t vite -b base --preset https://raw.githubusercontent.com/koch3092/plum-pixel-kit/main/registry/r/base-nova/init.json
+cd my-app
+npx shadcn@latest add @plum/starter --overwrite
+```
+
+### New Project (Radix UI)
+```bash
+npx shadcn@latest create -n my-app -t vite -b radix --preset https://raw.githubusercontent.com/koch3092/plum-pixel-kit/main/registry/r/radix-nova/init.json
+cd my-app
+npx shadcn@latest add @plum/starter --overwrite
+```
+
+### Add Individual Components or Page Blocks
+```bash
+npx shadcn@latest add @plum/auth-card @plum/settings-page @plum/admin-shell @plum/admin-crud-page @plum/status-page @plum/app-shell
+npx shadcn@latest add @plum/number-stepper @plum/rating @plum/tag-input @plum/dropzone
+```
+
+## Core Authoring Rules (MUST FOLLOW)
+
+1. **Zero Hardcoded Colors & No Dark Mode**: Light theme only (never write `dark:` or hex colors). Always use semantic Tailwind classes (`bg-background`, `bg-card`, `bg-primary`, `bg-secondary`, `bg-muted`) or `--pp-*` CSS variables (`border-(--pp-neutral)`, `bg-(--pp-cream)`, `bg-(--pp-primary-soft)`, `text-(--pp-ink-muted)`, `text-(--pp-ink-subtle)`).
+2. **2px Ink Outline & Two Hard Shadows**:
+   - Elevated panels, modals, entry tiles, and hero buttons: `border-2 border-(--pp-neutral) shadow-(--pp-shadow-pixel)` (4px hard shadow).
+   - Boxed buttons, selected OptionCards, KPI StatCards, and toasts: `border-2 border-(--pp-neutral) shadow-(--pp-shadow-pixel-sm)` (2px hard shadow; boxed buttons sink 2px on `:active`).
+   - Flat inset notes (`Inset`, `StatTile`, table headers, `ghost`/`link` buttons): no ink border and no drop shadow.
+3. **One Primary Button Per Screen**: `Button` default is cyan (`pp-primary`). Use warm-grey `variant="secondary"` for secondary actions, `variant="ink"` for dark-plum contrast, `variant="cream"` for ongoing-task actions, `variant="outline"`, `variant="destructive"`, or `variant="ghost"`.
+4. **Device-Split Control Sizing & Layout**:
+   - Default `md` controls (`Button`, `Input`, `NativeSelect`, `Select`, `NumberStepper`) are automatically **40px on desktop** and **48px on portrait touch phones** via the `mobile:` variant.
+   - Use Tailwind `@container` queries (`@[28rem]:grid-cols-2 mobile:grid-cols-1`) for multi-column cards/forms and `useMobileLayout()` (`@/components/plum/use-mobile-layout`) for structural switches.
+5. **Icons & Avatars**:
+   - User-facing pages use 8x8 `PixelIcon` (`size` in multiples of 8: 8, 16, 24, 32) and 16x16 `PixelAvatar art="..."`.
+   - Admin back-office pages use 24x24 `LineIcon` (or `lucide-react`) and square monogram `PixelAvatar name="..."`. Do not mix `PixelIcon` into back-office tables.
+
+## Page Blocks & Shells (6 items -> `@/components/recipes/<name>`)
+
+- **`@plum/admin-crud-page`** (`@/components/recipes/admin-crud-page`): AdminCrudBlock: the back office's working list page, built around what an operator does:
+- **`@plum/admin-shell`** (`@/components/recipes/admin-shell`): AdminShell: the back-office frame.
+- **`@plum/app-shell`** (`@/components/recipes/app-shell`): AppShell: the player-side frame, one page in two shells.
+- **`@plum/auth-card`** (`@/components/recipes/auth-card`): AuthBlock: sign-in and sign-up page block with optional brand showcase, mode tabs, password reveal, OAuth buttons, and inline error feedback.
+- **`@plum/settings-page`** (`@/components/recipes/settings-page`): SettingsBlock: multi-tab profile, notification preferences, and account security settings page with pixel avatar picker and danger zone.
+- **`@plum/status-page`** (`@/components/recipes/status-page`): StatusBlock: ready-to-use 404, 403, 500, maintenance, and empty-workspace full-page state screen with trace ID copy.
+
+## Plum Composite Components (20 items -> `@/components/plum/<name>`)
+
+- **`@plum/charts`** (`@/components/plum/charts`): three small charts in plain SVG/HTML (no chart library):
+- **`@plum/dropzone`** (`@/components/plum/dropzone`): Dropzone: drag-and-drop file upload zone with size/type validation, ink highlight on drag-over, and removable attachment rows.
+- **`@plum/entry-tile`** (`@/components/plum/entry-tile`): EntryTile: a big tappable card that opens a place (the home page's grid of entries).
+- **`@plum/fact-sheet`** (`@/components/plum/fact-sheet`): FactSheet: the grey label/value grid at the top of a detail view; PageTitle for admin pages.
+- **`@plum/list-row`** (`@/components/plum/list-row`): ListRow: one person or thing in a list (friends, requests, search results), over shadcn's Item.
+- **`@plum/marks`** (`@/components/plum/marks`): small marks: presence dots, stars, categorical squares, rank badges, search highlights, two-line cells.
+- **`@plum/note-pin`** (`@/components/plum/note-pin`): NotePin: a numbered yellow pin for an open question in a prototype ("待确认").
+- **`@plum/notices`** (`@/components/plum/notices`): things that float over a page or take the whole screen:
+- **`@plum/number-stepper`** (`@/components/plum/number-stepper`): NumberStepper: tactile pill numeric stepper (− / value / +) matching 40px desktop & 48px phone controls.
+- **`@plum/option-card`** (`@/components/plum/option-card`): OptionCard: one choice in a grid of choices (modes, plans, companions).
+- **`@plum/panel`** (`@/components/plum/panel`): Panel: the card every page is built from, as a shortcut over shadcn's Card.
+- **`@plum/picker-row`** (`@/components/plum/picker-row`): PickerRow: on a phone, a grid of choices collapses to this one row; tap it to open a SwipeSheet.
+- **`@plum/pixel-avatar`** (`@/components/plum/pixel-avatar`): portraits: a person's pixel art, an AI's animated sprite, or an initial.
+- **`@plum/pixel-data`** (`@/components/plum/pixel-data`): pixel data: the 8×8 pixel icons, the 24×24 line icons (SVG paths) and the 16×16 portraits.
+- **`@plum/pixel-icon`** (`@/components/plum/pixel-icon`): pixel icons, line icons and pixel art, all drawn in SVG so they stay crisp.
+- **`@plum/rating`** (`@/components/plum/rating`): Rating: interactive keyboard-accessible pixel rating picker (star, heart, or flame) with hover preview and optional step labels.
+- **`@plum/stat`** (`@/components/plum/stat`): numbers: flat stat tiles inside a panel, and KPI cards for dashboards.
+- **`@plum/swipe-sheet`** (`@/components/plum/swipe-sheet`): SwipeSheet: the phone's full-screen picker. One big card in the middle and the edges of
+- **`@plum/tag-input`** (`@/components/plum/tag-input`): TagInput: multi-tag pill input supporting Enter/comma creation, Backspace deletion, duplicate guard, max count, and quick suggestion chips.
+- **`@plum/use-mobile-layout`** (`@/components/plum/use-mobile-layout`): the one layout switch: a touch screen held upright (phones 360–440px, upright iPads 744–1032px),
+
+## Built-in 8x8 PixelIcon Names (60)
+
+`dashboard`, `puzzle`, `target`, `grid`, `replay`, `person`, `friends`, `login`, `gear`, `book`, `home`, `search`, `menu`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-down`, `external`, `logout`, `compass`, `plus`, `minus`, `check`, `close`, `edit`, `trash`, `copy`, `share`, `download`, `upload`, `filter`, `refresh`, `bell`, `heart`, `star`, `trophy`, `flame`, `bolt`, `sparkles`, `info`, `warning`, `flag`, `clock`, `calendar`, `folder`, `file`, `tag`, `bookmark`, `image`, `list`, `chart`, `code`, `chat`, `mail`, `send`, `play`, `pause`, `volume`, `lock`, `eye`
+
+## Built-in 24x24 LineIcon Names (17)
+
+`alert`, `chart`, `check`, `close`, `download`, `flag`, `history`, `info`, `key`, `list`, `lock`, `monitor`, `phone`, `search`, `shield`, `terminal`, `users`
+
+## Built-in 16x16 PixelAvatar IDs (8)
+
+`cat` (橘猫), `plant` (盆栽), `rocket` (火箭), `star` (星星), `coffee` (咖啡), `book` (书本), `planet` (星球), `heart` (爱心)
+
+## Plum-Styled shadcn UI Primitives (57 items -> `@/components/ui/<name>`)
+
+`@plum/accordion`, `@plum/alert`, `@plum/alert-dialog`, `@plum/aspect-ratio`, `@plum/avatar`, `@plum/badge`, `@plum/breadcrumb`, `@plum/button`, `@plum/button-group`, `@plum/calendar`, `@plum/card`, `@plum/carousel`, `@plum/chart`, `@plum/checkbox`, `@plum/collapsible`, `@plum/combobox`, `@plum/command`, `@plum/context-menu`, `@plum/dialog`, `@plum/drawer`, `@plum/dropdown-menu`, `@plum/empty`, `@plum/field`, `@plum/form`, `@plum/hover-card`, `@plum/input`, `@plum/input-group`, `@plum/input-otp`, `@plum/item`, `@plum/label`, `@plum/menubar`, `@plum/navigation-menu`, `@plum/pagination`, `@plum/popover`, `@plum/progress`, `@plum/radio-group`, `@plum/resizable`, `@plum/scroll-area`, `@plum/select`, `@plum/separator`, `@plum/sheet`, `@plum/sidebar`, `@plum/skeleton`, `@plum/slider`, `@plum/sonner`, `@plum/spinner`, `@plum/switch`, `@plum/table`, `@plum/tabs`, `@plum/textarea`, `@plum/toast`, `@plum/toggle`, `@plum/toggle-group`, `@plum/tooltip`, `@plum/kbd`, `@plum/native-select`, `@plum/direction`
+
+## Key Color Tokens (46 total in `tokens/tokens.json`)
+
+- `--pp-primary` (`#65c3c8`): 主色（青）：主按钮、当前导航项、页签和分段控件的当前项、雷达图填充。它上面的字一律用 pp-primary-content。不要拿它当文字色——在 pp-base-100 上只有 1.9:1。
+- `--pp-primary-focus` (`#3facb1`): 主色的按下/悬停色（daisyUI 自动生成：pp-primary 调暗 20%）。pp-primary 按钮 hover、pp-primary 链接 hover。pp-primary-content 在它上面 4.7:1。
+- `--pp-primary-content` (`#00393c`): pp-primary 填充上的文字和图标（主按钮字、当前导航项字、当前页签字）。在 pp-primary 上 6.2:1，在 pp-primary-soft 上 9.8:1。
+- `--pp-primary-soft` (`rgba(101, 195, 200, 0.3)`): 选中态浅底：被选中的选项卡片、AI 卡片（源码 bg-primary/30）。总是配 2px pp-neutral 描边 + pp-shadow-pixel-sm；上面的字用 pp-base-content。
+- `--pp-secondary` (`#ef9fbc`): 辅色（粉）：大号装饰字（入口卡片里的“冲”）、角色徽章、后台标题前的像素小方块、最高等级徽章。不做正文色（在 pp-base-100 上 1.9:1），只用于 24px 以上的装饰字或填充。
+- `--pp-secondary-focus` (`#e45b8c`): pp-secondary 的悬停/按下色（daisyUI 自动生成）。
+- `--pp-secondary-content` (`#50001d`): pp-secondary 填充上的文字（如粉色徽章的字），7.6:1。
+- `--pp-accent` (`#eeaf3a`): 点缀色（琥珀）：后台“演示数据/演示”徽章、搜索命中高亮（40% 透明）。
+- `--pp-accent-focus` (`#da9413`): pp-accent 的悬停/按下色（daisyUI 自动生成）。
+- `--pp-accent-content` (`#3b2600`): pp-accent 填充上的文字，7.4:1。
+- `--pp-neutral` (`#291334`): 墨色（李子紫）：所有 2px 描边、像素硬投影、电脑版侧栏和后台顶栏的底色、`ink` 强调按钮。这是 Plum Pixel 的签名色。
+- `--pp-neutral-focus` (`#210f2a`): pp-neutral 的悬停色：侧栏导航项 hover、深色按钮 hover、按钮键盘焦点环（2px 实线，外扩 2px）。
+- `--pp-neutral-content` (`#dfaff7`): pp-neutral 底上的文字和图标（侧栏文字用 90% 透明度 = 7.8:1；副标题 60% = 4.2:1，只用于 11px 以下的品牌副标）。整色在 pp-neutral 上 9.4:1。
+- `--pp-base-100` (`#faf7f5`): 纸色：卡片、面板、弹窗、顶栏、手机标签栏、输入框的底。
+- `--pp-base-200` (`#efeae6`): 页面底色（body）；卡片内的扁平块：统计块、引言块、表头、斑马纹行、页签条底。
+- `--pp-base-300` (`#e7e2df`): 次要按钮（secondary）与多选标签底色、未选中的分段控件、未选中选项卡片的描边、表格/弹窗分隔线、空星、离线状态点。注意：作为无墨线控件边界它和 pp-base-100 只有 1.2:1，必须靠 2px 墨线来画出轮廓。
+- `--pp-base-content` (`#291334`): 正文色（与 pp-neutral 同值）。在 pp-base-100 上 15.9:1，pp-base-200 上 14.2:1，pp-cream 上 14.9:1。
+- `--pp-ink-muted` (`rgba(41, 19, 52, 0.7)`): 次要文字（源码 opacity-70）：卡片说明、表单提示、统计说明。在 pp-base-100 上 6.2:1，pp-base-200 上 5.9:1，pp-base-300 上 5.6:1。
+- `--pp-ink-subtle` (`rgba(41, 19, 52, 0.6)`): 辅助小字（源码 opacity-60）：12px 注释、个人ID、时间。在 pp-base-100 上 4.45:1、pp-base-200 上 4.28:1——略低于 4.5:1（源码原值）；长段说明改用 pp-ink-muted。
+- `--pp-ink-faint` (`rgba(41, 19, 52, 0.5)`): 未选中页签的文字（daisyUI tab 默认 50%）。在 pp-base-200 上 3.2:1，低于 4.5:1（源码原值）；只用于有选中态对照的页签。
+- `--pp-line` (`rgba(41, 19, 52, 0.1)`): 结构分隔线（源码 border-neutral/10）：电脑顶栏底边、手机顶栏/标签栏/底部操作条的 2px 分隔。
+- `--pp-scrim` (`rgba(41, 19, 52, 0.4)`): 弹窗遮罩（源码 bg-neutral/40）。强制全屏提示用 60%。
+- `--pp-info` (`#3abff8`): 信息蓝：等级徽章（熟练/进阶）、“自习室中”状态点、后台“全量”徽章。上面的字用 pp-info-content。
+- `--pp-info-content` (`#002b3d`): pp-info 填充上的文字，7.1:1。

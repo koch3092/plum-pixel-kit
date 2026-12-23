@@ -12,7 +12,7 @@ import { OptionCard, OptionGroup } from "@/components/plum/option-card"
 import { Panel } from "@/components/plum/panel"
 import { PickerRow } from "@/components/plum/picker-row"
 import { PixelAvatar } from "@/components/plum/pixel-avatar"
-import { PixelArt, PixelIcon } from "@/components/plum/pixel-icon"
+import { PixelIcon } from "@/components/plum/pixel-icon"
 import { StatTile, StatTiles } from "@/components/plum/stat"
 import { LayoutScope } from "@/components/plum/use-mobile-layout"
 import { PLUM_CONFIG, TOKENS } from "@/generated/catalog-data"
@@ -36,62 +36,60 @@ export function HomePage() {
       {/* Hero Banner */}
       <section className="rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-(--pp-base-100) p-6 lg:p-8 shadow-(--pp-shadow-pixel)">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="default">shadcn Registry 源码分发</Badge>
-          <Badge variant="pink">Base UI + Radix 双底座</Badge>
-          <Badge variant="accent">Ant Design 6 适配器</Badge>
+          <Badge variant="default">免费开源 · 代码归你</Badge>
+          <Badge variant="pink">支持 Base UI 与 Radix</Badge>
+          <Badge variant="accent">附带 Ant Design 6 适配</Badge>
           <Badge variant="secondary">React 19 · Tailwind v4</Badge>
         </div>
 
         <h1 className="mt-4 text-3xl lg:text-4xl font-black tracking-tight text-foreground">
           Plum Pixel
-          <span className="mt-1 block text-lg lg:text-xl font-bold text-(--pp-ink-muted)">
-            温暖、清楚、带一点像素游戏味的 React 界面组件仓库
+          <span className="mt-1.5 block text-lg lg:text-xl font-bold text-(--pp-ink-muted)">
+            基于 shadcn/ui 的轻像素风 React 组件库
           </span>
         </h1>
 
         <p className="mt-3 max-w-3xl text-sm lg:text-base leading-relaxed text-(--pp-ink-muted)">
-          奶油色纸面、2px 李子紫墨线、右下不模糊的硬投影、8×8 像素图标。以 <b>shadcn 仓库</b>形式发布：一条命令新建的项目，从第一行代码起就是这个样子，组件源码装进你的仓库归你所有。
+          保留了现代界面的清爽好读，又比千篇一律的黑白极简风多一点温度和辨识度。内置 <b>{CATALOG.length} 个常用组件与现成前后台页面</b>，一条命令把源码装进你的项目目录，随拿随改。
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button size="lg" className="shadow-pixel" onClick={() => navigate("/components")}>
-            浏览 {CATALOG.length} 个组件
+            浏览全部组件 ({CATALOG.length})
             <ArrowRightIcon />
           </Button>
           <Button variant="cream" onClick={() => navigate("/blocks")}>
             <LayersIcon />
-            预览 6 套整页模板 (Blocks)
+            看 6 套现成页面
           </Button>
           <Button variant="secondary" onClick={() => navigate("/getting-started")}>
-            三条命令上手
+            快速接入
           </Button>
           <Button variant="outline" onClick={() => navigate("/foundations/colors")}>
             <PaletteIcon />
-            查看 {TOKENS.color.tokens.length} 色 Token 色板
+            配色与图标 ({TOKENS.color.tokens.length})
           </Button>
         </div>
       </section>
 
-      {/* Live Interactive Showcase: Desktop 40px + Mobile 48px Side by Side */}
+      {/* Live Interactive Showcase */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="pp-page-title">实时交互预览：一套组件，电脑与手机双端自适应</h2>
+            <h2 className="pp-page-title">在线试试手感</h2>
             <p className="text-sm text-(--pp-ink-muted)">
-              下列组件均为当前仓库真实构建产物——直接点按选项卡片、开关和按钮体验 2px 硬投影键程：
+              左边是电脑端，右边是手机竖屏——同一套组件会自动切换尺寸和排布，点一下卡片、开关和按钮试试：
             </p>
           </div>
           <LiveChip>专注进行中 · 剩 12:34</LiveChip>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6 items-start">
-          {/* Desktop Scope (40px controls) */}
+          {/* Desktop Scope */}
           <LayoutScope layout="desktop" className="space-y-4">
             <Panel
-              title="选择专注模式（电脑端 · 40px 控件）"
-              extra={
-                <Badge variant="info">桌面 40px</Badge>
-              }
+              title="选择专注模式"
+              extra={<Badge variant="info">电脑端</Badge>}
             >
               <OptionGroup columns={3}>
                 <OptionCard
@@ -115,7 +113,7 @@ export function HomePage() {
               </OptionGroup>
 
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                <Input placeholder="写下这轮专注的目标…" defaultValue="重构组件库交互文档站" />
+                <Input placeholder="写下这轮专注要做的事…" defaultValue="把后台成员管理页接上接口" />
                 <div className="flex items-center justify-between rounded-(--pp-radius-xl) bg-muted px-3.5 py-2">
                   <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold">
                     <Switch checked={sound} onCheckedChange={setSound} />
@@ -142,7 +140,7 @@ export function HomePage() {
             </Panel>
           </LayoutScope>
 
-          {/* Mobile Portrait Scope (48px touch controls) */}
+          {/* Mobile Portrait Scope */}
           <LayoutScope
             layout="mobile"
             className="rounded-(--pp-radius-3xl) border-2 border-(--pp-neutral) bg-(--pp-base-200) p-3.5 shadow-(--pp-shadow-pixel)"
@@ -150,9 +148,9 @@ export function HomePage() {
             <div className="mb-3 flex items-center justify-between border-b-2 border-(--pp-line) pb-2.5">
               <span className="flex items-center gap-1.5 text-sm font-black">
                 <SmartphoneIcon className="size-4" />
-                手机竖屏自动切换 (48px)
+                手机竖屏效果
               </span>
-              <Badge variant="pink">.pp-mobile</Badge>
+              <Badge variant="pink">自动适配触控</Badge>
             </div>
             <div className="space-y-3">
               <PickerRow
@@ -183,36 +181,36 @@ export function HomePage() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase">
             <SparklesIcon className="size-4" />
-            Quick Start · 当前底座：{base === "base" ? "Base UI" : "Radix UI"}
+            快速开始 · 当前选择：{base === "base" ? "Base UI" : "Radix UI"}
           </div>
-          <h2 className="text-xl font-black">新项目只需三条命令</h2>
+          <h2 className="text-xl font-black">三条命令跑起新项目</h2>
           <p className="text-sm leading-relaxed text-(--pp-ink-muted)">
-            预设 <code>init.json</code> 会一次性写入全套 <code>--pp-*</code> 设计令牌、语义映射、<code>mobile:</code> 变体与字号工具类，再通过 <code>@plum/starter</code> 装入常用组件与全部 Plum 组合组件（可在右上角顶栏一键切换 Base UI / Radix）。
+            用官方 <code>shadcn</code> 命令行就能直接拉取：第一条初始化工程并配好主题，再装一个 <code>@plum/starter</code>，常用组件就全部进到你的 <code>src/components</code> 目录了。
           </p>
         </div>
         <CodeBlock code={quickCmd} title={`终端 (${pm})`} />
       </section>
 
-      {/* Four Design Principles */}
+      {/* Why Plum Pixel (Value-oriented, zero CSS pixel jargon) */}
       <section className="space-y-3">
-        <h2 className="pp-page-title">四条核心因果原则</h2>
+        <h2 className="pp-page-title">为什么做这套组件</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             {
-              title: "1. 墨线定形，颜色表意",
-              body: "粉彩主色与暖纸底色对比柔和，靠颜色分不出边界 → 由 2px 李子紫墨线画出一切可交互物体的轮廓，颜色纯粹负责表达主操作、状态与分类。",
+              title: "有辨识度，但不耽误干活",
+              body: "默认极简黑白风看多了容易审美疲劳，而纯 8-bit 像素字体拿来做表单和表格又太累眼。Plum 用暖纸色调、清晰描边和少量像素图标做点缀，既有个性，做复杂业务也一样清楚好读。",
             },
             {
-              title: "2. 硬投影 = 浮起的一层",
-              body: "右下不模糊硬投影不是光影，而是层级符号：4px 大投影给面板、弹窗、入口卡和英雄按钮；2px 小投影给常规带框按钮、选中卡片与 Toast；扁平内嵌块不加投影。",
+              title: "前后台和整页模板都配齐了",
+              body: "不只给零散的按钮和输入框，还直接配好了登录注册、个人设置、运营成员审核后台、404 异常页、轻量图表和 60 个常用像素图标，省掉从零拼页面的时间。",
             },
             {
-              title: "3. 像素只做点缀",
-              body: "满屏像素字体会难读 → 像素感只出现在 8×8 图标、16×16 头像、硬投影和后台标题方块上；正文与排版采用现代系统黑体、舒适圆角与留白。",
+              title: "电脑和手机不用写两套代码",
+              body: "同一套组件在电脑上紧凑顺手，到了手机竖屏会自动放大点按区域、把左侧导航收成底部标签栏或侧滑抽屉，弹窗也会自动改成从底部滑出。",
             },
             {
-              title: "4. 两套布局，一套组件",
-              body: "电脑鼠标点得准用 40px 控件 + 侧栏；手机竖屏拇指操作用 48px 控件 + 底栏与底部弹层。组件内部通过 mobile: 自动完成尺寸与形态切换。",
+              title: "源码直接进仓库，没有黑盒依赖",
+              body: "不发锁死的 npm 组件包。所有组件安装后都是你仓库里干净的 React + Tailwind 源码，业务上有特殊需求直接打开文件改就行。",
             },
           ].map((p) => (
             <Panel key={p.title} title={p.title}>
@@ -225,12 +223,12 @@ export function HomePage() {
       {/* Component Categories Grid */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="pp-page-title">按分类探索组件 ({CATALOG.length})</h2>
+          <h2 className="pp-page-title">按分类找组件 ({CATALOG.length})</h2>
           <Button variant="ghost" size="sm" onClick={() => navigate("/components")}>
-            查看全部列表 <ArrowRightIcon />
+            看完整列表 <ArrowRightIcon />
           </Button>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {CATEGORIES.map((cat) => {
             const count = CATALOG.filter((c) => c.category === cat.id).length
             return (

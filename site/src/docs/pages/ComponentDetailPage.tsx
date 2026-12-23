@@ -102,7 +102,7 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
             </>
           )}
           <Badge variant={entry.layer === "plum" ? "pink" : entry.layer === "recipe" ? "accent" : "secondary"}>
-            {entry.layer === "plum" ? "Plum 组合组件" : entry.layer === "recipe" ? "页面模板配方 (Block)" : "shadcn UI"}
+            {entry.layer === "plum" ? "扩展组件" : entry.layer === "recipe" ? "整页模板" : "基础组件"}
           </Badge>
         </div>
 
@@ -149,10 +149,10 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
         <Tabs defaultValue="preview" className="gap-0">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-(--pp-line) bg-(--pp-base-100) px-4 py-2.5">
             <TabsList>
-              <TabsTrigger value="preview">实时交互预览</TabsTrigger>
-              <TabsTrigger value="usage">调用示例 JSX</TabsTrigger>
+              <TabsTrigger value="preview">在线试用</TabsTrigger>
+              <TabsTrigger value="usage">调用示例</TabsTrigger>
               <TabsTrigger value="source">
-                编译后源码 ({sourceFiles.length})
+                组件源码 ({sourceFiles.length})
               </TabsTrigger>
             </TabsList>
 
@@ -256,7 +256,7 @@ export function ComponentDetailPage({ slug }: { slug: string }) {
 
       {/* Design Guidelines Markdown */}
       {md && (
-        <Panel title="设计规则与用法指南">
+        <Panel title="用法说明与注意点">
           <DocMarkdown markdown={md} />
         </Panel>
       )}

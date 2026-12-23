@@ -1206,7 +1206,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
 
   direction: {
     usage: `import { DirectionProvider } from "@/components/ui/direction"`,
-    render: () => <Inset className="max-w-md">为 Radix 原语子树统一注入 LTR / RTL 阅读方向上下文。</Inset>,
+    render: () => <Inset className="max-w-md">统一设置包裹区域内的文字是从左往右（LTR）还是从右往左（RTL）排列。</Inset>,
   },
 
   table: {
